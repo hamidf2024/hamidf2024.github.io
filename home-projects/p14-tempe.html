@@ -33,8 +33,8 @@ td small{color:var(--muted)}
     <div class="eyebrow">Project 14 &middot; Tempe, Arizona &middot; Automatic deal finding</div>
     <h1>Tempe Deal Radar</h1>
     <p class="lede">An automatic watch on Tempe home deals. It reads listing alerts and official records, keeps a history of every home, and scores each one so the right homes get attention within minutes. It was built from two deals that were missed in 2026.</p>
-    <p style="margin-top:10px"><span class="tag warn">Status: live on official records; listing alerts need setup</span> <span class="tag muted">Last run: Dec 1, 2026, 12:40 PM Arizona time</span></p>
-    <nav class="toc" aria-label="On this page"><a href="#deals">Deals</a><a href="#setup">Setup</a><a href="#lessons">Why deals were missed</a><a href="#score">Scoring</a><a href="#offer">Max offer</a><a href="#sources">Sources</a><a href="#ideas">Ideas from competitors</a></nav>
+    <p style="margin-top:10px"><span class="tag warn">Status: live on official records; listing alerts need setup</span> <span class="tag muted">Last run: Dec 1, 2026, 3:00 PM Arizona time</span></p>
+    <nav class="toc" aria-label="On this page"><a href="#deals">Deals</a><a href="#setup">Setup</a><a href="#lessons">Historical test</a><a href="#score">Scoring</a><a href="#offer">Max offer</a><a href="#sources">Sources</a><a href="#ideas">Ideas from competitors</a></nav>
   </section>
 
   <section aria-label="At a glance">
@@ -115,35 +115,56 @@ td small{color:var(--muted)}
 <li><span class="tag good">live</span> <strong>City of Tempe code-violation cases (official open data)</strong>: Scheduled run pulls active cases from Tempe&#x27;s public GIS service (daily)</li>
 <li><span class="tag good">live</span> <strong>Trustee-sale and auction sites (ServiceLink, Auction.com, Xome, Tiffany &amp; Bosco)</strong>: Weekly check for Tempe ZIPs (weekly)</li>
 <li><span class="tag good">live</span> <strong>Manual adds (tempe/manual.csv)</strong>: Add any lead from an agent, wholesaler or drive-by (when added)</li>
-<li><span class="tag muted">guided</span> <strong>Maricopa probate docket (official)</strong>: Weekly guided check; match decedent to Tempe property via Assessor (weekly)</li>
-<li><span class="tag muted">guided</span> <strong>Maricopa Recorder Notices of Trustee Sale (official, document code NS)</strong>: Weekly guided check by document code (weekly)</li>
+<li><span class="tag muted">guided</span> <strong>Maricopa probate docket (official)</strong>: Weekly: walk new probate case numbers on the court docket, match each decedent to a Tempe parcel on the Assessor&#x27;s site (weekly)</li>
+<li><span class="tag muted">guided</span> <strong>Maricopa Recorder Notices of Trustee Sale (official, document code NS)</strong>: Weekly: Recorder public search by document code NS and date, then match names to Tempe parcels on the Assessor&#x27;s site (weekly)</li>
       </ul><p class="fine">Listing websites block automated copying, so the radar uses the alert emails they send you, plus official government sites.</p></div>
     </div>
   </section>
 
   <section id="lessons">
-    <h2>Why two deals were missed, and the rule each one created</h2>
-    <div class="grid g2">
-      <div class="card"><h3>E Fleet Dr, 85283: speed</h3>
-        <p>Listed Apr 13, 2026 at $350,000 as a probate sale with roof damage and a dead pool. Under contract the next day; closed May 8 at $355,000. The July listing at $615,000 was the renovated resale, so July was already too late.</p>
-        <p class="note"><strong>Fleet pattern:</strong> a new listing with probate or condition wording scores HOT. Answer within 15 minutes, decide within the hour, see it the same day.</p></div>
-      <div class="card"><h3>W Greenway Dr, 85282: follow-up</h3>
-        <p>Listed Sep 21, 2026 at $350,000, as is. It went under contract and came back twice (Oct 14 and Oct 21), then sold Nov 20 for $285,000. That is 18.6% under asking, with no public price cut first.</p>
-        <p><strong>New finding:</strong> the city opened a code case on this home (nuisance and rental housing) on Sep 16, 2026, five days before it was listed. The radar now watches those cases.</p>
-        <p class="note"><strong>Greenway pattern:</strong> every return to market raises the score. Search up to $450,000 even if you plan to pay less, ask what changed, and offer below asking.</p></div>
+    <h2>Historical test: would the radar have caught the two missed deals?</h2>
+    <p class="lede sm">Yes, both, and before they were listed, provided the weekly probate check is running (it is a guided step that has not been run yet). I traced each home through the real historical records on Dec 1, 2026. Both turned out to be estate sales with a probate case on the public court docket first.</p>
+    <div class="statstrip">
+      <div class="primary"><div class="k">Fleet: head start</div><div class="v">61 days</div><div class="s">probate on the docket Feb 11; listed Apr 13</div></div>
+      <div><div class="k">Fleet: score on listing day</div><div class="v">97</div><div class="s">HOT; it went pending the next day</div></div>
+      <div><div class="k">Greenway: head start</div><div class="v">3 years</div><div class="s">probate filed Aug 2023; listed Sep 2026</div></div>
+      <div><div class="k">Greenway: score on listing day</div><div class="v">84</div><div class="s">HOT; 100 on its second return to market</div></div>
     </div>
-    <h3 style="margin-top:22px">Replay: how the radar scores those two homes</h3>
+<h3 style="margin-top:22px">E Fleet Dr, 85283</h3>
+<div class="card"><div class="table-scroll"><table>
+<thead><tr><th>Source</th><th>What it showed</th><th>When</th><th>Would the radar catch it?</th><th>How I checked</th></tr></thead>
+<tbody>
+<tr><td>Maricopa probate docket (official)</td><td>Probate case filed Feb 9, 2026; on the public docket Feb 11</td><td><strong>61 days before listing</strong></td><td>Yes: earliest signal</td><td>Confirmed on the court&#x27;s docket. Letters appointing the personal representative were issued Apr 6, a week before the listing.</td></tr><tr><td>Maricopa Assessor (official)</td><td>Owner of record matched the decedent&#x27;s name to this Tempe parcel</td><td><strong>Same day as the docket</strong></td><td>Needed for the match</td><td>Confirmed: the name search returns this parcel.</td></tr><tr><td>ARMLS / Flexmls alert</td><td>Listed Apr 13 at $350,000: probate, fixer, roof damage, dead pool</td><td><strong>Day 0</strong></td><td>Yes, if ASAP alerts are on</td><td>Confirmed in the ARMLS history on Homes.com. Pending Apr 14, so the window was about one day.</td></tr><tr><td>Zillow</td><td>Shows the listing on Apr 15</td><td><strong>2 days late</strong></td><td>Too late</td><td>Confirmed on Zillow&#x27;s price history: it shows listed and pending on the same day.</td></tr><tr><td>Maricopa Recorder (official)</td><td>Nothing recorded until the sale closed (probate judgment and deed, May 8)</td><td><strong>25 days after listing</strong></td><td>No</td><td>Confirmed through the Recorder&#x27;s public search. The Recorder was no help for this home.</td></tr><tr><td>Tempe code cases (official)</td><td>Not testable: the city&#x27;s data keeps only active cases and the last 14 days of closed ones</td><td><strong>—</strong></td><td>Unknown</td><td></td></tr><tr><td>After the sale</td><td>Deed to a second investor recorded May 11 at $385,000; the Assessor dates that sale May 1</td><td><strong>—</strong></td><td>A second chance</td><td>Confirmed in Recorder and Assessor. The first buyer had a resale agreed before closing; knowing that buyer would have meant a second chance.</td></tr>
+</tbody></table></div></div>
+<h3 style="margin-top:22px">W Greenway Dr, 85282</h3>
+<div class="card"><div class="table-scroll"><table>
+<thead><tr><th>Source</th><th>What it showed</th><th>When</th><th>Would the radar catch it?</th><th>How I checked</th></tr></thead>
+<tbody>
+<tr><td>Maricopa probate docket (official)</td><td>Probate case filed Aug 4, 2023; 41 filings, still active in 2025</td><td><strong>3 years before listing</strong></td><td>Yes: earliest signal</td><td>Confirmed on the court&#x27;s docket. ChatGPT&#x27;s research did not find that this was an estate sale.</td></tr><tr><td>Maricopa Assessor (official)</td><td>Owner of record matched the decedent&#x27;s name to this Tempe parcel</td><td><strong>Same day as the docket</strong></td><td>Needed for the match</td><td>Confirmed.</td></tr><tr><td>Tempe code cases (official)</td><td>Case opened Sep 16, 2026 (nuisance, rental housing)</td><td><strong>5 days before listing</strong></td><td>Yes</td><td>Confirmed in the city&#x27;s open data.</td></tr><tr><td>ARMLS / Flexmls alert</td><td>Listed Sep 21 at $350,000, strictly as is</td><td><strong>Day 0</strong></td><td>Yes</td><td>List date and price confirmed on Coldwell Banker&#x27;s copy of the listing.</td></tr><tr><td>Back-on-market alerts</td><td>Returned to market Oct 14 and Oct 21</td><td><strong>Days 23 and 30</strong></td><td>Yes: this was the buying window</td><td>As reported by ChatGPT from Redfin; I could not re-confirm these two dates.</td></tr><tr><td>Maricopa Recorder (official)</td><td>Probate judgment and deed from the estate to an investor LLC recorded Nov 18</td><td><strong>After the sale</strong></td><td>No</td><td>Confirmed. The $285,000 price is as reported; I did not read the affidavit of value.</td></tr>
+</tbody></table></div></div>
+    <h3 style="margin-top:22px">Replay: the radar's score at each step</h3>
     <div class="card"><div class="table-scroll"><table>
       <thead><tr><th>Date</th><th>Home</th><th>Event</th><th>Score</th><th>Playbook</th></tr></thead>
       <tbody>
-<tr><td>Apr 13, 2026</td><td>E Fleet Dr</td><td>New</td><td><span class="tag warn">HOT 77</span></td><td>Fleet pattern: new distressed listing, act within the hour</td></tr>
-<tr><td>Sep 21, 2026</td><td>W Greenway Dr</td><td>New</td><td><span class="tag good">WARM 56</span></td><td>Fleet pattern: new distressed listing, act within the hour</td></tr>
-<tr><td>Oct 7, 2026</td><td>W Greenway Dr</td><td>Status</td><td><span class="tag muted">WATCH 31</span></td><td>—</td></tr>
-<tr><td>Oct 14, 2026</td><td>W Greenway Dr</td><td>Back On Market</td><td><span class="tag good">WARM 50</span></td><td>Greenway pattern: ask what changed and offer below asking</td></tr>
-<tr><td>Oct 16, 2026</td><td>W Greenway Dr</td><td>Status</td><td><span class="tag good">WARM 50</span></td><td>Greenway pattern: ask what changed and offer below asking</td></tr>
-<tr><td>Oct 21, 2026</td><td>W Greenway Dr</td><td>Back On Market</td><td><span class="tag warn">HOT 75</span></td><td>Greenway pattern: ask what changed and offer below asking</td></tr>
+<tr><td>Aug 4, 2023</td><td>W Greenway Dr</td><td>Distress Probate</td><td><span class="tag muted">WATCH 24</span></td><td>—</td></tr>
+<tr><td>Feb 11, 2026</td><td>E Fleet Dr</td><td>Distress Probate</td><td><span class="tag muted">WATCH 24</span></td><td>—</td></tr>
+<tr><td>Apr 13, 2026</td><td>E Fleet Dr</td><td>New</td><td><span class="tag warn">HOT 97</span></td><td>Fleet pattern: new distressed listing, act within the hour</td></tr>
+<tr><td>Sep 21, 2026</td><td>W Greenway Dr</td><td>New</td><td><span class="tag warn">HOT 84</span></td><td>Fleet pattern: new distressed listing, act within the hour</td></tr>
+<tr><td>Oct 7, 2026</td><td>W Greenway Dr</td><td>Status</td><td><span class="tag good">WARM 59</span></td><td>—</td></tr>
+<tr><td>Oct 14, 2026</td><td>W Greenway Dr</td><td>Back On Market</td><td><span class="tag warn">HOT 78</span></td><td>Greenway pattern: ask what changed and offer below asking</td></tr>
+<tr><td>Oct 16, 2026</td><td>W Greenway Dr</td><td>Status</td><td><span class="tag warn">HOT 78</span></td><td>Greenway pattern: ask what changed and offer below asking</td></tr>
+<tr><td>Oct 21, 2026</td><td>W Greenway Dr</td><td>Back On Market</td><td><span class="tag warn">HOT 100</span></td><td>Greenway pattern: ask what changed and offer below asking</td></tr>
       </tbody></table></div>
-      <p class="fine">A test replay using alerts rebuilt from the published listing histories, not emails actually received. Dates and prices come from the ChatGPT research; I confirmed the Fleet resale listing on Compass, but Redfin's page for Greenway showed no 2026 events when I checked, so treat its timeline as reported, not confirmed.</p></div>
+      <p class="fine">Official records use their real dates. Listing alerts are rebuilt from the published MLS history, not emails actually received, so this shows what the radar does with the data, not proof that an alert would have reached you in time. A probate case alone scores 24, which put both homes at the top of the pre-listing list. Names from court records are kept out of this page.</p></div>
+    <h3 style="margin-top:22px">What the test changed</h3>
+    <div class="grid g2">
+      <div class="card"><h3>Fleet: speed, plus a 61-day warning</h3>
+        <p>Listed Apr 13, 2026 at $350,000 and pending the next day; sold May 8 at $355,000. The July listing at $615,000 was the renovated resale. Zillow showed the listing two days late, after it was already pending.</p>
+        <p class="note"><strong>Rule:</strong> watch new probate cases every week and match them to Tempe homes. When a watched home lists, it scores HOT at once: answer within 15 minutes and see it the same day.</p></div>
+      <div class="card"><h3>Greenway: follow-up, plus two early signs</h3>
+        <p>Listed Sep 21, 2026 at $350,000, as is; reported back on market Oct 14 and Oct 21; deed to an investor recorded Nov 18 (reported price $285,000). The probate case was three years old, and the city opened a code case five days before the listing.</p>
+        <p class="note"><strong>Rule:</strong> every return to market raises the score. Search up to $450,000 even if you plan to pay less, ask what changed, and offer below asking.</p></div>
+    </div>
   </section>
 
   <section id="score">
