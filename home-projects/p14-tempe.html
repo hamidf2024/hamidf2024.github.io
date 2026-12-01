@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tempe Deal Radar — Hamid Faghidi</title>
+<meta name="description" content="Project 14: an automatic radar for home deals in Tempe, Arizona. It reads listing alerts and official records, scores each home, and flags the ones to act on first.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+.fine{font-size:13px;color:var(--muted);margin:12px 0 0}
+.emptybox{border-style:dashed}
+.lede.sm{font-size:15px;margin:0 0 14px}
+td small{color:var(--muted)}
+.calc label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+.calc input,.calc select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--surface);color:var(--ink)}
+.calc .out{margin-top:16px;padding:14px 16px;border-radius:10px;background:color-mix(in srgb,var(--c-home) 10%,transparent)}
+.calc .out b{font-family:var(--serif);font-size:28px;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.steps li{margin-bottom:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">Hamid Faghidi</a>
+  <nav><a href="../#categories">Projects</a><a href="./">Home Projects</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="crumbs" style="padding-top:20px"><a href="../">Home</a><span class="sep">/</span><a href="./">Home Projects</a><span class="sep">/</span><a href="project-14.html">Project 14</a><span class="sep">/</span><span>Tempe Deal Radar</span></div>
+  <section class="hero" style="padding-top:28px">
+    <div class="eyebrow">Project 14 &middot; Tempe, Arizona &middot; Automatic deal finding</div>
+    <h1>Tempe Deal Radar</h1>
+    <p class="lede">An automatic watch on Tempe home deals. It reads listing alerts and official records, keeps a history of every home, and scores each one so the right homes get attention within minutes. It was built from two deals that were missed in 2026.</p>
+    <p style="margin-top:10px"><span class="tag warn">Status: live on official records; listing alerts need setup</span> <span class="tag muted">Last run: Dec 1, 2026, 12:40 PM Arizona time</span></p>
+    <nav class="toc" aria-label="On this page"><a href="#deals">Deals</a><a href="#setup">Setup</a><a href="#lessons">Why deals were missed</a><a href="#score">Scoring</a><a href="#offer">Max offer</a><a href="#sources">Sources</a><a href="#ideas">Ideas from competitors</a></nav>
+  </section>
+
+  <section aria-label="At a glance">
+    <div class="statstrip">
+      <div class="primary"><div class="k">Homes for sale tracked</div><div class="v">2</div><div class="s">in ZIPs 85281, 85282, 85283, 85284</div></div>
+      <div><div class="k">Pre-listing signals</div><div class="v">191</div><div class="s">code cases open 60+ days</div></div>
+      <div><div class="k">Sources reviewed</div><div class="v">47</div><div class="s">26 government</div></div>
+      <div><div class="k">Response target</div><div class="v">15 min</div><div class="s">decide in 60 min</div></div>
+    </div>
+  </section>
+
+  <section id="deals">
+    <h2>Deals, highest score first</h2>
+    <div class="card"><div class="table-scroll"><table>
+<thead><tr><th>Score</th><th>Street</th><th class="num">Price</th><th class="num">Beds / sq ft</th><th>Why it scored</th><th class="num">Max offer</th><th>Listing</th></tr></thead>
+<tbody>
+<tr><td><span class="tag good">WARM 59</span></td><td>S McAllister Ave<br><small>85283</small></td><td class="num">—</td><td class="num">— / 792</td><td>—<br><small>new +25, motivation words +10, official record (nts) +20, focus ZIP +4 · Trustee sale scheduled Dec 10, 2026</small></td><td class="num">needs ARV</td><td><a href="https://www.servicelinkauction.com/property-details/6615-s-mcallister-ave-tempe-85283-az-united-states-tps" target="_blank" rel="noopener">Open listing →</a></td></tr>
+<tr><td><span class="tag good">WARM 59</span></td><td>E Bell De Mar Dr<br><small>85283</small></td><td class="num">—</td><td class="num">— / —</td><td>—<br><small>new +25, motivation words +10, official record (nts) +20, focus ZIP +4 · Trustee sale scheduled Dec 31, 2026</small></td><td class="num">needs ARV</td><td><a href="https://www.servicelinkauction.com/property-details/1171-east-bell-de-mar-drive-tempe-85283-az-united-states-tps" target="_blank" rel="noopener">Open listing →</a></td></tr>
+</tbody></table></div><p class="fine">Highest score first. House numbers are left off this page; the listing link shows them. On Dec 1, 2026, HUD, Auction.com, Xome and Tiffany &amp; Bosco showed no Tempe homes; these came from ServiceLink Auction. Trustee sales are cash sales and are often postponed or cancelled. Regular listings will appear once the alert feed is connected.</p></div>
+    <h3 style="margin-top:22px">Before they list: official records</h3>
+    <p class="lede sm">191 Tempe addresses have a city code case open 60 days or more (113 in the focus ZIPs). These are not for sale; they are places where an owner may be struggling with the property. The 40 with the highest score and the oldest cases are shown.</p>
+<div class="card"><div class="table-scroll"><table><thead><tr><th>Street</th><th>ZIP</th><th>Record</th><th>Open since</th><th>Detail</th><th class="num">Score</th></tr></thead><tbody>
+<tr><td>E Vaughn Dr</td><td>85283</td><td>City code case</td><td>2020-12-11</td><td>1 open case: nuisance</td><td class="num">16</td></tr>
+<tr><td>E Meadow Dr</td><td>85282</td><td>City code case</td><td>2023-09-05</td><td>1 open case: nuisance, zoning</td><td class="num">16</td></tr>
+<tr><td>S Judd St</td><td>85282</td><td>City code case</td><td>2024-05-20</td><td>1 open case: nuisance, zoning</td><td class="num">16</td></tr>
+<tr><td>S Mill Ave</td><td>85282</td><td>City code case</td><td>2024-09-18</td><td>2 open cases: nuisance, zoning</td><td class="num">16</td></tr>
+<tr><td>E Concorda Dr</td><td>85282</td><td>City code case</td><td>2025-02-14</td><td>1 open case: nuisance</td><td class="num">16</td></tr>
+<tr><td>E Aepli Dr</td><td>85282</td><td>City code case</td><td>2025-02-14</td><td>1 open case: nuisance</td><td class="num">16</td></tr>
+<tr><td>E Pegasus Dr</td><td>85283</td><td>City code case</td><td>2025-03-21</td><td>1 open case: nuisance, zoning</td><td class="num">16</td></tr>
+<tr><td>S Parkside Dr</td><td>85283</td><td>City code case</td><td>2025-06-06</td><td>1 open case: zoning</td><td class="num">16</td></tr>
+<tr><td>W Hermosa Dr</td><td>85282</td><td>City code case</td><td>2025-07-29</td><td>3 open cases: rental housing, nuisance, zoning</td><td class="num">16</td></tr>
+<tr><td>W Tulane Dr</td><td>85283</td><td>City code case</td><td>2025-09-02</td><td>1 open case: nuisance</td><td class="num">16</td></tr>
+<tr><td>E Stephens Dr</td><td>85283</td><td>City code case</td><td>2025-09-11</td><td>1 open case: nuisance, zoning</td><td class="num">16</td></tr>
+<tr><td>E Alameda Dr</td><td>85282</td><td>City code case</td><td>2025-09-18</td><td>1 open case: zoning</td><td class="num">16</td></tr>
+<tr><td>E Alameda Dr</td><td>85282</td><td>City code case</td><td>2025-09-18</td><td>1 open case: zoning</td><td class="num">16</td></tr>
+<tr><td>E Fremont Dr</td><td>85282</td><td>City code case</td><td>2025-10-15</td><td>1 open case: nuisance, zoning</td><td class="num">16</td></tr>
+<tr><td>E Fremont Dr</td><td>85282</td><td>City code case</td><td>2025-10-15</td><td>1 open case: nuisance, zoning</td><td class="num">16</td></tr>
+<tr><td>E Laguna Dr</td><td>85282</td><td>City code case</td><td>2025-11-10</td><td>1 open case: nuisance</td><td class="num">16</td></tr>
+<tr><td>E Malibu Dr</td><td>85282</td><td>City code case</td><td>2025-12-05</td><td>1 open case: nuisance</td><td class="num">16</td></tr>
+<tr><td>E Manhatton Dr</td><td>85282</td><td>City code case</td><td>2026-01-05</td><td>1 open case: nuisance, zoning</td><td class="num">16</td></tr>
+<tr><td>E Hermosa Dr</td><td>85282</td><td>City code case</td><td>2026-01-15</td><td>1 open case: nuisance</td><td class="num">16</td></tr>
+<tr><td>W Geneva Dr</td><td>85282</td><td>City code case</td><td>2026-02-02</td><td>1 open case: nuisance, zoning</td><td class="num">16</td></tr>
+<tr><td>West La Jolla Drive</td><td>85282</td><td>City code case</td><td>2026-02-04</td><td>1 open case: nuisance, zoning</td><td class="num">16</td></tr>
+<tr><td>E Concorda Dr</td><td>85282</td><td>City code case</td><td>2026-02-18</td><td>1 open case: nuisance</td><td class="num">16</td></tr>
+<tr><td>S La Rosa Dr</td><td>85282</td><td>City code case</td><td>2026-02-20</td><td>1 open case: nuisance, zoning</td><td class="num">16</td></tr>
+<tr><td>E El Parque Dr</td><td>85282</td><td>City code case</td><td>2026-03-04</td><td>1 open case: nuisance, zoning</td><td class="num">16</td></tr>
+<tr><td>W Greenway Dr</td><td>85282</td><td>City code case</td><td>2026-03-10</td><td>1 open case: nuisance</td><td class="num">16</td></tr>
+<tr><td>S Lakeshore Dr</td><td>85283</td><td>City code case</td><td>2026-03-11</td><td>1 open case: nuisance, zoning</td><td class="num">16</td></tr>
+<tr><td>E Harvard Dr</td><td>85283</td><td>City code case</td><td>2026-03-17</td><td>1 open case: nuisance, zoning</td><td class="num">16</td></tr>
+<tr><td>E Cornell Dr</td><td>85283</td><td>City code case</td><td>2026-03-30</td><td>1 open case: nuisance</td><td class="num">16</td></tr>
+<tr><td>E Westchester Dr</td><td>85283</td><td>City code case</td><td>2026-04-06</td><td>1 open case: nuisance, zoning</td><td class="num">16</td></tr>
+<tr><td>E Concorda Dr</td><td>85282</td><td>City code case</td><td>2026-04-23</td><td>1 open case: nuisance</td><td class="num">16</td></tr>
+<tr><td>E La Donna Dr</td><td>85283</td><td>City code case</td><td>2026-05-05</td><td>1 open case: nuisance, zoning</td><td class="num">16</td></tr>
+<tr><td>E Alameda Dr</td><td>85282</td><td>City code case</td><td>2026-05-11</td><td>1 open case: nuisance, zoning</td><td class="num">16</td></tr>
+<tr><td>E Vaughn Dr</td><td>85283</td><td>City code case</td><td>2026-05-15</td><td>1 open case: zoning</td><td class="num">16</td></tr>
+<tr><td>E Alameda Dr</td><td>85282</td><td>City code case</td><td>2026-05-18</td><td>1 open case: nuisance</td><td class="num">16</td></tr>
+<tr><td>E Fremont Dr</td><td>85282</td><td>City code case</td><td>2026-05-28</td><td>1 open case: zoning, nuisance</td><td class="num">16</td></tr>
+<tr><td>W Huntington Dr</td><td>85282</td><td>City code case</td><td>2026-06-10</td><td>1 open case: nuisance, zoning</td><td class="num">12</td></tr>
+<tr><td>E Divot Dr</td><td>85283</td><td>City code case</td><td>2026-06-10</td><td>1 open case: nuisance</td><td class="num">12</td></tr>
+<tr><td>W Duke Dr</td><td>85283</td><td>City code case</td><td>2026-06-11</td><td>1 open case: nuisance</td><td class="num">12</td></tr>
+<tr><td>S Bradley Dr</td><td>85283</td><td>City code case</td><td>2026-06-23</td><td>1 open case: zoning</td><td class="num">12</td></tr>
+<tr><td>W Riviera Dr</td><td>85282</td><td>City code case</td><td>2026-07-15</td><td>1 open case: nuisance</td><td class="num">12</td></tr>
+</tbody></table></div>
+<p class="fine">Source: City of Tempe open data (active code-violation cases), pulled Dec 1, 2026. House numbers are kept in the private project files. A code case is not proof the owner wants to sell, and some addresses are apartments or businesses; check the owner on the Assessor's site first. Arizona law restricts some door-to-door and phone solicitation; ask your agent before contacting owners.</p></div>
+  </section>
+
+  <section id="setup">
+    <h2>Setup: three steps to make it automatic</h2>
+    <div class="grid g2">
+      <div class="card"><ol class="steps">
+        <li><strong>Ask an ARMLS agent for a Flexmls ASAP subscription</strong> for Tempe 85281, 85282, 85283, 85284, $250,000–$450,000, with <em>Coming Soon</em> selected, Preview Mode off, and status changes included. Click the opt-in link in the first email.</li>
+        <li><strong>Add instant saved-search emails</strong> on Redfin and Zillow for the same area as a backup.</li>
+        <li><strong>Label those emails <code>tempe-alerts</code> in Gmail</strong> and reconnect Gmail to Claude. The scheduled run reads that label, scores every home and updates this page.</li>
+      </ol></div>
+      <div class="card"><h3>Feeds</h3><ul>
+<li><span class="tag warn">needs setup</span> <strong>Listing alert emails (Flexmls/ARMLS, Redfin, Zillow, Realtor.com)</strong>: Scheduled run reads Gmail label &#x27;tempe-alerts&#x27; (or the search in RUNBOOK.md) (minutes (Flexmls ASAP))</li>
+<li><span class="tag good">live</span> <strong>HUD Home Store (official)</strong>: Scheduled run checks Tempe on hudhomestore.gov (daily)</li>
+<li><span class="tag good">live</span> <strong>City of Tempe code-violation cases (official open data)</strong>: Scheduled run pulls active cases from Tempe&#x27;s public GIS service (daily)</li>
+<li><span class="tag good">live</span> <strong>Trustee-sale and auction sites (ServiceLink, Auction.com, Xome, Tiffany &amp; Bosco)</strong>: Weekly check for Tempe ZIPs (weekly)</li>
+<li><span class="tag good">live</span> <strong>Manual adds (tempe/manual.csv)</strong>: Add any lead from an agent, wholesaler or drive-by (when added)</li>
+<li><span class="tag muted">guided</span> <strong>Maricopa probate docket (official)</strong>: Weekly guided check; match decedent to Tempe property via Assessor (weekly)</li>
+<li><span class="tag muted">guided</span> <strong>Maricopa Recorder Notices of Trustee Sale (official, document code NS)</strong>: Weekly guided check by document code (weekly)</li>
+      </ul><p class="fine">Listing websites block automated copying, so the radar uses the alert emails they send you, plus official government sites.</p></div>
+    </div>
+  </section>
+
+  <section id="lessons">
+    <h2>Why two deals were missed, and the rule each one created</h2>
+    <div class="grid g2">
+      <div class="card"><h3>E Fleet Dr, 85283: speed</h3>
+        <p>Listed Apr 13, 2026 at $350,000 as a probate sale with roof damage and a dead pool. Under contract the next day; closed May 8 at $355,000. The July listing at $615,000 was the renovated resale, so July was already too late.</p>
+        <p class="note"><strong>Fleet pattern:</strong> a new listing with probate or condition wording scores HOT. Answer within 15 minutes, decide within the hour, see it the same day.</p></div>
+      <div class="card"><h3>W Greenway Dr, 85282: follow-up</h3>
+        <p>Listed Sep 21, 2026 at $350,000, as is. It went under contract and came back twice (Oct 14 and Oct 21), then sold Nov 20 for $285,000. That is 18.6% under asking, with no public price cut first.</p>
+        <p><strong>New finding:</strong> the city opened a code case on this home (nuisance and rental housing) on Sep 16, 2026, five days before it was listed. The radar now watches those cases.</p>
+        <p class="note"><strong>Greenway pattern:</strong> every return to market raises the score. Search up to $450,000 even if you plan to pay less, ask what changed, and offer below asking.</p></div>
+    </div>
+    <h3 style="margin-top:22px">Replay: how the radar scores those two homes</h3>
+    <div class="card"><div class="table-scroll"><table>
+      <thead><tr><th>Date</th><th>Home</th><th>Event</th><th>Score</th><th>Playbook</th></tr></thead>
+      <tbody>
+<tr><td>Apr 13, 2026</td><td>E Fleet Dr</td><td>New</td><td><span class="tag warn">HOT 77</span></td><td>Fleet pattern: new distressed listing, act within the hour</td></tr>
+<tr><td>Sep 21, 2026</td><td>W Greenway Dr</td><td>New</td><td><span class="tag good">WARM 56</span></td><td>Fleet pattern: new distressed listing, act within the hour</td></tr>
+<tr><td>Oct 7, 2026</td><td>W Greenway Dr</td><td>Status</td><td><span class="tag muted">WATCH 31</span></td><td>—</td></tr>
+<tr><td>Oct 14, 2026</td><td>W Greenway Dr</td><td>Back On Market</td><td><span class="tag good">WARM 50</span></td><td>Greenway pattern: ask what changed and offer below asking</td></tr>
+<tr><td>Oct 16, 2026</td><td>W Greenway Dr</td><td>Status</td><td><span class="tag good">WARM 50</span></td><td>Greenway pattern: ask what changed and offer below asking</td></tr>
+<tr><td>Oct 21, 2026</td><td>W Greenway Dr</td><td>Back On Market</td><td><span class="tag warn">HOT 75</span></td><td>Greenway pattern: ask what changed and offer below asking</td></tr>
+      </tbody></table></div>
+      <p class="fine">A test replay using alerts rebuilt from the published listing histories, not emails actually received. Dates and prices come from the ChatGPT research; I confirmed the Fleet resale listing on Compass, but Redfin's page for Greenway showed no 2026 events when I checked, so treat its timeline as reported, not confirmed.</p></div>
+  </section>
+
+  <section id="score">
+    <h2>How a home is scored</h2>
+    <div class="grid g2">
+      <div class="card"><div class="table-scroll"><table><thead><tr><th>Signal</th><th class="num">Points</th></tr></thead><tbody><tr><td>Coming Soon listing</td><td class='num'>+30</td></tr><tr><td>New listing</td><td class='num'>+25</td></tr><tr><td>Back on market (each time, within 7 days)</td><td class='num'>+25</td></tr><tr><td>Price cut</td><td class='num'>+15</td></tr><tr><td>Official probate or trustee-sale record</td><td class='num'>+20</td></tr><tr><td>City code case (+4 more if open 180+ days)</td><td class='num'>+8</td></tr><tr><td>Probate / estate wording</td><td class='num'>+15</td></tr><tr><td>Condition words (as-is, fixer, original…), 6 each, max</td><td class='num'>+18</td></tr><tr><td>At or under target price $350,000</td><td class='num'>+15</td></tr><tr><td>Motivation words, max</td><td class='num'>+10</td></tr><tr><td>Listed 30+ days</td><td class='num'>+8</td></tr><tr><td>In the negotiation band above target</td><td class='num'>+8</td></tr><tr><td>Focus ZIP (85282, 85283)</td><td class='num'>+4</td></tr></tbody></table></div>
+      <p class="fine">Signals stack, up to 100. HOT is 60+, WARM is 40+. The weights are starting values in <code>tempe/config.json</code> and should be tuned after the first month.</p></div>
+      <div class="card"><h3>Buy box</h3><ul>
+        <li><strong>Area:</strong> Tempe 85281, 85282, 85283, 85284; focus on 85282 and 85283</li>
+        <li><strong>Search band:</strong> $250,000–$450,000</li>
+        <li><strong>Target buy price:</strong> up to $350,000</li>
+        <li><strong>Types:</strong> single family, townhouse</li>
+      </ul><p class="fine">These numbers are my starting assumptions from the two missed deals. Tell me your real budget and financing and I'll change them.</p></div>
+    </div>
+  </section>
+
+  <section id="offer">
+    <h2>Maximum offer calculator</h2>
+    <div class="grid g2">
+      <div class="card calc">
+        <div class="two"><div><label for="arv">Resale value after repairs ($)</label><input id="arv" type="number" value="430000" step="5000"></div>
+        <div><label for="sqft">Square feet</label><input id="sqft" type="number" value="1500" step="50"></div></div>
+        <div class="two"><div><label for="rehab">Repair level</label><select id="rehab"><option value="25">Light ($25/sq ft)</option><option value="45" selected>Medium ($45/sq ft)</option><option value="70">Heavy ($70/sq ft)</option></select></div>
+        <div><label for="costs">Buying, holding, selling costs (%)</label><input id="costs" type="number" value="10"></div></div>
+        <div class="two"><div><label for="profit">Profit wanted (%)</label><input id="profit" type="number" value="15"></div>
+        <div><label for="minp">Minimum profit ($)</label><input id="minp" type="number" value="40000" step="5000"></div></div>
+        <div class="out">Maximum offer<b id="mao">—</b><span id="maod" class="fine"></span></div>
+      </div>
+      <div class="card"><h3>The formula</h3>
+        <p>Maximum offer = resale value − repairs − costs − profit.</p>
+        <ul><li>Repair costs per square foot and the percentages are planning assumptions, not contractor bids.</li>
+        <li>Resale value must come from recent nearby sales. Until you or your agent enter a value per ZIP, the radar shows "needs ARV" instead of guessing.</li>
+        <li>For a rental, run a separate rent and expense check.</li></ul>
+        <p class="fine">Not investment advice. Check every number with a licensed agent, a contractor and your lender.</p></div>
+    </div>
+  </section>
+
+  <section id="sources">
+    <h2>Sources reviewed for Tempe</h2>
+    <p class="lede sm">47 sources, 26 of them government. "ChatGPT" marks the ones the earlier research suggested; I re-checked each on Dec 1, 2026.</p>
+<h3 style="margin-top:22px">Listing alerts (fastest)</h3>
+<div class="card"><div class="table-scroll"><table>
+<thead><tr><th>Source</th><th>Verdict</th><th>Speed</th><th>Cost</th><th>What I checked</th><th>How the radar uses it</th></tr></thead>
+<tbody>
+<tr><td><a href="https://help.flexmls.com/en/subscriptions.html" target="_blank" rel="noopener">ARMLS / Flexmls ASAP subscription (through your agent)</a> <span class='tag muted'>ChatGPT</span></td><td><strong>Core</strong></td><td>Minutes</td><td>Free with an ARMLS agent</td><td>Verified: Flexmls says ASAP sends alerts within minutes; with Preview Mode off they skip agent approval; nothing arrives until the email opt-in link is clicked.</td><td>Main live feed. Alerts land in Gmail and the radar reads them.</td></tr>
+<tr><td><a href="https://armls.com/how-to-include-coming-soon-listings-in-subscriptions" target="_blank" rel="noopener">ARMLS Coming Soon status</a> <span class='tag muted'>ChatGPT</span></td><td><strong>Core</strong></td><td>Before public sites</td><td>Free with an ARMLS agent</td><td>Verified: Coming Soon is kept off IDX and syndication sites but can go into client subscriptions; it must be selected manually. ARMLS staff say up to 30 days.</td><td>Ask your agent to add Coming Soon to the ASAP search.</td></tr>
+<tr><td><a href="https://www.redfin.com/city/18607/AZ/Tempe" target="_blank" rel="noopener">Redfin saved search (instant email)</a></td><td><strong>Use</strong></td><td>Minutes to hours</td><td>Free</td><td>Public portal; history can differ from the MLS (Greenway page showed no 2026 events when checked).</td><td>Backup alert stream into Gmail.</td></tr>
+<tr><td><a href="https://www.zillow.com/tempe-az/" target="_blank" rel="noopener">Zillow saved search (instant email)</a> <span class='tag muted'>ChatGPT</span></td><td><strong>Use</strong></td><td>Minutes to hours</td><td>Free</td><td>ChatGPT noted Zillow showed Fleet listed Apr 15 vs Apr 13 elsewhere; treat as backup, not first source.</td><td>Backup alert stream into Gmail.</td></tr>
+</tbody></table></div></div>
+<h3 style="margin-top:22px">Government: federal</h3>
+<div class="card"><div class="table-scroll"><table>
+<thead><tr><th>Source</th><th>Verdict</th><th>Speed</th><th>Cost</th><th>What I checked</th><th>How the radar uses it</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.hudhomestore.gov/" target="_blank" rel="noopener">HUD Home Store</a> <span class='tag good'>Gov</span></td><td><strong>Core</strong></td><td>Daily</td><td>Free</td><td>Official. 0 HUD homes in Tempe on Dec 1, 2026.</td><td>Checked by every scheduled run.</td></tr>
+<tr><td><a href="https://vrmproperties.com/" target="_blank" rel="noopener">VA-owned homes (VRM, VA&#x27;s contractor)</a> <span class='tag good'>Gov</span></td><td><strong>Use</strong></td><td>Daily</td><td>Free</td><td>VRM is a private company with a VA contract to sell VA-acquired homes; offers Vendee financing. Buy through a local broker.</td><td>Weekly check for Tempe.</td></tr>
+<tr><td><a href="https://properties.sc.egov.usda.gov/resales/public/searchSFH" target="_blank" rel="noopener">USDA RD/FSA Resales</a> <span class='tag good'>Gov</span></td><td><strong>Low for Tempe</strong></td><td>Weekly</td><td>Free</td><td>Official federal portal for USDA-owned homes, mostly in rural areas; Tempe is urban, so listings are unlikely.</td><td>Monthly glance.</td></tr>
+<tr><td><a href="https://www.treasury.gov/auctions/treasury/rp/index.shtml" target="_blank" rel="noopener">U.S. Treasury seized real property auctions</a> <span class='tag good'>Gov</span></td><td><strong>Watch</strong></td><td>Per auction</td><td>Free; deposit to bid</td><td>Official: seized homes and land sold by online auction through contractor CWS; open to the public, no broker needed; free email notices.</td><td>Sign up for email notices; rare in Tempe.</td></tr>
+<tr><td><a href="https://www.usmarshals.gov/what-we-do/asset-forfeiture" target="_blank" rel="noopener">U.S. Marshals forfeited property</a> <span class='tag good'>Gov</span></td><td><strong>Watch</strong></td><td>Per sale</td><td>Free</td><td>Forfeited real estate is usually listed by brokers on the MLS or auctioned by contractors.</td><td>Covered by MLS alerts; check occasionally.</td></tr>
+<tr><td><a href="https://realestatesales.gov/" target="_blank" rel="noopener">GSA RealEstateSales.gov</a> <span class='tag good'>Gov</span></td><td><strong>Low for homes</strong></td><td>Per sale</td><td>Free</td><td>Official federal marketplace; GSA says its sales are typically commercial-type properties.</td><td>Quarterly glance.</td></tr>
+<tr><td><a href="https://www.irsauctions.gov/" target="_blank" rel="noopener">IRS seized property auctions</a> <span class='tag good'>Gov</span></td><td><strong>Watch</strong></td><td>Per auction</td><td>Free; no buyer&#x27;s premium</td><td>Official: real estate seized for unpaid taxes; sold as is; the owner can redeem real estate for 180 days after the sale.</td><td>Monthly glance for Maricopa County.</td></tr>
+<tr><td><a href="https://www.fdic.gov/buying/owned" target="_blank" rel="noopener">FDIC real estate from failed banks</a> <span class='tag good'>Gov</span></td><td><strong>Low for Tempe</strong></td><td>Per listing</td><td>Free</td><td>Official: sold through brokers, auctions and direct sales; inventory depends on bank failures.</td><td>Quarterly glance.</td></tr>
+<tr><td><a href="https://www.azb.uscourts.gov/" target="_blank" rel="noopener">U.S. Bankruptcy Court, District of Arizona (trustee sales of homes)</a> <span class='tag good'>Gov</span></td><td><strong>Advanced</strong></td><td>Per case</td><td>PACER fees for documents</td><td>Local rule 6004-1: property sales need a motion, notice and a chance for a hearing, so sale notices are public. Not every bankruptcy home is for sale.</td><td>Only with an attorney or agent who works bankruptcy sales.</td></tr>
+<tr><td><a href="https://www.usa.gov/real-estate-sales" target="_blank" rel="noopener">USA.gov directory of government real estate sales</a> <span class='tag good'>Gov</span></td><td><strong>Reference</strong></td><td>Reference</td><td>Free</td><td>Official index of federal agencies that sell homes.</td><td>Reference list.</td></tr>
+</tbody></table></div></div>
+<h3 style="margin-top:22px">Government-sponsored (GSE)</h3>
+<div class="card"><div class="table-scroll"><table>
+<thead><tr><th>Source</th><th>Verdict</th><th>Speed</th><th>Cost</th><th>What I checked</th><th>How the radar uses it</th></tr></thead>
+<tbody>
+<tr><td><a href="https://homepath.fanniemae.com/" target="_blank" rel="noopener">Fannie Mae HomePath</a></td><td><strong>Use</strong></td><td>Daily</td><td>Free</td><td>Fannie Mae-owned homes; owner-occupant First Look period.</td><td>Weekly check; most also hit the MLS.</td></tr>
+<tr><td><a href="https://www.homesteps.com/" target="_blank" rel="noopener">Freddie Mac HomeSteps</a></td><td><strong>Use</strong></td><td>Daily</td><td>Free</td><td>Freddie Mac-owned homes; owner-occupant first look.</td><td>Weekly check; most also hit the MLS.</td></tr>
+</tbody></table></div></div>
+<h3 style="margin-top:22px">Government: Arizona</h3>
+<div class="card"><div class="table-scroll"><table>
+<thead><tr><th>Source</th><th>Verdict</th><th>Speed</th><th>Cost</th><th>What I checked</th><th>How the radar uses it</th></tr></thead>
+<tbody>
+<tr><td><a href="https://homeplusaz.com/" target="_blank" rel="noopener">Arizona IDA HOME+PLUS down payment assistance</a> <span class='tag good'>Gov</span></td><td><strong>Use (buyers who will live in the home)</strong></td><td>Financing</td><td>Free program</td><td>Up to 4% down payment/closing help, statewide, year-round, income cap applies.</td><td>Financing tool, not a deal source.</td></tr>
+<tr><td><a href="https://housing.az.gov/node/3138" target="_blank" rel="noopener">Arizona Department of Housing homebuyer programs</a> <span class='tag good'>Gov</span></td><td><strong>Use (buyers who will live in the home)</strong></td><td>Financing</td><td>Free program</td><td>Lists Arizona is Home and HOME Plus.</td><td>Financing reference.</td></tr>
+<tr><td><a href="https://arizonapublicnotices.com/" target="_blank" rel="noopener">Arizona public notices (newspaper legal notices, statewide)</a></td><td><strong>Use</strong></td><td>Weekly</td><td>Free</td><td>Run by the Arizona Media Association; searchable by keyword. Trustee sales must be published weekly for four weeks; probate notices to creditors also appear.</td><td>Keyword search &#x27;Tempe&#x27; + &#x27;trustee&#x27; or &#x27;estate&#x27; as a cross-check on the county records.</td></tr>
+<tr><td><a href="https://azdot.gov/properties" target="_blank" rel="noopener">ADOT excess land sales</a> <span class='tag good'>Gov</span></td><td><strong>Low for homes</strong></td><td>Per auction</td><td>Free</td><td>Vacant land and commercial parcels.</td><td>Not a home source.</td></tr>
+<tr><td><a href="https://services.azre.gov/publicdatabase/" target="_blank" rel="noopener">ADRE license lookup</a> <span class='tag good'>Gov</span></td><td><strong>Verify</strong></td><td>Reference</td><td>Free</td><td>Official license check for agents and wholesalers.</td><td>Check anyone offering a deal.</td></tr>
+</tbody></table></div></div>
+<h3 style="margin-top:22px">Government: Maricopa County</h3>
+<div class="card"><div class="table-scroll"><table>
+<thead><tr><th>Source</th><th>Verdict</th><th>Speed</th><th>Cost</th><th>What I checked</th><th>How the radar uses it</th></tr></thead>
+<tbody>
+<tr><td><a href="https://recorder.maricopa.gov/recording/document-search.html" target="_blank" rel="noopener">Recorder document search (Notices of Trustee Sale)</a> <span class='tag good'>Gov</span> <span class='tag muted'>ChatGPT</span></td><td><strong>Use (guided weekly)</strong></td><td>Days after recording</td><td>Free</td><td>Verified the official search exists; documents need a parcel/Assessor lookup to get the address. Arizona sales come no sooner than 91 days after the notice is recorded, so there&#x27;s time to reach owners.</td><td>Weekly guided check feeds the distress list.</td></tr>
+<tr><td><a href="https://recorder.maricopa.gov/recording/document-codes.html" target="_blank" rel="noopener">Recorder document codes (NS = Notice of Trustee&#x27;s Sale, CQ = cancellation)</a> <span class='tag good'>Gov</span></td><td><strong>Use</strong></td><td>Reference</td><td>Free</td><td>Official code list; the Recorder&#x27;s FAQ says to search foreclosures by the Notice of Trustee Sale code and a date range.</td><td>Codes for the weekly trustee-notice check; a CQ record means the sale was cancelled.</td></tr>
+<tr><td><a href="https://www.superiorcourt.maricopa.gov/docket/ProbateCourtCases/" target="_blank" rel="noopener">Superior Court probate case information</a> <span class='tag good'>Gov</span> <span class='tag muted'>ChatGPT</span></td><td><strong>Use (guided weekly)</strong></td><td>Within ~24 h of filing</td><td>Free</td><td>Verified the official probate case search exists; docket entries are audited up to 24 hours after they&#x27;re added. A case does not mean the home will be sold.</td><td>Weekly guided check; match the decedent to a Tempe parcel.</td></tr>
+<tr><td><a href="https://mcassessor.maricopa.gov/" target="_blank" rel="noopener">Assessor parcel search, data downloads and API</a> <span class='tag good'>Gov</span></td><td><strong>Core for verification</strong></td><td>Reference</td><td>Free (API needs a free token)</td><td>Official owner, parcel and sale data; free bulk downloads and a token-based API.</td><td>Turns probate and trustee-notice records into Tempe addresses; owner check on every lead.</td></tr>
+<tr><td><a href="https://treasurer.maricopa.gov/" target="_blank" rel="noopener">Treasurer tax lien sale and tax-deeded land sales</a> <span class='tag good'>Gov</span></td><td><strong>Low for homes</strong></td><td>February lien sale; deeded land as needed</td><td>Free to view</td><td>Arizona tax sales sell liens, not homes; deeded-land sales are usually vacant parcels.</td><td>Not a home source.</td></tr>
+<tr><td><a href="https://www.mcso.org/Documents/JudicialEnforcement/Sales%20Information.pdf" target="_blank" rel="noopener">Sheriff&#x27;s sales (judicial enforcement)</a> <span class='tag good'>Gov</span></td><td><strong>Watch</strong></td><td>Per sale</td><td>Free</td><td>Official: sold as is, no inspections, no title warranty; notices in the Arizona Business Gazette and posted on the property.</td><td>Rare for homes; check monthly.</td></tr>
+<tr><td><a href="https://www.maricopa.gov/1145/Property-Auctions-Sales" target="_blank" rel="noopener">County Real Estate Department excess land auctions</a> <span class='tag good'>Gov</span></td><td><strong>Low for homes</strong></td><td>Per auction</td><td>Free</td><td>Excess Flood Control and MCDOT land; &#x27;nothing available&#x27; when checked.</td><td>Not a home source.</td></tr>
+<tr><td><a href="https://www.maricopa.gov/515/About" target="_blank" rel="noopener">Public Fiduciary</a> <span class='tag good'>Gov</span></td><td><strong>Watch</strong></td><td>Per estate</td><td>Free</td><td>Court-appointed personal representative for some estates; sells estate homes.</td><td>Relationship / occasional call.</td></tr>
+</tbody></table></div></div>
+<h3 style="margin-top:22px">Government: City of Tempe</h3>
+<div class="card"><div class="table-scroll"><table>
+<thead><tr><th>Source</th><th>Verdict</th><th>Speed</th><th>Cost</th><th>What I checked</th><th>How the radar uses it</th></tr></thead>
+<tbody>
+<tr><td><a href="https://data.tempe.gov/apps/tempegov::code-violation-live-map" target="_blank" rel="noopener">Tempe open data: active code-violation cases</a> <span class='tag good'>Gov</span></td><td><strong>Core</strong></td><td>Daily</td><td>Free (open data, CC-BY)</td><td>Tested Dec 1, 2026: the city&#x27;s public GIS service returned 986 active cases with addresses and violation types. The Greenway home had a nuisance and rental-housing case opened Sep 16, 2026, five days before it was listed.</td><td>Pulled automatically; cases open 60+ days feed the pre-listing list and add points to any listed home.</td></tr>
+<tr><td><a href="https://tempe.gov/government/community-health-and-human-services/housing-services/affordable-housing/affordable-housing-programs" target="_blank" rel="noopener">Tempe CAMP / E-CAMP down payment assistance</a> <span class='tag good'>Gov</span></td><td><strong>Use (first-time buyers who will live in the home)</strong></td><td>Financing</td><td>Free program</td><td>Deferred loans for first-time buyers of a primary home in Tempe; E-CAMP for workforce housing.</td><td>Financing tool for qualifying buyers.</td></tr>
+<tr><td><a href="https://www.newtowncdc.org/" target="_blank" rel="noopener">Newtown CDC community land trust homes</a></td><td><strong>Niche</strong></td><td>Per release</td><td>Free</td><td>Nonprofit partner of Tempe and Maricopa County; restricted resale price, owner-occupancy required.</td><td>For buyers who will live in the home, not investors.</td></tr>
+<tr><td><a href="https://epermits.tempe.gov/citizenaccess/Welcome.aspx" target="_blank" rel="noopener">Tempe Citizen Access (permits, code enforcement)</a> <span class='tag good'>Gov</span> <span class='tag muted'>ChatGPT</span></td><td><strong>Due diligence</strong></td><td>Reference</td><td>Free</td><td>Official permit portal; good for repair history, not for finding deals.</td><td>Check permits on every HOT lead.</td></tr>
+<tr><td><a href="https://www.tempe.gov/government/community-development/public-records-request" target="_blank" rel="noopener">Tempe public records requests</a> <span class='tag good'>Gov</span> <span class='tag muted'>ChatGPT</span></td><td><strong>Not for discovery</strong></td><td>~20 business days (reported)</td><td>Free</td><td>Too slow for live deals (ChatGPT cites a 20-business-day average; not independently confirmed).</td><td>Background research only.</td></tr>
+</tbody></table></div></div>
+<h3 style="margin-top:22px">Auctions and trustee sales</h3>
+<div class="card"><div class="table-scroll"><table>
+<thead><tr><th>Source</th><th>Verdict</th><th>Speed</th><th>Cost</th><th>What I checked</th><th>How the radar uses it</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.auction.com/residential/AZ/Maricopa-county" target="_blank" rel="noopener">Auction.com (Maricopa)</a> <span class='tag muted'>ChatGPT</span></td><td><strong>Use</strong></td><td>Daily</td><td>Free; buyer premium on some</td><td>Trustee sales and bank-owned online auctions; no Tempe homes on Dec 1, 2026.</td><td>Weekly check.</td></tr>
+<tr><td><a href="https://www.xome.com/auctions/az/phoenix" target="_blank" rel="noopener">Xome (Phoenix)</a></td><td><strong>Use</strong></td><td>Daily</td><td>Free; buyer premium</td><td>Bank-owned and trustee auctions; no Tempe homes on Dec 1, 2026.</td><td>Weekly check.</td></tr>
+<tr><td><a href="https://www.servicelinkauction.com/arizona/phoenix" target="_blank" rel="noopener">ServiceLink Auction (Phoenix)</a></td><td><strong>Core</strong></td><td>Daily</td><td>Free</td><td>Dec 1, 2026: two Tempe trustee sales listed (Dec 10 and Dec 31, both in 85283).</td><td>Weekly check.</td></tr>
+<tr><td><a href="https://www.hubzu.com/" target="_blank" rel="noopener">Hubzu</a></td><td><strong>Use</strong></td><td>Daily</td><td>Free; buyer premium</td><td>Online auctions of foreclosed and bank-owned homes.</td><td>Weekly check.</td></tr>
+<tr><td><a href="https://www.realtybid.com/" target="_blank" rel="noopener">RealtyBid (Covius)</a></td><td><strong>Use</strong></td><td>Daily</td><td>Free; buyer premium</td><td>Real estate auctions and foreclosure listings.</td><td>Weekly check.</td></tr>
+<tr><td><a href="https://fs.tblaw.com/Sales/PendingSalesAz.aspx" target="_blank" rel="noopener">Tiffany &amp; Bosco pending Arizona trustee sales</a></td><td><strong>Use</strong></td><td>Daily</td><td>Free</td><td>A major Arizona trustee&#x27;s own sale list with opening bids; 46 pending files, none in Tempe on the first page, Dec 1, 2026.</td><td>Weekly check for Tempe ZIPs.</td></tr>
+</tbody></table></div></div>
+<h3 style="margin-top:22px">Off-market and investor channels</h3>
+<div class="card"><div class="table-scroll"><table>
+<thead><tr><th>Source</th><th>Verdict</th><th>Speed</th><th>Cost</th><th>What I checked</th><th>How the radar uses it</th></tr></thead>
+<tbody>
+<tr><td><a href="https://azreia.org/phoenix-real-estate-club/" target="_blank" rel="noopener">AZREIA Phoenix Real Estate Club</a> <span class='tag muted'>ChatGPT</span></td><td><strong>Use</strong></td><td>Monthly</td><td>Complimentary ticket offered</td><td>Verified: 2nd Monday monthly; Haves &amp; Wants and deal sharing.</td><td>Meet 3–5 active Tempe acquisition operators; give them your buy box.</td></tr>
+<tr><td><a href="https://public.networthrealtyusa.com/cities/11/Phoenix" target="_blank" rel="noopener">NetWorth Realty Phoenix</a> <span class='tag muted'>ChatGPT</span></td><td><strong>Test</strong></td><td>Weekly</td><td>Free to browse</td><td>Verified: early access to off-market inventory is tied to financing through 212 Loans (Preferred Buyers Club); window length not stated. Get terms in writing.</td><td>Compare total cost (price + loan) before using early access.</td></tr>
+<tr><td><a href="https://www.newwestern.com/office/phoenix/" target="_blank" rel="noopener">New Western Phoenix</a> <span class='tag muted'>ChatGPT</span></td><td><strong>Use</strong></td><td>Weekly</td><td>Free</td><td>Off-market investment inventory; no evidence that joining puts you ahead of other buyers.</td><td>Second inventory stream; verify pricing.</td></tr>
+<tr><td><a href="https://investorlift.com/marketplace/" target="_blank" rel="noopener">InvestorLift marketplace</a></td><td><strong>Test</strong></td><td>Minutes</td><td>Free buyer account</td><td>Wholesaler marketplace; Buy Box and verified buyers get priority access to restricted deals.</td><td>Set a Tempe buy box; deals are mostly contract assignments.</td></tr>
+</tbody></table></div></div>
+<h3 style="margin-top:22px">Paid data (test before buying)</h3>
+<div class="card"><div class="table-scroll"><table>
+<thead><tr><th>Source</th><th>Verdict</th><th>Speed</th><th>Cost</th><th>What I checked</th><th>How the radar uses it</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.propertyradar.com/coverage/arizona" target="_blank" rel="noopener">PropertyRadar</a> <span class='tag muted'>ChatGPT</span></td><td><strong>Test first</strong></td><td>Daily (monitored lists)</td><td>Paid subscription</td><td>Verified: Maricopa court-sourced probate since Nov 2024; trustee-sale tracking since Aug 2009; monitored lists with automations and webhooks.</td><td>If bought, its list alerts can feed the radar inbox.</td></tr>
+<tr><td><a href="https://www.propstream.com/faq" target="_blank" rel="noopener">PropStream</a> <span class='tag muted'>ChatGPT</span></td><td><strong>Test second</strong></td><td>Varies by dataset</td><td>Paid subscription</td><td>Mixes public-record, private and MLS data; refresh timing varies by dataset.</td><td>Compare against PropertyRadar on the same 20 Tempe homes.</td></tr>
+<tr><td><a href="https://www.privy.pro/" target="_blank" rel="noopener">Privy</a></td><td><strong>Optional</strong></td><td>MLS updates every 15 min (reported)</td><td>Paid subscription</td><td>MLS-based investor tool: investor-activity tracking and flip comps.</td><td>Idea source for the radar&#x27;s investor-activity panel.</td></tr>
+</tbody></table></div></div>
+  </section>
+
+  <section id="ideas">
+    <h2>Ideas taken from competing platforms</h2>
+    <div class="card"><div class="table-scroll"><table>
+      <thead><tr><th>Platform</th><th>What it does well</th><th>What the radar copies</th></tr></thead>
+      <tbody>
+        <tr><td>Privy</td><td>Automatic deal finder on live MLS data; shows what other investors bought and resold for</td><td>Scoring every alert automatically; an investor-activity list is next (from recorded deeds)</td></tr>
+        <tr><td>PropertyRadar</td><td>Monitored lists that fire a trigger on a new match or a status change; probate cases taken from court filings</td><td>Event triggers (new, back on market, price cut) and the official-records distress list</td></tr>
+        <tr><td>BatchLeads / PropStream</td><td>"List stacking": a home with several distress signs ranks higher</td><td>Stacked score: signals add up instead of each standing alone</td></tr>
+        <tr><td>InvestorLift</td><td>A saved buy box; matching deals reach verified buyers first</td><td>The buy box in the config; a ready-to-send brief for wholesalers</td></tr>
+        <tr><td>DealCheck</td><td>Works backward from your profit target to a maximum offer</td><td>The maximum offer calculator above</td></tr>
+      </tbody></table></div>
+      <p class="fine">Based on each company's public feature pages. The radar is a personal tool and does not replace their data.</p></div>
+  </section>
+
+  <section>
+    <h2>Disclosures</h2>
+    <div class="card"><p style="margin:0">Personal research. The radar finds and ranks leads only; it never contacts sellers, bids or makes offers. Scores are rules of thumb, not valuations. Listing data can be late or wrong; confirm with the listing agent, trustee or court. Not investment, legal or tax advice.</p></div>
+  </section>
+
+  <a class="back" href="project-14.html">&larr; Back to Project 14: Property Scout</a>
+</main>
+<footer><div class="wrap">&copy; 2026 Hamid Faghidi &middot; Research leads only. Nothing on this page is an offer, a listing or investment advice.</div></footer>
+<script>
+(function(){
+  var f=function(id){return parseFloat(document.getElementById(id).value)||0;};
+  function calc(){
+    var arv=f('arv'),rehab=f('rehab')*f('sqft'),costs=arv*f('costs')/100,profit=Math.max(f('minp'),arv*f('profit')/100);
+    var m=Math.round((arv-rehab-costs-profit)/1000)*1000;
+    document.getElementById('mao').textContent=m>0?'$'+m.toLocaleString():'No deal at these numbers';
+    document.getElementById('maod').textContent='Repairs $'+Math.round(rehab).toLocaleString()+' · costs $'+Math.round(costs).toLocaleString()+' · profit $'+Math.round(profit).toLocaleString();
+  }
+  ['arv','sqft','rehab','costs','profit','minp'].forEach(function(i){document.getElementById(i).addEventListener('input',calc);});
+  calc();
+})();
+</script>
+</body>
+</html>
