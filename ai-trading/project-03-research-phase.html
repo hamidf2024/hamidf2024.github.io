@@ -60,10 +60,10 @@ main code{overflow-wrap:anywhere}
 
   <section id="short">
     <div class="statstrip">
-      <div class="primary"><div class="k">Models scored</div><div class="v">33</div><div class="s">from 18 research stages</div></div>
+      <div class="primary"><div class="k">Models scored</div><div class="v">34</div><div class="s">from 19 research stages</div></div>
       <div><div class="k">Best profit / trade</div><div class="v">+1.85%</div><div class="s">model M, inside the 15% loss limit</div></div>
       <div><div class="k">Best win rate</div><div class="v">90.7%</div><div class="s">model Z, inside the 15% loss limit</div></div>
-      <div><div class="k">Runs on test years</div><div class="v">27</div><div class="s">each logged, none re-tuned</div></div>
+      <div><div class="k">Runs on test years</div><div class="v">28</div><div class="s">each logged, none re-tuned</div></div>
       <div><div class="k">All four goals</div><div class="v sm">Not yet</div><div class="s">three of four reached by model M</div></div>
     </div>
     <div class="card" style="border-left:4px solid var(--accent);margin-top:16px">
@@ -92,6 +92,7 @@ main code{overflow-wrap:anywhere}
       <li><div class="when"><b>Stage 17</b>Dec 2, 2026</div><div><h3>Three engines and a hedge switch</h3><p>Model W averages three engines built on different information (CNQ against oil, against its sector, and the month-ahead forecast) and hedges with XLE only when the forecast expects a weak sector.</p><p class="out"><span class="tag warn">Helped</span> the ensemble and the switch raised profit per trade. <span class="tag bad">None</span> of 48 settings passed: losing months to &minus;40%; not run.</p></div></li>
       <li><div class="when"><b>Stage 19</b>Dec 2, 2026</div><div><h3>A basket of six oil stocks in one account</h3><p>CNQ, SU, CVE, IMO, XOM and CVX, each on its own signals, scored as one account against the goals.</p><p class="out"><span class="tag bad">Not helpful</span> more trades but not independent ones: losing months got deeper (typical worst &minus;40%) because the stocks stop out together.</p></div></li>
       <li><div class="when"><b>Stage 20</b>Dec 2, 2026</div><div><h3>Does more data help? And fourteen more methods</h3><p>A learning curve on the existing data, then LSTM, TCN, N-BEATS, N-HiTS, PatchTST and a temporal fusion transformer; a reinforcement-learning agent rewarded on the goals; CNNs on chart pictures (daily and 5-minute); symbolic regression, Gaussian processes, bandits, change-point detection, synthetic data and order-flow estimates.</p><p class="out"><span class="tag bad">More data</span> no steady gain from longer history; adding other stocks&rsquo; rows made CNQ&rsquo;s forecast worse. <span class="tag warn">Closest yet</span> an LSTM and a change-point filter met all four goals in two of three training years. <span class="tag bad">None</span> passed. Both run anyway (runs 26 and 27): <strong>Z</strong> +1.38% a trade, 90.7% winners, steady months 7 / 8 / 9, and 2026 meets goal 4; <strong>Y</strong> +0.80%, 85.0%, steady months 9 / 8 / 8.</p></div></li>
+      <li><div class="when"><b>Stage 21</b>Dec 2, 2026</div><div><h3>Model AA: the best parts of each model, with a built-in loss floor</h3><p>One campaign a month timed by the average of three forecasts (models R, Y and T), Z&rsquo;s settled-regime filter, M&rsquo;s close entry and target exit, O&rsquo;s second buy &mdash; but bought only once the first trade is winning, whose stop then moves to break-even, with stops of at most 9.5%.</p><p class="out"><span class="tag good">Floor held</span> 50 of 72 settings kept every training month within &minus;10% (earlier designs: about &minus;30%). <span class="tag bad">Goal 4 not</span> smaller stops are hit more often: two to four losing months a year and at most 6 months of +5%. None passed. Run anyway (run 28): +0.78% a trade, 80.5% winners, every test month within &minus;10% (worst &minus;9.7%), but only 4 / 4 / 5 months of +5% and 2 / 2 / 3 losing months.</p></div></li>
     </ul></div>
   </section>
 
@@ -190,10 +191,11 @@ main code{overflow-wrap:anywhere}
           <tr><td>V. CNQ against its sector (hedged)</td><td>Kalman-beta pair with XLE (Stage 16)</td><td class="num">131</td><td class="num">+0.50%</td><td class="num">61.8%</td></tr>
           <tr><td>U. Meta-labelled campaign</td><td>Trees + a second model that vets each signal (Stage 15)</td><td class="num">48</td><td class="num">+1.56%</td><td class="num">81.2%</td></tr>
           <tr><td>Y. LSTM campaign</td><td>Deep-learning (LSTM) forecast + target exit (Stage 20)</td><td class="num">60</td><td class="num">+0.80%</td><td class="num">85.0%</td></tr>
+          <tr><td>AA. Guarded pyramid</td><td>Three forecasts, regime filter, second buy only on strength (Stage 21)</td><td class="num">43</td><td class="num">+0.78%</td><td class="num">80.5%</td></tr>
           <tr><td><strong>Z. Regime-age campaign</strong></td><td>Tree forecast, traded only in settled price regimes (Stage 20)</td><td class="num">54</td><td class="num">+1.38%</td><td class="num"><strong>90.7%</strong></td></tr>
         </tbody>
       </table></div>
-      <p style="font-size:13.5px;color:var(--muted);margin:12px 0 0">Reading it: the tree models did best, the transformers did not beat them, and the biggest jump came from new information (peer stocks) and from the exit rule, not from a bigger model. All 33 models are on the <a href="project-03.html#all">scoreboard</a>.</p>
+      <p style="font-size:13.5px;color:var(--muted);margin:12px 0 0">Reading it: the tree models did best, the transformers did not beat them, and the biggest jump came from new information (peer stocks) and from the exit rule, not from a bigger model. All 34 models are on the <a href="project-03.html#all">scoreboard</a>.</p>
     </div>
   </section>
 
@@ -272,6 +274,7 @@ main code{overflow-wrap:anywhere}
       <li><b>Hedge what you are not betting on.</b><span>Model V bet on the gap between CNQ and its sector and hedged the sector: for the first time every training year kept its losing months within &minus;3%. What it lacked was frequency: goal 4 needs a monthly total averaging about +7.6% with a spread under 5.1%, about five times what any tested model reaches.</span></li>
       <li><b>The limit is the number of independent bets.</b><span>By a standard result of portfolio theory, steadiness grows with forecast quality times the square root of the number of independent bets. Goal 4 needs about 170 a year at the best forecast quality found; one stock held for weeks offers 12&ndash;25. That is why every design since Stage 13 has broken goal 4.</span></li>
       <li><b>More data is not automatically better.</b><span>On the data at hand, longer history gave no steady gain and pooling other stocks diluted CNQ&rsquo;s pattern. Invented (synthetic) data did not help either. Deep networks, reinforcement learning and chart-picture CNNs did not beat a simple tree model.</span></li>
+      <li><b>A loss floor can be built in, but it moves the problem.</b><span>Model AA buys its second trade only once the first is winning and then moves the first trade&rsquo;s stop to break-even, so a month loses at most one stop. That kept every training month within &minus;10%, but smaller stops are hit more often, so losing months and missing +5% months took the place of the &minus;30% months.</span></li>
       <li><b>The size of a losing month is the barrier.</b><span>The best Stage 15 settings had only 0&ndash;2 losing months a year, within the rule, but each lost about 30% when both buys were stopped. A hard monthly loss cap fixed the size and removed the profit.</span></li>
     </ol></div>
   </section>
@@ -281,7 +284,7 @@ main code{overflow-wrap:anywhere}
     <div class="grid g2">
       <div class="card"><ol class="steps">
         <li><strong>Walk-forward</strong>: trained on 2020&ndash;2023 in folds (validate on 2021, 2022, 2023), with labels purged so no training example sees the future.</li>
-        <li><strong>Frozen, then run once</strong>: each model is saved with a fingerprint and run a single time on 2024&ndash;2026. All 27 runs are logged; none was re-tuned.</li>
+        <li><strong>Frozen, then run once</strong>: each model is saved with a fingerprint and run a single time on 2024&ndash;2026. All 28 runs are logged; none was re-tuned.</li>
         <li><strong>Leak check</strong>: the test years are cut from the data at load. All 108 features came out identical whether the data ended in December 2023 or June 2025.</li>
       </ol></div>
       <div class="card"><ol class="steps">
@@ -312,7 +315,7 @@ main code{overflow-wrap:anywhere}
 <script src="../charts.js"></script>
 <script>
 (function(){
-var D=[["V7.1",0.02],["Rule OR",0.02],["Donchian",-0.05],["A",-0.70],["B",0.99],["C",0.64],["D",0.52],["E",1.41],["F",0.43],["G",0.81],["H",0.85],["I",0.59],["J",2.24],["K",0.02],["L",1.05],["M",1.85],["N",0.74],["O",0.23],["P",-0.21],["T",1.48],["U",1.56],["V",0.50],["Y",0.80],["Z",1.38]];
+var D=[["V7.1",0.02],["Rule OR",0.02],["Donchian",-0.05],["A",-0.70],["B",0.99],["C",0.64],["D",0.52],["E",1.41],["F",0.43],["G",0.81],["H",0.85],["I",0.59],["J",2.24],["K",0.02],["L",1.05],["M",1.85],["N",0.74],["O",0.23],["P",-0.21],["T",1.48],["U",1.56],["V",0.50],["Y",0.80],["Z",1.38],["AA",0.78]];
 function pct(v){return (v<0?'−':'')+Math.abs(v).toFixed(2)+'%';}
 function draw(){var h=document.getElementById('allchart');if(!h||!window.barChart)return;
  barChart(h,D.map(function(d){return{label:d[0],value:d[1],tip:d[0]+': '+(d[1]>=0?'+':'')+pct(d[1])+' per trade'}}),{height:260,rotate:window.innerWidth<600,fmt:pct});}

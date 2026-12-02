@@ -31,7 +31,7 @@ main code{overflow-wrap:anywhere}
     <h1>How each CNQ model was built and tested</h1>
     <p class="lede">The stage-by-stage record behind the <a href="project-03.html">Project 3 scoreboard</a>: the zone rules V1 to V7.1, the root-cause audits, the machine-learning experiments, walk-forward training, the Stage 11 and Stage 12 swing models, and the Stage 13 peer-and-oil models E to Q. Dollar columns assume $1,000 invested per trade.</p>
     <p style="margin-top:14px"><a class="tag" href="project-03.html" style="text-decoration:none">&larr; Scoreboard: all models against the goals</a> <a class="tag" href="project-03-research-phase.html" style="text-decoration:none">Research phase summary &rarr;</a> <span class="tag muted">Started Aug 19, 2026</span> <span class="tag muted">Last updated Dec 2, 2026</span></p>
-    <nav class="toc" aria-label="On this page"><a href="project-03-research-phase.html"><strong>Summary</strong></a><a href="#method">Method</a><a href="#versions">Versions V1&ndash;V7.1</a><a href="#rootcause">Root cause</a><a href="#mlexperiment">ML experiment</a><a href="#fullhistory">Full-history validation</a><a href="#cost">Trading costs</a><a href="#stage10">Walk-forward test</a><a href="#benchmark">Benchmark</a><a href="#goals">Earlier target</a><a href="#stage11">Stage 11</a><a href="#stage12">Stage 12</a><a href="#stage13">Stage 13</a><a href="#stage13b">Models K to Q</a><a href="#stage14">Stage 14</a><a href="#goal4">Goal 4 tightened</a><a href="#stage15">Stage 15</a><a href="#stage16">Stage 16</a><a href="#stage17">Stage 17</a><a href="#stage19">Basket</a><a href="#stage20">Stage 20</a><a href="#roadmap">Roadmap</a><a href="#disclosure">Disclosures</a></nav>
+    <nav class="toc" aria-label="On this page"><a href="project-03-research-phase.html"><strong>Summary</strong></a><a href="#method">Method</a><a href="#versions">Versions V1&ndash;V7.1</a><a href="#rootcause">Root cause</a><a href="#mlexperiment">ML experiment</a><a href="#fullhistory">Full-history validation</a><a href="#cost">Trading costs</a><a href="#stage10">Walk-forward test</a><a href="#benchmark">Benchmark</a><a href="#goals">Earlier target</a><a href="#stage11">Stage 11</a><a href="#stage12">Stage 12</a><a href="#stage13">Stage 13</a><a href="#stage13b">Models K to Q</a><a href="#stage14">Stage 14</a><a href="#goal4">Goal 4 tightened</a><a href="#stage15">Stage 15</a><a href="#stage16">Stage 16</a><a href="#stage17">Stage 17</a><a href="#stage19">Basket</a><a href="#stage20">Stage 20</a><a href="#stage21">Model AA</a><a href="#roadmap">Roadmap</a><a href="#disclosure">Disclosures</a></nav>
   </section>
 
   <section id="findings">
@@ -791,6 +791,36 @@ main code{overflow-wrap:anywhere}
       <p style="margin-bottom:0;font-size:14.5px">Years 2024 / 2025 / 2026 (2026 has 11 months; level 1 needs 8 months in each). <strong>Z</strong> reaches level 1 on profit (+1.38%; 95% range &minus;0.05 to +2.72%) and level 3 on win rate, the best win rate of any model inside the 15% loss limit; it misses steady months by one month in 2024, and its 2026 (9 months of +5%, no losing month, every trade a winner) is the second year of any model that meets goal 4. By year: +0.68% / +0.31% / +3.20% a trade. <strong>Y</strong> reaches level 1 on steady months in every year and level 3 on win rate, but makes +0.80% a trade (&minus;0.36% / +2.00% / +0.99% by year) and had a losing month below &minus;10% every year. Both did worse than on the training years (+2.13% and +2.01%). By the fixed ranking rule Z is second of 33 and Y fifth; no model is level 1 on all four goals. Re-run checks: both frozen models reproduce their training results exactly, and a second run reproduces the test results identically.</p>
     </div>
     <div class="card" style="margin-top:16px"><p style="margin:0;font-size:14.5px"><strong>Waiting on the owner:</strong> the pre-trained models and FinBERT (<code>src/stage15_download_pretrained.py</code>), and news, analyst actions and option-market volatility (<code>src/stage20_download_new_info.py</code>); Claude&rsquo;s sessions cannot reach those sites. Full write-up: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/18_Stage20_Second_Research_List.md">docs/18_Stage20_Second_Research_List.md</a>.</p>
+    </div>
+  </section>
+
+  <section id="stage21">
+    <h2>Stage 21 &mdash; model AA: a guarded pyramid built from each model&rsquo;s strengths</h2>
+    <p style="color:var(--muted);margin:-6px 0 14px">Added 2026-12-02. The owner asked for a new model built on the advantages of each earlier model. Training years only (data copies cut at 2023-12-29, deleted afterwards).</p>
+    <div class="card" style="border-left:4px solid var(--accent)">
+      <div class="eyebrow" style="margin-bottom:8px">Result</div>
+      <p style="font-family:var(--serif);font-size:20px;line-height:1.45;margin:0"><strong>The built-in loss floor worked; the four goals were still not reached.</strong> In 50 of 72 settings no training month lost more than 10% (earlier models: about &minus;30%), but none of 120 settings passed the test. At the owner&rsquo;s request the closest was run once on 2024&ndash;2026 (run 28, below).</p>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="table-scroll"><table>
+        <thead><tr><th>From</th><th>Its strength</th><th>In model AA</th></tr></thead>
+        <tbody>
+          <tr><td>M</td><td>Best profit per trade</td><td>One campaign a month, first buy at the close, sold at a target</td></tr>
+          <tr><td>Z</td><td>Best win rate; its 2026 met goal 4</td><td>Trade only in price regimes at least 20 sessions old (on / off)</td></tr>
+          <tr><td>R, Y, T</td><td>Three different forecasts</td><td>Entry on the average rank of the three</td></tr>
+          <tr><td>O</td><td>Most months of +5%</td><td>A second buy in the same month&hellip;</td></tr>
+          <tr><td><strong>New</strong></td><td>Fix for the &minus;30% months</td><td>&hellip;made only once the first trade is up 1.5&ndash;2.5%; the first trade&rsquo;s stop then moves to break-even; stops of at most 9.5%. A month can lose at most about one stop.</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-bottom:0;font-size:14.5px"><strong>Closest setting</strong> (+3% target, 9.5% stop, regime filter on): 51 trades, +1.48% a trade, 82.4% winners, steady months 7 / 8 / 6, months of +5% 5 / 8 / 6 (needed 7 / 8 / 7), losing months 2 / 1 / 3, worst months &minus;9.5 / &minus;9.5 / &minus;9.9%. The floor held in every year, but smaller stops are hit more often, so losing months rose, and a +5% month needs both trades to reach the target. A version with up to three campaigns a month (AA2) did worse. Full write-up: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/19_Stage21_Guarded_Pyramid.md">docs/19_Stage21_Guarded_Pyramid.md</a>.</p>
+    </div>
+    <div class="card" style="margin-top:16px;border-left:4px solid var(--accent)">
+      <h3 style="margin-top:0">Run 28: the closest setting, run once on 2024&ndash;2026 (owner&rsquo;s request, without passing the test)</h3>
+      <div class="table-scroll"><table>
+        <thead><tr><th>2024&ndash;2026</th><th class="num">Trades</th><th class="num">Profit / trade</th><th class="num">Winners</th><th class="num">Steady months</th><th class="num">Months of +5%</th><th class="num">Losing months (worst)</th></tr></thead>
+        <tbody><tr><td><strong>AA. Guarded pyramid</strong></td><td class="num">43 (19 second buys)</td><td class="num">+0.78%</td><td class="num">80.5%</td><td class="num">6 / 6 / 5</td><td class="num">4 / 4 / 5</td><td class="num">2 / 2 / 3 (&minus;9.7 / &minus;9.5 / &minus;9.5%)</td></tr></tbody>
+      </table></div>
+      <p style="margin-bottom:0;font-size:14.5px">Years 2024 / 2025 / 2026 (level 1 needs 8 months in each). The built-in floor held on the test years too: no month lost more than 9.7% and the worst trade was &minus;9.8%; the higher-profit monthly campaigns before it (M, O, P, T, U, Y, Z) all had months near &minus;30%. But AA reached level 3 only on win rate (80.5% of decided trades; 76.7% of all trades, counting the 3 break-even exits). Profit per trade fell to +0.78% (training +1.48%; 95% range &minus;0.71 to +2.07%), and the +5% months were too few. Ranked sixth of 34. Checks before the run: the frozen model reproduced its training result exactly, and all 127 inputs and the regime filter were identical on 2020&ndash;2023 with or without the test years in the data (no leak). A second run reproduced the result exactly, and a further run is refused by the code.</p>
     </div>
   </section>
 
