@@ -744,7 +744,7 @@ main code{overflow-wrap:anywhere}
     <p style="color:var(--muted);margin:-6px 0 14px">Added 2026-12-02. The owner doubted that more data helps (&ldquo;only add more noise&rdquo;) and asked for proof on the data already held, then for fourteen more methods one by one. Training years only (data copies cut at 2023-12-29); the Stage 15 bench and test, with goal 4 at its current &minus;10% floor.</p>
     <div class="card" style="border-left:4px solid var(--accent)">
       <div class="eyebrow" style="margin-bottom:8px">Result</div>
-      <p style="font-family:var(--serif);font-size:20px;line-height:1.45;margin:0"><strong>More data could not be shown to help, and none of the fourteen methods passed.</strong> Two came closer than any earlier design: they met all four goals in two of the three training years. Nothing was run on 2024&ndash;2026 (still 25 runs).</p>
+      <p style="font-family:var(--serif);font-size:20px;line-height:1.45;margin:0"><strong>More data could not be shown to help, and none of the fourteen methods passed.</strong> Two came closer than any earlier design: they met all four goals in two of the three training years. None passed the test; at the owner&rsquo;s request the two closest were then run once on 2024&ndash;2026 (runs 26 and 27, below).</p>
     </div>
     <div class="card" style="margin-top:16px">
       <h3 style="margin-top:0">1. More data (model R&rsquo;s forecaster, rank correlation with CNQ&rsquo;s return)</h3>
@@ -777,7 +777,20 @@ main code{overflow-wrap:anywhere}
           <tr><td>Order flow and liquidity from bars, added to R</td><td class="num">0.18</td><td class="num">1</td><td>IC 0.166 &rarr; 0.182</td></tr>
         </tbody>
       </table></div>
-      <p style="margin-bottom:0;font-size:14.5px">The failure is the same as before: a month in which the monthly campaign&rsquo;s two buys both hit the 15% stop loses about 30%, far below the &minus;10% floor. The two closest were chosen among many settings and methods on the same years, so their real chance is lower than &ldquo;two of three years&rdquo; suggests. <strong>Waiting on the owner:</strong> the pre-trained models and FinBERT (<code>src/stage15_download_pretrained.py</code>), and news, analyst actions and option-market volatility (<code>src/stage20_download_new_info.py</code>); Claude&rsquo;s sessions cannot reach those sites. Full write-up: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/18_Stage20_Second_Research_List.md">docs/18_Stage20_Second_Research_List.md</a>.</p>
+      <p style="margin-bottom:0;font-size:14.5px">The failure is the same as before: a month in which the monthly campaign&rsquo;s two buys both hit the 15% stop loses about 30%, far below the &minus;10% floor. The two closest were chosen among many settings and methods on the same years, so their real chance is lower than &ldquo;two of three years&rdquo; suggests. </p>
+    </div>
+    <div class="card" style="margin-top:16px;border-left:4px solid var(--accent)">
+      <h3 style="margin-top:0">3. The two closest, run once on 2024&ndash;2026 (runs 26 and 27, owner&rsquo;s request, without passing the test)</h3>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Model</th><th class="num">Trades</th><th class="num">Profit / trade</th><th class="num">Winners</th><th class="num">Steady months</th><th class="num">Months of +5%</th><th class="num">Losing months (worst)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Z. Regime-age campaign</strong> (model R, trading only when the price regime is 20+ sessions old)</td><td class="num">54</td><td class="num"><strong>+1.38%</strong></td><td class="num"><strong>90.7%</strong></td><td class="num">7 / 8 / 9</td><td class="num">7 / 8 / 9</td><td class="num">1 / 2 / 0 (&minus;31.6 / &minus;30.0 / +6.0%)</td></tr>
+          <tr><td><strong>Y. LSTM campaign</strong> (5-session forecast)</td><td class="num">60</td><td class="num">+0.80%</td><td class="num">85.0%</td><td class="num">9 / 8 / 8</td><td class="num">8 / 8 / 8</td><td class="num">2 / 1 / 2 (&minus;30.0 / &minus;12.0 / &minus;18.6%)</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-bottom:0;font-size:14.5px">Years 2024 / 2025 / 2026 (2026 has 11 months; level 1 needs 8 months in each). <strong>Z</strong> reaches level 1 on profit (+1.38%; 95% range &minus;0.05 to +2.72%) and level 3 on win rate, the best win rate of any model inside the 15% loss limit; it misses steady months by one month in 2024, and its 2026 (9 months of +5%, no losing month, every trade a winner) is the second year of any model that meets goal 4. By year: +0.68% / +0.31% / +3.20% a trade. <strong>Y</strong> reaches level 1 on steady months in every year and level 3 on win rate, but makes +0.80% a trade (&minus;0.36% / +2.00% / +0.99% by year) and had a losing month below &minus;10% every year. Both did worse than on the training years (+2.13% and +2.01%). By the fixed ranking rule Z is second of 33 and Y fifth; no model is level 1 on all four goals. Re-run checks: both frozen models reproduce their training results exactly, and a second run reproduces the test results identically.</p>
+    </div>
+    <div class="card" style="margin-top:16px"><p style="margin:0;font-size:14.5px"><strong>Waiting on the owner:</strong> the pre-trained models and FinBERT (<code>src/stage15_download_pretrained.py</code>), and news, analyst actions and option-market volatility (<code>src/stage20_download_new_info.py</code>); Claude&rsquo;s sessions cannot reach those sites. Full write-up: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/18_Stage20_Second_Research_List.md">docs/18_Stage20_Second_Research_List.md</a>.</p>
     </div>
   </section>
 
