@@ -997,6 +997,30 @@ main code{overflow-wrap:anywhere}
     <p style="margin-bottom:0;font-size:14.5px">Full write-ups: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/27_Stages29_33_Filters_Tails_Options.md">docs/27</a> (Stages 29&ndash;33), <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/28_Stage34_Scope_Decision.md">docs/28</a> (scope decision), <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/29_Stage35_Final_Freeze_and_Forward_Test.md">docs/29</a> (final freeze).</p></div>
   </section>
 
+  <section id="runs32">
+    <h2>Runs 32&ndash;34 &mdash; the best model of Stages 28, 30 and 32 on the unseen years</h2>
+    <p style="color:var(--muted);margin:-6px 0 14px">Added 2026-12-02 at the owner&rsquo;s request (&ldquo;Best of 3 stages&rdquo;). None of the three passed its training-years test; each was run once and logged as such. The test years have now been used 34 times.</p>
+    <div class="card" style="border-left:4px solid var(--accent)">
+      <div class="eyebrow" style="margin-bottom:8px">Result</div>
+      <p style="font-family:var(--serif);font-size:20px;line-height:1.45;margin:0"><strong>All three did worse than model Z on new data.</strong> The triple-barrier campaign (AE) came closest: 88.7% winners and steady months in every year, but +1.00% a trade and two &minus;30% months. It ranks 4th of 40.</p>
+    </div>
+    <div class="card" style="margin-top:16px"><div class="table-scroll"><table>
+      <thead><tr><th>Run</th><th>Model (2024 / 2025 / 2026)</th><th class="num">Trades</th><th class="num">Profit / trade</th><th class="num">Win rate</th><th class="num">Steady months</th><th class="num">Months of +5%</th><th class="num">Losing months (worst)</th><th class="num">P(year passes all four)</th></tr></thead>
+      <tbody>
+        <tr><td>27</td><td>Z. Regime-age campaign (reference)</td><td class="num">54</td><td class="num">+1.38%</td><td class="num">90.7%</td><td class="num">7 / 8 / 9</td><td class="num">7 / 8 / 9</td><td class="num">1 / 2 / 0 (&minus;31.6%)</td><td class="num">0.35</td></tr>
+        <tr><td>32</td><td><strong>AE. Triple-barrier campaign</strong> (Stage 28)</td><td class="num">62</td><td class="num">+1.00%</td><td class="num">88.7%</td><td class="num">10 / 8 / 9</td><td class="num">10 / 8 / 9</td><td class="num">1 / 3 / 0 (&minus;32.6%)</td><td class="num">0.29</td></tr>
+        <tr><td>33</td><td><strong>AF. Oil-volatility filter</strong> (Stage 30)</td><td class="num">50</td><td class="num">+0.53%</td><td class="num">86.0%</td><td class="num">7 / 8 / 6</td><td class="num">7 / 8 / 6</td><td class="num">1 / 2 / 1 (&minus;31.6%)</td><td class="num">0.17</td></tr>
+        <tr><td>34</td><td><strong>AG. Downside-swing filter</strong> (Stage 32)</td><td class="num">40</td><td class="num">+0.76%</td><td class="num">87.5%</td><td class="num">4 / 7 / 6</td><td class="num">4 / 7 / 6</td><td class="num">1 / 2 / 0 (&minus;31.6%)</td><td class="num">0.17</td></tr>
+      </tbody>
+    </table></div>
+    <ul style="margin-bottom:0;font-size:14.5px">
+      <li><strong>AE</strong> (Z&rsquo;s campaign driven by a forecast trained on whether a buy reaches +3% before falling 15%) had more months of +5% than Z in 2024 (10 against 7) and reached level 1 on steady months in every year, the fourth ranked model to do so (after M, O and Y). But 2025 lost money (&minus;1.08% a trade, three losing months), so profit per trade ended just under 1%. Its 2026 met goal 4.</li>
+      <li><strong>AF and AG</strong>, the filters, removed some of Z&rsquo;s good months without removing its &minus;30% months, as on the training years.</li>
+      <li><strong>Fair-test checks:</strong> all three reproduced their training results exactly when frozen. The 108 inputs, the oil-volatility and downside-swing percentiles and the regime filter were identical on 2020&ndash;2023 with or without the test years (no leak). A re-run gave identical results, and a further run is refused.</li>
+    </ul>
+    <p style="margin-bottom:0;font-size:14.5px">Full write-up: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/30_Runs_32_34_Best_of_Stages_28_32.md">docs/30</a>.</p></div>
+  </section>
+
   <section id="roadmap">
     <h2>Status &amp; roadmap</h2>
     <div class="card">
