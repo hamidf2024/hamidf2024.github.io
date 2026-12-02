@@ -298,8 +298,22 @@ main code{overflow-wrap:anywhere}
   <section id="next">
     <h2>What happens next</h2>
     <div class="grid g2">
-      <div class="card"><h3>Forward test</h3><p>Models M, O and L and one combination were frozen on November 23, 2026. Only trades opened after November 20, 2026 are scored, with no change to the models. This is the only clean evidence left, since the test years have been used 25 times.</p></div>
-      <div class="card"><h3>Still to try</h3><p>The pre-trained time-series models (TimesFM, Chronos, Moirai, Lag-Llama) and TabPFN, news sentiment (FinBERT), analyst actions and option-market volatility, once the owner has run the two download scripts on his computer. Goal 4 as written conflicts with 15% stops, so reaching it may need a change to the goal or the risk rule (the owner&rsquo;s decision).</p></div>
+      <div class="card"><h3>Forward test</h3><p>Models M, O and L and one combination were frozen on November 23, 2026. Only trades opened after November 20, 2026 are scored, with no change to the models. This is the only clean evidence left, since the test years have been used 28 times.</p></div>
+      <div class="card"><h3>The plan: Stages 22 to 35</h3><p>A deep review of the algorithmic-trading literature (December 2, 2026) found that most published method families have already been tried here. What is left that could move the goals is mainly <strong>more independent trades per month</strong> and <strong>better monthly accounting</strong>, not a bigger model. The plan, one stage at a time:</p>
+        <ul style="margin:8px 0 0;padding-left:18px;font-size:14.5px;list-style:none">
+          <li><b>22</b> stricter validation (purged and combinatorial cross-validation, deflated Sharpe, probability of overfitting) for every model</li>
+          <li><b>23</b> forward-test harness, started now</li>
+          <li><b>24</b> month accounting: stop trading for the month at +5%, partial profit taking</li>
+          <li><b>25</b> exits that adapt to volatility and regime</li>
+          <li><b>26</b> an oil-event engine around the weekly EIA report</li>
+          <li><b>27</b> a second, different CNQ engine and the combination of both</li>
+          <li><b>28</b> labels matched to the exit (triple barrier) and a drift switch</li>
+          <li><b>29&ndash;31</b> pre-trained models (TabPFN, Kronos, TimesFM, Chronos), oil-volatility and positioning filters, and news scores, after the owner&rsquo;s downloads</li>
+          <li><b>32&ndash;33</b> tail-aware filters and defined-risk options (owner decision)</li>
+          <li><b>34&ndash;35</b> a scope decision, then a final freeze and a 12-month forward test</li>
+        </ul>
+        <p style="margin-top:8px;font-size:14px">Every new stage tests on 2020&ndash;2023 only and needs a new check (Gate F) on top of the existing five, because the 2024&ndash;2026 years have been used 28 times and can no longer confirm a result. Full report: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/20_Algo_Methods_Gap_Analysis_and_Plan.md">docs/20</a>.</p>
+      </div>
     </div>
     <p style="margin-top:14px;font-size:14px;color:var(--muted)">Full detail: <a href="project-03-research.html">research record</a> &middot; <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/08_ML_and_Method_Development_Lessons.md">ML and method lessons</a> &middot; <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/07_Goals_and_Targets.md">goals and scorecard</a> &middot; <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader">project repository</a>. Price data is kept locally and not published.</p>
   </section>
