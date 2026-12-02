@@ -53,14 +53,14 @@ main code{overflow-wrap:anywhere}
   <section class="hero" style="padding-top:28px">
     <div class="eyebrow">Project 3 &middot; Research phase summary</div>
     <h1>The CNQ research phase on one page</h1>
-    <p class="lede">What was tried, what worked, what did not, and where the four goals stand. The project went from hand-drawn chart zones to machine learning, deep learning, physics-based models and a strict validation layer, always trained on 2020&ndash;2023 and tested once on 2024&ndash;2026. Twenty-eight stages and 37 scored models later, this page is the summary. The full stage-by-stage detail is in the <a href="project-03-research.html">research record</a>.</p>
+    <p class="lede">What was tried, what worked, what did not, and where the four goals stand. The project went from hand-drawn chart zones to machine learning, deep learning, physics-based models and a strict validation layer, always trained on 2020&ndash;2023 and tested once on 2024&ndash;2026. Thirty-five stages and 37 scored models later, this page is the summary. The full stage-by-stage detail is in the <a href="project-03-research.html">research record</a>.</p>
     <p style="margin-top:14px"><a class="tag" href="project-03.html" style="text-decoration:none">&larr; Scoreboard</a> <a class="tag" href="project-03-research.html" style="text-decoration:none">Research record &rarr;</a> <span class="tag muted">Aug 19 &ndash; Dec 2, 2026</span> <span class="tag muted">Updated Dec 2, 2026</span></p>
     <nav class="toc" aria-label="On this page"><a href="#short">In short</a><a href="#stages">Stages</a><a href="#methods">Methods tested</a><a href="#mlstages">Machine learning</a><a href="#ml">ML compared</a><a href="#stage15">Stage 15</a><a href="#stage20">Stage 20</a><a href="#goals">Goals today</a><a href="#sure">How sure</a><a href="#lessons">What was learned</a><a href="#fair">Fair test</a><a href="#next">Next</a></nav>
   </section>
 
   <section id="short">
     <div class="statstrip">
-      <div class="primary"><div class="k">Models scored</div><div class="v">37</div><div class="s">from 28 research stages</div></div>
+      <div class="primary"><div class="k">Models scored</div><div class="v">37</div><div class="s">from 35 research stages</div></div>
       <div><div class="k">Best profit / trade</div><div class="v">+1.85%</div><div class="s">model M, inside the 15% loss limit</div></div>
       <div><div class="k">Best win rate</div><div class="v">90.7%</div><div class="s">model Z, inside the 15% loss limit</div></div>
       <div><div class="k">Runs on test years</div><div class="v">31</div><div class="s">each logged, none re-tuned</div></div>
@@ -69,7 +69,7 @@ main code{overflow-wrap:anywhere}
     <div class="card" style="border-left:4px solid var(--accent);margin-top:16px">
       <div class="eyebrow" style="margin-bottom:8px">In short</div>
       <p style="font-family:var(--serif);font-size:19px;line-height:1.5;margin:0">Same-day zone trading on CNQ has a real but tiny edge (about 0.02% a trade) that trading costs erase. Holding for days, adding peer oil stocks and selling at a profit target moved the best model (M) to +1.85% a trade with an 88.6% win rate and steady months: level 1 on three of the four goals. The fourth goal (eight months of +5% a year, with at most two losing months, each no worse than &minus;10%) has been met only one year at a time: U&rsquo;s 2025, and Z&rsquo;s and AB&rsquo;s 2026. Never two years in a row.</p>
-      <p style="margin:12px 0 0">After about 20,000 configurations, a strict validation layer (Stage 22) found that no model&rsquo;s result can yet be told apart from luck. Model Z has the best chance of a passing year (0.35), which became the bar for new models. Stages 24&ndash;28 then tried the remaining ideas from a review of the trading literature: monthly profit locks, adaptive exits, volatility-sized stakes, an oil-report engine, a second engine and labels matched to the exit. None passed. Runs 29&ndash;31, made at the owner&rsquo;s request, confirmed it: a volatility-sized target did slightly worse than Z&rsquo;s fixed one on new data. The common limit is that one stock offers too few independent trades. Nine frozen models are now in a pre-registered forward test from November 23, 2026, the only clean evidence left.</p>
+      <p style="margin:12px 0 0">After about 20,000 configurations, a strict validation layer (Stage 22) found that no model&rsquo;s result can yet be told apart from luck. Model Z has the best chance of a passing year (0.35), which became the bar for new models. Stages 24&ndash;33 then tried the remaining ideas from a review of the trading literature: monthly profit locks, adaptive exits, volatility-sized stakes, an oil-report engine, a second engine, labels matched to the exit, oil and tail-risk filters, and option spreads. None passed. Runs 29&ndash;31, made at the owner&rsquo;s request, confirmed it: a volatility-sized target did slightly worse than Z&rsquo;s fixed one on new data. The common limit is that one stock offers too few independent trades. The plan ended with Stage 35: twelve frozen models are in a pre-registered forward test from November 23, 2026, the only clean evidence left. The next step is the owner&rsquo;s scope decision.</p>
     </div>
   </section>
 
@@ -100,6 +100,8 @@ main code{overflow-wrap:anywhere}
       <li><div class="when"><b>Stage 26</b>Dec 2, 2026</div><div><h3>An oil-event engine around the weekly EIA report</h3><p>The release time comes from EIA&rsquo;s schedule, confirmed by the oil fund&rsquo;s volume spike. The oil market&rsquo;s first 30-minute move stands in for the inventory surprise, and CNQ is bought when that move is large. 24 settings on the training years.</p><p class="out"><span class="tag bad">No information</span> the oil move after the report predicted CNQ&rsquo;s next 1&ndash;5 days no better than on Tuesdays. <span class="tag bad">None passed</span> &minus;0.37% to +0.36% a trade, at most 1.5 trades a month.</p></div></li>
       <li><div class="when"><b>Stage 27</b>Dec 2, 2026</div><div><h3>A second CNQ engine, and the combination with model Z</h3><p>A short-term reversal rule (RSI(2) family: buy after a sharp 1&ndash;3 day drop in an uptrend, sell on the bounce), tested alone and added to model Z&rsquo;s monthly campaign. 24 settings on the training years.</p><p class="out"><span class="tag bad">Not independent</span> 0.5&ndash;1 trades a month, with months that move with Z&rsquo;s (correlation up to 0.43). <span class="tag warn">Small gain together</span> the best combination raised the chance of a passing training year from 0.56 to 0.61, but its worst month deepened to &minus;38%. None passed.</p></div></li>
       <li><div class="when"><b>Stage 28</b>Dec 2, 2026</div><div><h3>Labels matched to the exit (triple barrier) and a drift switch</h3><p>The forecast trained on the trade&rsquo;s own outcome (target reached before the stop) instead of the 20-day return, with optional uniqueness weights and a switch that stands aside when recent accuracy turns negative. 24 settings on the training years.</p><p class="out"><span class="tag bad">No gain</span> compared on the same months, it ranked days like model R&rsquo;s forecast (chance of a passing year 0.92&ndash;0.98 against 0.98). <span class="tag bad">Drift switch</span> fewer trades, not better ones. None passed.</p></div></li>
+      <li><div class="when"><b>Stages 29&ndash;33</b>Dec 2, 2026</div><div><h3>Pre-trained models, oil and risk filters, news, tail filters, options</h3><p>40 filters on model Z&rsquo;s signals (oil volatility, futures curve, Brent&ndash;WTI gap, credit, fear, oil trend, and CNQ&rsquo;s own tail measures), an extreme-value stop, and option spreads in place of shares (model-priced). Pre-trained models and news scores wait for the owner&rsquo;s downloads.</p><p class="out"><span class="tag bad">Filters</span> none beat Z, and every one kept its &minus;30% month of 2021. <span class="tag warn">Options</span> held every month within &minus;10%, but only 61&ndash;77% of trades won. None passed.</p></div></li>
+      <li><div class="when"><b>Stages 34&ndash;35</b>Dec 2, 2026</div><div><h3>Scope decision, final freeze and the forward test</h3><p>A decision note sets out the owner&rsquo;s options. Twelve frozen models, including AB, AC and AD, are pre-registered for a forward test on trades opened from November 23, 2026, for at least 12 months.</p><p class="out"><span class="tag good">Plan complete</span> the forward test is now the only clean evidence. <span class="tag warn">Owner&rsquo;s choice</span> only a basket of stocks from unrelated sectors can make goal 4 reachable; easing goal 4 alone does not.</p></div></li>
     </ul></div>
   </section>
 
@@ -113,6 +115,7 @@ main code{overflow-wrap:anywhere}
         <li>Percent-of-price stops and targets</li>
         <li>Dip-timed campaign (model P) and trend-following short side (model Q)</li>
           <li>Monthly +5% profit lock, scale-out, capped open risk (Stages 24, 25b)</li>
+          <li>Oil-market, credit, fear and tail-risk filters; defined-risk option spreads, model-priced (Stages 30, 32, 33)</li>
           <li>Oil-event engine around the weekly EIA report; short-term reversal (RSI(2)) as a second engine (Stages 26, 27)</li>
       </ul></div>
       <div class="card mcard"><div class="k">Machine learning</div><h3>Gradient-boosted trees and linear models</h3><ul>
@@ -138,7 +141,7 @@ main code{overflow-wrap:anywhere}
         <li>First-passage exits: sell at a target small next to the monthly swing (I, J, M, O)</li>
         <li>Optimal-entry timing for a dip (P) and beta hedging against XLE and XOP</li>
         <li>Bayesian online change-point detection, order-flow and liquidity estimates from bars, synthetic data (TimeGAN-style) (Stage 20)</li>
-          <li>Volatility-sized targets, stops and stakes, break-even stops, decaying targets (Stage 25)</li>
+          <li>Volatility-sized targets, stops and stakes, break-even stops, decaying targets (Stage 25); extreme-value (generalised Pareto) loss estimates and stops (Stage 32)</li>
           <li>Validation: deflated Sharpe ratio, probability of backtest overfitting, White&rsquo;s reality check, block bootstrap of the chance of a passing year (Stage 22)</li>
       </ul></div>
     </div>
@@ -318,6 +321,7 @@ main code{overflow-wrap:anywhere}
       <li><b>A scheduled event is priced within minutes.</b><span>The oil market&rsquo;s reaction to the weekly EIA report did not predict CNQ over the next days any better than on a day with no report. Always compare an event with a placebo day.</span></li>
       <li><b>A second engine on the same stock is not independent.</b><span>A reversal rule&rsquo;s trades came in the same oil-driven months as model Z&rsquo;s, so adding it gave more trades but not more independent bets, and it deepened Z&rsquo;s worst month.</span></li>
       <li><b>Compare on the same months.</b><span>A forecast trained on the trade&rsquo;s own outcome looked better until it was compared with model R&rsquo;s on the same months; then the gain vanished. Matching the label to the exit did not change which days were picked.</span></li>
+      <li><b>Warning signs did not come first.</b><span>Forty filters from the oil market, credit, fear and CNQ&rsquo;s own tail behaviour all kept model Z&rsquo;s worst month. Defined-risk options bought the loss floor at the cost of the win rate.</span></li>
     </ol></div>
   </section>
 
@@ -341,8 +345,8 @@ main code{overflow-wrap:anywhere}
   <section id="next">
     <h2>What happens next</h2>
     <div class="grid g2">
-      <div class="card"><h3>Forward test (pre-registered)</h3><p>Nine frozen models (M, L, O, T, U, V, Y, Z and AA) were pre-registered on December 2, 2026, with fingerprints. Only trades opened on or after November 23, 2026 are scored, with no change to the models, and at least 12 months are needed before any result counts. This is the only clean evidence left, since the test years have been used 31 times.</p></div>
-      <div class="card"><h3>The plan: Stages 22 to 35</h3><p>Stages 22&ndash;28 are done. A deep review of the algorithmic-trading literature (December 2, 2026) found that most published method families have already been tried here. What is left that could move the goals is mainly <strong>more independent trades per month</strong> and <strong>better monthly accounting</strong>, not a bigger model. The plan, one stage at a time:</p>
+      <div class="card"><h3>Forward test (pre-registered)</h3><p>Twelve frozen models (M, L, O, T, U, V, Y, Z, AA, AB, AC and AD) were pre-registered on December 2, 2026, with fingerprints (AB, AC and AD by a Stage 35 addendum). Each month the owner refreshes the data and runs <code>python3 src/stage23_forward.py score</code>. Only trades opened on or after November 23, 2026 are scored, with no change to the models, and at least 12 months are needed before any result counts. This is the only clean evidence left, since the test years have been used 31 times.</p></div>
+      <div class="card"><h3>The plan: Stages 22 to 35</h3><p>The plan is complete (Stages 29 and 31 wait for the owner&rsquo;s downloads). A deep review of the algorithmic-trading literature (December 2, 2026) found that most published method families have already been tried here. What is left that could move the goals is mainly <strong>more independent trades per month</strong> and <strong>better monthly accounting</strong>, not a bigger model. The plan, one stage at a time:</p>
         <ul style="margin:8px 0 0;padding-left:18px;font-size:14.5px;list-style:none">
           <li>&#10003; <b>22</b> stricter validation (purged and combinatorial cross-validation, deflated Sharpe, probability of overfitting) for every model</li>
           <li>&#10003; <b>23</b> forward-test harness, pre-registered</li>
@@ -351,9 +355,11 @@ main code{overflow-wrap:anywhere}
           <li>&#10003; <b>26</b> an oil-event engine around the weekly EIA report (no information left after 30 minutes; none passed)</li>
           <li>&#10003; <b>27</b> a second, different CNQ engine and the combination of both (its trades move with Z&rsquo;s; none passed)</li>
           <li>&#10003; <b>28</b> labels matched to the exit (triple barrier) and a drift switch (no gain over model R; none passed)</li>
-          <li><b>29&ndash;31</b> pre-trained models (TabPFN, Kronos, TimesFM, Chronos), oil-volatility and positioning filters, and news scores. <em>Waiting for the owner&rsquo;s downloads</em> (these sites are blocked from the research machine).</li>
-          <li><b>32&ndash;33</b> tail-aware filters and defined-risk options (owner decision)</li>
-          <li><b>34&ndash;35</b> a scope decision, then a final freeze and a 12-month forward test</li>
+          <li><b>29</b> pre-trained models: <em>waiting for the owner&rsquo;s download</em></li>
+          <li>&#10003; <b>30</b> oil-volatility, curve and positioning filters (price-based stand-ins; none passed)</li>
+          <li><b>31</b> news scores: <em>waiting for the owner&rsquo;s download</em></li>
+          <li>&#10003; <b>32&ndash;33</b> tail-aware filters and defined-risk options, model-priced (none passed)</li>
+          <li>&#10003; <b>34&ndash;35</b> a scope decision (<a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/28_Stage34_Scope_Decision.md">docs/28</a>), then a final freeze of 12 models and a 12-month forward test</li>
         </ul>
         <p style="margin-top:8px;font-size:14px">Every new stage tests on 2020&ndash;2023 only and needs a new check (Gate F) on top of the existing five, because the 2024&ndash;2026 years have been used 31 times and can no longer confirm a result. Full report: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/20_Algo_Methods_Gap_Analysis_and_Plan.md">docs/20</a>.</p>
       </div>

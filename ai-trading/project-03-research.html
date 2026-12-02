@@ -975,6 +975,28 @@ main code{overflow-wrap:anywhere}
     </div>
   </section>
 
+  <section id="stage29">
+    <h2>Stages 29&ndash;35 &mdash; the end of the plan</h2>
+    <p style="color:var(--muted);margin:-6px 0 14px">Added 2026-12-02. Training years only (data copies cut at 2023-12-29, deleted afterwards). No run on 2024&ndash;2026; the count stays at 31.</p>
+    <div class="card" style="border-left:4px solid var(--accent)">
+      <div class="eyebrow" style="margin-bottom:8px">Result</div>
+      <p style="font-family:var(--serif);font-size:20px;line-height:1.45;margin:0"><strong>Nothing passed, and the plan is complete.</strong> 40 filters could not see model Z&rsquo;s bad month coming. Model-priced option spreads held the monthly loss floor but lost the win rate. Twelve frozen models now go into the 12-month forward test.</p>
+    </div>
+    <div class="card" style="margin-top:16px"><div class="table-scroll"><table>
+      <thead><tr><th>Stage</th><th>What was tested</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>29</td><td>Pre-trained forecasters (TabPFN, Kronos, TimesFM, Chronos)</td><td>Not run: their weights must be downloaded on the owner&rsquo;s Mac (<code>src/stage15_download_pretrained.py</code>)</td></tr>
+        <tr><td>30</td><td>24 filters on Z&rsquo;s signals from oil volatility, the futures curve, the Brent&ndash;WTI gap, credit, equity fear and oil trend (price-based stand-ins for OVX, CFTC and WCS)</td><td>None beat Z (best chance of a passing year 0.54 against 0.56); every setting kept the &minus;30% month of 2021</td></tr>
+        <tr><td>31</td><td>News and language-model scores</td><td>Not run: needs the owner&rsquo;s news download (<code>src/stage20_download_new_info.py</code>)</td></tr>
+        <tr><td>32</td><td>16 tail filters from CNQ&rsquo;s own downside swings, extreme-value losses, jumps and drawdown, and an extreme-value stop</td><td>None beat Z (best 0.53); the extreme-value stop came out at the 15% cap on every signal day</td></tr>
+        <tr><td>33</td><td>24 bull call spreads in place of shares, priced with Black&ndash;Scholes (hypothetical)</td><td>A $50 premium kept every month within &minus;10%, but only 61&ndash;77% of trades won and the chance of a passing year was at most 0.25</td></tr>
+        <tr><td>34</td><td>Scope decision</td><td>The forward test now. Only a basket of stocks from unrelated sectors can make goal 4 reachable; easing goal 4 alone does not. The owner chooses</td></tr>
+        <tr><td>35</td><td>Final freeze and forward test</td><td>Twelve models frozen (AB, AC and AD added by an addendum written before any forward trade was scored). The harness reproduces runs 29&ndash;31 exactly</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-bottom:0;font-size:14.5px">Full write-ups: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/27_Stages29_33_Filters_Tails_Options.md">docs/27</a> (Stages 29&ndash;33), <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/28_Stage34_Scope_Decision.md">docs/28</a> (scope decision), <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/29_Stage35_Final_Freeze_and_Forward_Test.md">docs/29</a> (final freeze).</p></div>
+  </section>
+
   <section id="roadmap">
     <h2>Status &amp; roadmap</h2>
     <div class="card">
