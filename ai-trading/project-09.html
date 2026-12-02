@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Option Trading — Hamid Faghidi</title>
-<meta name="description" content="Project 9: machine-learning research for options trading. Goal: grow account equity after costs, with a 5%-a-day target to test. 20 models and 5 frameworks reviewed, a reference ML options system audited, and a first SPY/QQQ experiment designed.">
+<title>Project 9: AI Option Trading &mdash; Hamid Faghidi</title>
+<meta name="description" content="Project 9: research into option-trading models that grow an account after real costs. 75 experiments on SPY and QQQ options and 16 on 17 large stocks, every test written down before it ran and judged on years the model never saw.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
@@ -77,6 +77,26 @@ nav.toc{position:sticky;top:0;z-index:30;background:var(--bg);padding:10px 0;mar
 .p9empty strong{color:var(--ink)}
 .p9kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 </style>
+<style id="p9stg">.stg{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.07em;line-height:1.5;padding:0 7px;border-radius:999px;vertical-align:middle;margin-left:6px;border:1px solid;white-space:nowrap}.stg-a{color:#0b4a7a;background:#d9eefc;border-color:#9fd0f2}.stg-b{color:#7a4a00;background:#fdeccc;border-color:#f0cf8a}.stg-c{color:#4a2a7a;background:#e9defa;border-color:#cdb6ee}summary .stg{margin:0 8px 0 0}.stgkey .stg{margin:0 6px 0 0}</style>
+<style id="p9main">
+.p9find{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+@media (max-width:820px){.p9find{grid-template-columns:1fr}}
+.p9find .card h3{margin:6px 0 6px;font-size:16px}.p9find .card p{margin:0;font-size:14.5px}
+.p9find .num{font-family:var(--serif);font-size:30px;line-height:1;color:var(--accent)}
+.p9stagecards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.p9stagecards{grid-template-columns:1fr}}
+.p9stagecards .research-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.p9stagecards .card p{font-size:14.5px}
+.p9wide{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;text-decoration:none;color:inherit;border-left:4px solid var(--accent)}
+.p9wide:hover{box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.p9wide h3{margin:0 0 4px}.p9wide p{margin:0;color:var(--muted);font-size:14px}
+table.p9t{font-size:14px}table.p9t td{vertical-align:top}table.p9t td:first-child{white-space:nowrap;font-weight:600}
+.p9cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media (max-width:760px){.p9cols{grid-template-columns:1fr}}
+.p9cols ul{margin:8px 0 0;padding-left:18px}.p9cols li{margin:6px 0;font-size:14.5px}
+details.p9bg{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:14px 18px;margin-top:10px}
+details.p9bg summary{cursor:pointer;font-weight:700}details.p9bg[open] summary{margin-bottom:10px}
+details.p9bg p,details.p9bg li{font-size:14.5px}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -89,366 +109,144 @@ nav.toc{position:sticky;top:0;z-index:30;background:var(--bg);padding:10px 0;mar
   <section class="hero" style="padding-top:28px">
     <div class="eyebrow">Project 9 &middot; Quantitative research &middot; Options &middot; Machine learning</div>
     <h1>Project 9: AI Option Trading</h1>
-    <p class="lede">A research-first project to find models that grow an account by trading listed options, after real costs and within strict risk limits. The work runs in stages: <strong>Stage AAA</strong> built and tested 75 experiments on SPY and QQQ options; <strong>Stage BBB</strong> (opened Nov 24, 2026) tests the best of them on 17 large stocks they were never designed on.</p>
-    <p style="margin-top:12px;max-width:720px"><strong>Major goal:</strong> grow the account <strong>more than 5% a trading day</strong> after all costs, with +1% and +2% a day as milestones, while risking at most 5% of the account per position and 50% in total (charter v1.9, Nov 8, 2026; was 0.5% and 5%). With up to 50% at risk, a 5% day still needs about +10% on the money at risk every day, so the research climbs a ladder of realistic steps: first beat the simple Elastic Net benchmark (L0), then +0.05% a day (L1), +0.10% (L2) and +0.25% (L3).</p>
-    <p style="margin-top:14px"><span class="tag warn">Goals reached on 2014&ndash;2025, not confirmed in the unseen 2026</span> <span class="tag good">Stage BBB opened Nov 24, 2026</span> <span class="tag muted">Started Sep 27, 2026</span> <span class="tag muted">Last updated Nov 24, 2026</span></p>
-    <nav class="p9stages" aria-label="Research stages"><a class="" href="project-09-research.html"><div class="t"><span class="stg stg-a" title="Stage AAA: SPY and QQQ index-fund options">AAA</span> SPY &amp; QQQ</div><div class="d">75 experiments. Goals reached on 2014&ndash;2025; not confirmed in the unseen 2026.</div></a><a class="" href="project-09-research-bbb.html"><div class="t"><span class="stg stg-b" title="Stage BBB: options on 17 large stocks">BBB</span> 17 large stocks</div><div class="d">14 experiments: the Top 12 and 13 new designs. None passed; 17 stocks look too few, and only the ~60-day put spread works everywhere.</div></a><div class="st"><div class="t"><span class="stg stg-c" title="Stage CCC: options on a wide stock universe (119 stocks)">CCC</span> 119 stocks</div><div class="d">Opened Nov 25, 2026 on free data. Collecting data; no experiment yet.</div></div></nav><!--p9models--><p style="margin:10px 0 0;font-size:14px"><a href="project-09-models.html"><strong>Every model and method, Stages AAA and BBB, on one page &rarr;</strong></a></p><!--/p9models-->
-    <nav class="toc" aria-label="On this page"><a href="#found">Findings</a><a href="#research">Research by stage</a><a href="#method">Method</a><a href="#data">Data</a><a href="#goals">Goals</a><a href="#benchmark">Benchmark</a><a href="#roadmap">Roadmap</a><a href="#approach">Approach</a><a href="#background">Background</a><a href="#disclosure">Disclosures</a><a href="#sources">Sources</a></nav>
+    <p class="lede">Research into option-trading models that grow an account after real trading costs and within strict risk limits. Every test is written down before it runs, judged on years the model never saw, and published whether it works or not.</p>
+    <p style="margin-top:14px"><span class="tag good">Stage AAA complete</span> <span class="tag warn">Stage BBB: 16 experiments, none passed</span> <span class="tag muted">Stage CCC paused</span> <span class="tag muted">Started Sep 27, 2026</span> <span class="tag muted">Last updated Dec 2, 2026</span></p>
+    <nav class="p9stages" aria-label="Research stages"><a class="" href="project-09-research.html"><div class="t"><span class="stg stg-a" title="Stage AAA: SPY and QQQ index-fund options">AAA</span> SPY &amp; QQQ</div><div class="d">75 experiments. Steps L3, S1 and C1 reached on 2014&ndash;2025; not confirmed in the unseen 2026.</div></a><a class="" href="project-09-research-bbb.html"><div class="t"><span class="stg stg-b" title="Stage BBB: options on 17 large stocks">BBB</span> 17 large stocks</div><div class="d">16 experiments. None passed; only the ~60-day put spread holds up, and more data did not help.</div></a><div class="st"><div class="t"><span class="stg stg-c" title="Stage CCC: options on a wide stock universe (119 stocks)">CCC</span> 119 stocks</div><div class="d">Opened Nov 25, 2026 on free data. Paused; no experiment yet.</div></div></nav><!--p9models--><p style="margin:10px 0 0;font-size:14px"><a href="project-09-models.html"><strong>Every model and method, Stages AAA and BBB, on one page &rarr;</strong></a></p><!--/p9models-->
+    <nav class="toc" aria-label="On this page"><a href="#stand">Where it stands</a><a href="#research">Results by stage</a><a href="#goals">Goals</a><a href="#method">How we test</a><a href="#data">Data</a><a href="#benchmark">Benchmarks</a><a href="#background">Background</a><a href="#disclosure">Disclosures</a><a href="#sources">Sources</a></nav>
   </section>
 
   <section aria-label="At a glance">
     <div class="statstrip">
       <div class="primary"><div class="k">Major goal</div><div class="v">&gt;5%</div><div class="s">account growth a trading day, after costs</div></div>
-      <div><div class="k">Experiments</div><div class="v sm">75</div><div class="s">Stage AAA, plus redos on two data sources</div></div>
-      <div><div class="k">Best growth, 2014&ndash;25</div><div class="v sm">+0.42% / day</div><div class="s">step L3, on both data sources</div></div>
+      <div><div class="k">Experiments</div><div class="v sm">91</div><div class="s">75 on SPY &amp; QQQ, 16 on 17 large stocks</div></div>
+      <div><div class="k">Best growth, 2014&ndash;25</div><div class="v sm">+0.42% / day</div><div class="s">step L3, on two data sources</div></div>
       <div><div class="k">Unseen 2026</div><div class="v sm">&minus;20% to +9%</div><div class="s">the Top 12, Jan&ndash;Aug &middot; SPY +13.8%</div></div>
-      <div><div class="k">Now</div><div class="v sm">Stage BBB</div><div class="s">17 stocks &middot; 14 experiments, none passed yet</div></div>
+      <div><div class="k">17 large stocks</div><div class="v sm">0 of 16</div><div class="s">experiments passed</div></div>
     </div>
   </section>
-  <section id="found">
-    <h2>What the research found</h2>
+
+  <section id="stand">
+    <h2>Where the project stands</h2>
     <div class="card" style="border-left:4px solid var(--warn)">
-      <div class="eyebrow" style="margin-bottom:8px">Main conclusion so far &middot; Nov 24, 2026</div>
-      <p style="font-family:var(--serif);font-size:20px;line-height:1.45;margin:0">On SPY and QQQ options over 2014&ndash;2025, buying calls at the close of a fear day and selling put spreads beside them reaches every goal step we set &mdash; growth (L3), steadiness (S1) and shallow falls (C1) &mdash; each in some account, on two independent data sources. In the unseen 2026 none of the Top 12 beat simply holding SPY: the rules had learned how past selloffs ended.</p>
-      <p style="margin:14px 0 0">That is why the work moves to <strong>Stage BBB</strong>: the same ideas on 17 large stocks that no rule was designed on, with daily bid/ask data for every trading day of 2017&ndash;2025. A rule that only works on the data it was tuned on will show it there. The newest SPY/QQQ test (Experiment 75) also found one lead worth carrying over: calls bought when fear eases beat the same calls on random days in 9 of 11 years.</p>
-      <p style="margin:14px 0 0"><a href="project-09-research.html">Stage AAA results &rarr;</a> &nbsp; <a href="project-09-research-bbb.html">Stage BBB &rarr;</a></p>
+      <div class="eyebrow" style="margin-bottom:8px">Main conclusion &middot; Dec 2, 2026</div>
+      <p style="font-family:var(--serif);font-size:20px;line-height:1.45;margin:0">On SPY and QQQ options, two simple ideas &mdash; buying calls at the close of a fearful day and selling put spreads beside them &mdash; reached the growth, steadiness and shallow-fall steps L3, S1 and C1 over 2014&ndash;2025, each in some account, on two independent data sources. They did not hold up in the unseen 2026, and they did not carry over to 17 large stocks.</p>
+    </div>
+    <div class="p9find">
+      <div class="card"><div class="num">1</div><h3>Simple beats complex</h3><p>Every neural model lost to the simple method beside it &mdash; including three transformers designed for this project. The models that worked are a few clear rules.</p></div>
+      <div class="card"><div class="num">2</div><h3>One part holds up in both stages</h3><p>The ~60-day put spread works on SPY and QQQ and on the 17 stocks (on 13 of them one by one). Its losses come together, so it can only be run at a small size.</p></div>
+      <div class="card"><div class="num">3</div><h3>More data did not help</h3><p>On the same model, adding stocks (from 2 to 17) and adding minute-by-minute trading data both made the results worse. The limit is the information in the prices, not the amount of data.</p></div>
     </div>
   </section>
 
   <section id="research">
-    <h2>Research by stage</h2>
-    <p class="howread" style="max-width:none">Each stage has its own results page with the same layout: where it stands, the Top 12, progress of every model, every model at a glance, how we test, details and charts, year difficulty.</p>
-    <div class="grid g2">
+    <h2>Results by stage</h2>
+    <p class="howread" style="max-width:none">Each stage has its own results page: where it stands, the Top 12, progress of every model, how we test, and details and charts for every experiment.</p>
+    <div class="p9stagecards">
       <a class="card research-link" href="project-09-research.html" aria-label="Open Stage AAA research results">
-        <div class="eyebrow" style="margin-bottom:8px"><span class="stg stg-a" title="Stage AAA: SPY and QQQ index-fund options">AAA</span> SPY &amp; QQQ index-fund options &middot; Nov 6 &ndash; Nov 24, 2026</div>
-        <h3 style="margin-top:0">Stage AAA: 75 experiments on one page</h3>
-        <p>Rules, linear models, trees, neural networks and our own transformers, each tested before and after costs on years it had not seen, then re-run on a second data source. Every experiment has its charts, verdict and lesson.</p>
-        <div class="research-stats">
-          <div><span>Growth</span><strong>L3 (2014&ndash;25)</strong></div>
-          <div><span>Steadiness</span><strong>S1, 12/12 years</strong></div>
-          <div><span>Shallow falls</span><strong>C1, 12/12 saved file</strong></div>
-          <div><span>Unseen 2026</span><strong>Not confirmed</strong></div>
-        </div>
+        <div class="eyebrow" style="margin-bottom:8px"><span class="stg stg-a" title="Stage AAA: SPY and QQQ index-fund options">AAA</span> SPY &amp; QQQ &middot; Nov 6&ndash;24, 2026</div>
+        <h3 style="margin-top:0">Stage AAA: index-fund options</h3>
+        <p>Rules, linear models, trees, neural networks and transformers, tested on a saved daily file and again on real quotes. Steps L3, S1 and C1 were each reached on 2014&ndash;2025 by some account; none held up in 2026.</p>
+        <div class="research-stats"><div><span>Experiments</span><strong>75</strong></div><div><span>Best growth</span><strong>L3</strong></div><div><span>Steadiness</span><strong>S1, 12/12 yrs</strong></div><div><span>Unseen 2026</span><strong>Not confirmed</strong></div></div>
         <span class="research-cta">Open Stage AAA results &rarr;</span>
       </a>
-      <a class="card research-link" href="project-09-research-bbb.html" aria-label="Open Stage BBB research">
-        <div class="eyebrow" style="margin-bottom:8px"><span class="stg stg-b" title="Stage BBB: options on 17 large stocks">BBB</span> 17 large stocks &middot; opened Nov 24, 2026</div>
-        <h3 style="margin-top:0">Stage BBB: the best models on single stocks</h3>
-        <p>MSFT, AMZN, GOOGL, AVGO, NFLX, ORCL, JPM, BAC, GS, V, XOM, CVX, WMT, COST, HD, UNH and LLY, with daily option chains for every trading day of 2017&ndash;2025. Models are developed on 2017&ndash;2023 and tested once on the unseen 2024&ndash;2025. First test: the Top 12, rules unchanged.</p>
-        <div class="research-stats">
-          <div><span>Stocks</span><strong>17</strong></div>
-          <div><span>Develop</span><strong>2017&ndash;2023</strong></div>
-          <div><span>Unseen test</span><strong>2024&ndash;2025</strong></div>
-          <div><span>Experiments</span><strong>0 so far</strong></div>
-        </div>
-        <span class="research-cta">Open Stage BBB &rarr;</span>
+      <a class="card research-link" href="project-09-research-bbb.html" aria-label="Open Stage BBB research results">
+        <div class="eyebrow" style="margin-bottom:8px"><span class="stg stg-b" title="Stage BBB: options on 17 large stocks">BBB</span> 17 large stocks &middot; Nov 24&ndash;25, 2026</div>
+        <h3 style="margin-top:0">Stage BBB: single large stocks</h3>
+        <p>The Top 12 and 13 new designs on 17 large US stocks, developed on 2017&ndash;2023 and tested once on 2024&ndash;2025, plus two tests of whether more data helps.</p>
+        <div class="research-stats"><div><span>Experiments</span><strong>16</strong></div><div><span>Passed</span><strong>0</strong></div><div><span>Holds up</span><strong>~60-day put spread</strong></div><div><span>More data</span><strong>Did not help</strong></div></div>
+        <span class="research-cta">Open Stage BBB results &rarr;</span>
       </a>
-    </div>
-  </section>
-
-  <section id="method">
-    <h2>Method</h2>
-    <div class="grid g2">
-      <div class="card">
-        <h3>The trade</h3>
-        <ol class="steps">
-          <li><strong>Instruments</strong>: listed US options, mainly SPY and QQQ (also IWM and 150 liquid stocks in later rounds).</li>
-          <li><strong>Decision</strong>: a model scores the available contracts at the close (or every 15 minutes intraday) and trades only if the expected gain clears costs; otherwise it stays in cash.</li>
-          <li><strong>Prices</strong>: buy at the ask, sell at the bid, plus $0.65 per contract.</li>
-          <li><strong>Size</strong>: at most 5% of the account per position, 50% in total, 20% on SPY+QQQ (charter v1.9, Nov 8, 2026).</li>
-        </ol>
-      </div>
-      <div class="card">
-        <h3>How it is tested</h3>
-        <ol class="steps">
-          <li><strong>Plan first</strong>: every experiment&rsquo;s test is written and saved before any result.</li>
-          <li><strong>Unseen years</strong>: retrained each year on earlier data only, judged on the next year; sealed periods opened once.</li>
-          <li><strong>Stress</strong>: rerun at +25% and +50% wider spreads; crisis years (2018, 2020, 2022) shown separately.</li>
-          <li><strong>Compare</strong>: always against simple rules, Elastic Net and market benchmarks; failures kept and published.</li>
-        </ol>
+      <div class="card p9empty">
+        <div class="eyebrow" style="margin-bottom:8px"><span class="stg stg-c" title="Stage CCC: options on a wide stock universe (119 stocks)">CCC</span> 119 stocks &middot; opened Nov 25, 2026</div>
+        <h3 style="margin-top:0;color:var(--ink)">Stage CCC: a wide stock universe</h3>
+        <p>119 stocks chosen by a rule fixed in advance, on free daily data from December 2021. Paused after the Stage BBB data tests showed that more stocks did not help the models; no experiment yet.</p>
       </div>
     </div>
-  </section>
-  <section id="data">
-    <h2>Data &amp; data quality</h2>
-    <p style="color:var(--muted);margin:-6px 0 14px">Collected Nov 6&ndash;7, 2026 from official, exchange and community sources, checked, and kept in one place on the owner&rsquo;s computer (licensed for personal use, not published). The project covers options on a wide range of stocks, not only SPY and QQQ.</p>
-    <div class="grid g2">
-      <div class="card">
-        <h3>What we have</h3>
-        <div class="table-scroll"><table>
-          <thead><tr><th>Dataset</th><th>Source</th><th>Coverage</th></tr></thead>
-          <tbody>
-            <tr><td>Daily prices and dividends</td><td>Nasdaq</td><td>150 underlyings, Nov 2016 &ndash; Nov 2026, 350,015 days, no gaps</td></tr>
-            <tr><td>Option chain snapshot</td><td>Nasdaq</td><td>564,890 contracts on 392 underlyings, Nov 6</td></tr>
-            <tr><td>Volatility indices</td><td>Cboe</td><td>VIX (from 1990), VIX1D, VIX9D, VIX3M, VIX6M, VVIX, SKEW, VXN</td></tr>
-            <tr><td>Interest rates</td><td>Federal Reserve (FRED)</td><td>1- and 3-month Treasury bills, SOFR</td></tr>
-            <tr><td>Daily option prices with IV and Greeks</td><td>DoltHub (free community database)</td><td>139 of the 150 underlyings, Feb 2019 &ndash; Nov 2026, 18.3 million contracts</td></tr>
-            <tr><td>Full end-of-day option chains</td><td>Open historical dataset (MIT licence)</td><td>SPY and IWM 2008&ndash;2025, QQQ 2011&ndash;2025, 53.4 million contracts with bid/ask, IV and Greeks</td></tr>
-            <tr><td>Full end-of-day S&amp;P 500 index option chains</td><td>OptionsDX</td><td>SPX, 2010&ndash;2023</td></tr>
-          </tbody>
-        </table></div>
-      </div>
-      <div class="card">
-        <h3>The universe: Liquid-150</h3>
-        <p>The 150 underlyings with the most open option contracts, picked from 404 candidates: SPY, QQQ, IWM, DIA and 146 large stocks (49 technology, 26 consumer, 15 finance, 15 health care and more).</p>
-        <p style="margin-bottom:0">Option costs vary widely: the typical gap between bid and ask is <strong>10.6%</strong> of the option&rsquo;s price, from 1.4% on SPY to over 60% on the least liquid names. Costs will be modelled per stock.</p>
-      </div>
-    </div>
-    <div class="card" style="margin-top:16px;border-left:4px solid var(--accent)">
-      <h3>How much to trust each result: which data it used (Nov 9, 2026)</h3>
-      <ul style="margin-bottom:0">
-        <li>Results from the <strong>SPY/QQQ/IWM end-of-day file</strong> and from <strong>QuantConnect</strong> are trustworthy.</li>
-        <li>Results from <strong>DoltHub</strong> (Experiments 5, 6, 10, 12, 13, 22, and the stock part of 14 and 15) are weaker. Many of their exit prices had to be estimated because the option wasn&rsquo;t in DoltHub on the exit day; in Experiment 22, 95% of exits were estimated. That&rsquo;s one reason Experiment 17 later re-tested several of them on QuantConnect&rsquo;s real quotes, where most did worse.</li>
-        <li><strong>From now on, daily models use only the SPY/QQQ/IWM file</strong>, and every result names its source (&ldquo;daily (SPY/QQQ/IWM file)&rdquo;). DoltHub is no longer used; the experiments that relied on it will be redone on the SPY/QQQ/IWM file.</li>
-      </ul>
-    </div>
-    <div class="card" style="margin-top:16px">
-      <h3>How many underlyings? 3 index funds vs 24 large stocks vs 100+ stocks (Nov 9, 2026)</h3>
-      <p style="color:var(--muted);margin-top:0">The number of stocks or funds a model trades changes its costs, what it can learn, its risk and the computing it needs.</p>
-      <div class="table-scroll"><table>
-        <thead><tr><th>Aspect</th><th>3 index funds (SPY, QQQ, IWM)</th><th>24 large stocks</th><th>100+ stocks (about 136)</th></tr></thead>
-        <tbody><tr><td><strong>Trading costs (bid&ndash;ask spread)</strong></td><td>Lowest: SPY about 1&ndash;2% of the option price</td><td>Higher: about 3&ndash;10%</td><td>Highest on average (median 10.6%, up to 60%+)</td></tr><tr><td><strong>Trades available</strong></td><td>Few: about 3 spreads a month, or 2 option trades a day</td><td>Many each day</td><td>The most choice</td></tr><tr><td><strong>What a model can learn</strong></td><td>Mainly <em>when</em> to trade and which strike or expiry</td><td>Also <em>which</em> stock (ranking)</td><td>Ranking works best with many names</td></tr><tr><td><strong>Training data size</strong></td><td>Smaller: about 2,500 days &times; 3 funds</td><td>About 8&times; more examples</td><td>The most examples, but noisier</td></tr><tr><td><strong>Risk of fooling ourselves</strong></td><td>Lower: few choices, long history (2008&ndash;2025)</td><td>Medium</td><td>Higher &mdash; in Experiment 17b even 10 random stocks earned +4% a trade</td></tr><tr><td><strong>Diversification</strong></td><td>Low: all three fell together in 2022</td><td>Medium: big tech moves together</td><td>Better across sectors</td></tr><tr><td><strong>Surprise risk (earnings, news)</strong></td><td>Small</td><td>About 4 earnings jumps a year per stock</td><td>Even more events</td></tr><tr><td><strong>Steadiness</strong></td><td>Steadiest so far: put spreads 86&ndash;101 of 120 months up</td><td>Large swings: momentum calls &minus;87% in 2022, +888% in 2025</td><td>Similar or worse</td></tr><tr><td><strong>Upside</strong></td><td>Moderate (best $203k in 10 years at 5% a position)</td><td>Higher</td><td>Highest</td></tr><tr><td><strong>Trustworthy data</strong></td><td>Saved SPY/QQQ/IWM file (2008&ndash;2025) and QuantConnect</td><td>QuantConnect only</td><td>QuantConnect only, slower</td></tr><tr><td><strong>Computing on QuantConnect</strong></td><td>Light and fast</td><td>Heavy: Experiment 21 took about 2.5 hours, near the memory limit</td><td>Heaviest</td></tr><tr><td><strong>Fit with account rules (5% a position, at most 10 positions)</strong></td><td>Easy</td><td>Fits</td><td>Only 10 of 100+ names usable at once</td></tr><tr><td><strong>Real trading</strong></td><td>Simplest: deep liquidity</td><td>Fine for big names</td><td>Harder: wide spreads on smaller names</td></tr></tbody>
-      </table></div>
-      <p style="margin-bottom:0"><strong>In short:</strong> index funds are cheap, steady and well-tested but give few trades, all tied to the market&rsquo;s direction &mdash; a steady core. 24 large stocks add stock-picking and upside at higher cost, earnings risk and bigger swings, with one trustworthy data source. 100+ stocks add the most choice and diversification but the highest costs, the greatest risk of lucky results and heavy computing. <strong>Results so far suggest</strong> a core of index-fund put spreads for steadiness, with any stock strategy tested separately on QuantConnect&rsquo;s 24 stocks as a possible growth add-on.</p>
-    </div>
-    <div class="card" style="margin-top:16px;border-left:4px solid var(--warn)">
-      <h3>Intraday option quotes: sources checked &mdash; QuantConnect chosen</h3>
-      <p>Two searches of more than 25 sources (vendors, GitHub, Kaggle, community databases) found these routes:</p>
-      <ul>
-        <li><strong>OptionsDX</strong>: full option chains every 15 minutes with bid/ask, implied volatility and Greeks, for SPY and QQQ <strong>2016&ndash;2023</strong> (30-minute data goes back to 2010), at <strong>$5 per year of data</strong> &mdash; about $80 for both. End-of-day data is free. The vendor doesn&rsquo;t name its source or guarantee accuracy, so we check it against independent data before use.</li>
-        <li><strong>Databento</strong>: the official consolidated exchange feed (OPRA) with 1-minute best bid/ask since 2013, priced by usage, with free starter credit &mdash; used to spot-check OptionsDX and, if needed, to cover 2024 onward.</li>
-        <li><strong>QuantConnect</strong> (found Nov 7): exchange-grade minute bid/ask bars for US options from 2012 to today, <strong>free</strong> when the backtest runs in its cloud. <strong>Checked Nov 7:</strong> in sample weeks from 2013 to 2025 (including the March 2020 crash) there were candidates at almost every 15-minute decision, spreads of about 1&ndash;2% (up to 7% in the crash), and a bid for every 60-minute exit. One early-close day (Nov 29, 2019) is missing. A full 2012&ndash;2026 run takes about 1&ndash;3 hours. This is now the route for the intraday tests.</li>
-        <li><strong>Full quality audit, 2012&ndash;2026</strong> (Nov 7): quotes two-sided 99&ndash;100% (from 2014), almost never crossed and never below intrinsic value, calls and puts consistent within a few hundredths of a percent, under 0.3% stale quotes in most years, and option and stock moves aligned in the same minute. Monthly quotes match an independent end-of-day file within about 3&ndash;4% (snapshot timing). About a dozen whole days are missing after 2016; 2012 lacks weekly expiries. Data currently runs to early August 2026. Verdict: reliable enough for the intraday experiment.</li>
-        <li><strong>ThetaData</strong>: every exchange best bid/ask quote from 2016 to today for $80 a month (1-minute from 2020 for $40) &mdash; the cheapest copy we can keep locally, but only while subscribed.</li>
-        <li><strong>Alpha Vantage</strong> (checked Nov 7): real end-of-day bid/ask chains for any US option since 2008, <em>including 2026</em>, for about $50 for a month &mdash; daily only, but it would replace the model-priced exits in our 2026 check with real ones.</li>
-        <li>Also checked and ruled out: Massive&rsquo;s free options tier (trade bars only, no bid/ask) and two open-source GitHub tools (Alpaca trade bars; India&rsquo;s NSE end-of-day data).</li>
-        <li><strong>DoltHub</strong> (downloaded in full): a free community database of daily option prices. For our 150 underlyings it holds 18.3 million contracts since 2019, about three expiries per stock per day. Its S&amp;P 500 volatility tracks Cboe&rsquo;s VIX closely (correlation 0.98 over 1,226 days); it covers about 60% of trading days in 2020&ndash;23 and every day since 2025, and implausible days are flagged automatically.</li>
-      </ul>
-      <p style="margin-bottom:0">Daily data is now covered: end-of-day chains for SPY, QQQ and IWM back to 2008 and SPX back to 2010. Our checks rate them research-grade (quotes on 95&ndash;100% of trading days, prices consistent within about 0.2%, S&amp;P 500 volatility tracking VIX at 0.98). That is enough to build and test <strong>daily</strong> models now. The first experiment&rsquo;s 15-minute version still needs intraday quotes: OptionsDX 15-minute chains for SPY and QQQ 2016&ndash;2023 (about $80), spot-checked against exchange-grade Databento data &mdash; or, at no data cost, on QuantConnect&rsquo;s free exchange-grade minute quotes (2012&ndash;today). Alpaca does <em>not</em> sell historical option bid/ask, so it serves as the broker and for recording live quotes from now on.</p>
-    </div>
-      <div class="card p9s" style="margin-top:16px" id="dq">
-      <h3>Intraday data quality, 2012&ndash;2026 (QuantConnect, SPY and QQQ options)</h3>
-      <p class="chart-note">Our own audit, run Nov 7, 2026 on the exact options the intraday experiment trades (near the money, 7&ndash;21 days to expiry). Millions of quotes checked, four snapshots a day plus every minute for freshness and timing. Data currently runs to early August 2026.</p>
-      <div class="dqg">
-        <div><div class="chart-title"><h3>Quotes with both a bid and an ask (%)</h3></div>
-          <div class="legend"><span style="--c:var(--s1)">SPY</span><span style="--c:var(--s2)">QQQ</span></div>
-          <div id="dq1" class="mlc"></div></div>
-        <div><div class="chart-title"><h3>Stale quotes: stock moved, option quote didn&rsquo;t (%)</h3></div>
-          <div class="legend"><span style="--c:var(--s1)">SPY</span><span style="--c:var(--s2)">QQQ</span></div>
-          <div id="dq2" class="mlc"></div></div>
-        <div><div class="chart-title"><h3>Do option and stock prices move in the same minute? (correlation)</h3></div>
-          <div class="legend"><span style="--c:var(--s3)">Same minute</span><span style="--c:var(--s4)">Stock one minute earlier</span><span style="--c:var(--s5)">Stock one minute later</span></div>
-          <div id="dq3" class="mlc"></div>
-          <p class="chart-note" style="margin:6px 0 0">SPY. High same-minute and near-zero earlier/later correlation means the time stamps line up.</p></div>
-        <div><div class="chart-title"><h3>Calls vs puts consistency: median put&ndash;call parity gap (basis points)</h3></div>
-          <div class="legend"><span style="--c:var(--s1)">SPY</span><span style="--c:var(--s2)">QQQ</span></div>
-          <div id="dq4" class="mlc"></div>
-          <p class="chart-note" style="margin:6px 0 0">1 basis point = 0.01% of the stock price. A few cents: from our simple dividend and rate assumptions, not bad quotes.</p></div>
-      </div>
-      <div class="dqg" style="margin-top:16px">
-        <div><div class="chart-title"><h3>Independent check: gap to an end-of-day file (%)</h3></div>
-          <div id="dq5"></div>
-          <p class="chart-note" style="margin:6px 0 0">Median difference, SPY at-the-money calls on the first trading day of each month (162 months). Explained by the two sources&rsquo; different snapshot times.</p></div>
-        <div><h3 style="margin-top:4px">Gaps</h3>
-          <ul style="margin:0;padding-left:18px">
-            <li><strong>2012:</strong> almost no weekly expiries, so ~73 days have no option in the 7&ndash;21-day window (training-only year).</li>
-            <li><strong>2013&ndash;2026:</strong> about a dozen whole days missing, incl. two sell-off days (Feb 8 and Oct 10, 2018); skipped and counted.</li>
-            <li><strong>Crossed quotes or prices below intrinsic value:</strong> essentially none.</li>
-          </ul>
-          <p style="margin:10px 0 0"><strong>Verdict: reliable enough for the intraday experiment.</strong> Optional extra: a same-minute check against exchange data (Databento).</p></div>
-      </div>
-    </div>
+    <a class="card p9wide" href="project-09-models.html"><div><h3>Every model and method on one page</h3><p>All Stage AAA and Stage BBB experiments with what each one does and what it achieved.</p></div><span class="research-cta">Open &rarr;</span></a>
   </section>
 
   <section id="goals">
     <h2>Goals</h2>
-    <div class="grid g2">
-      <div class="card"><h3>1. Grow the account</h3><p>Net growth of total account equity after every cost. Target: <strong>more than 5% a trading day</strong> on average, compounded, losing days allowed, with 1% and 2% a day as milestones. It's a hypothesis to test, not a promise: 5% a day would multiply the account about 219,000&times; in a year.</p></div>
-      <div class="card"><h3>2. Survive</h3><p>Pass/fail limits on drawdown, daily loss, tail loss and margin. A model that breaks them is out, however profitable.</p></div>
-      <div class="card"><h3>3. Prove it's real</h3><p>Beat simple rules and published benchmarks on data the model never saw, under cost stress, with checks for luck and overfitting. Win rate is reported, not ranked on.</p></div>
-      <div class="card"><h3>4. Grow steadily</h3><p>Added Nov 8, 2026: the account should rise steadily, ideally <strong>with a positive return every month</strong>. Steps: S1 &ndash; at least 8 of 12 months up in every year and no losing year; S2 &ndash; at least 10 of 12 months up and no month worse than &minus;5%; S3 &ndash; every month positive.</p></div>
-      <div class="card"><h3>5. Fall shallowly</h3><p>Added Nov 14, 2026: how deep the account falls, compared with what it earns, <strong>checked every year</strong> (yearly Calmar ratio: the year&rsquo;s return &divide; its worst fall). Steps: C1 &ndash; every year the return is at least the worst fall and no fall is deeper than &minus;40%; C2 &ndash; at least twice, no fall deeper than &minus;25%; C3 &ndash; at least three times, no fall deeper than &minus;15%. Together: L how fast it grows, S how regularly, C how deep it falls.</p></div>
+    <p class="howread" style="max-width:none">The long-run target is more than 5% account growth a trading day after costs &mdash; a hypothesis to test, not a promise. To measure progress, the research climbs three ladders of realistic steps.</p>
+    <div class="card"><div class="table-scroll"><table class="p9t">
+      <thead><tr><th>Goal</th><th>What it measures</th><th>Steps</th><th>Best so far (2014&ndash;2025)</th></tr></thead>
+      <tbody>
+        <tr><td>L &middot; Growth</td><td>Average daily growth of the whole account, after every cost</td><td>L0 beat a simple Elastic Net benchmark &middot; L1 +0.05% a day &middot; L2 +0.10% &middot; L3 +0.25%</td><td>L3: +0.44% a day (Ramjet)</td></tr>
+        <tr><td>S &middot; Steadiness</td><td>How regularly the account rises, checked every year</td><td>S1 at least 8 of 12 months up, no losing year &middot; S2 10 of 12, no month below &minus;5% &middot; S3 every month up</td><td>S1 in 12 of 12 years (Keel)</td></tr>
+        <tr><td>C &middot; Shallow falls</td><td>Yearly return divided by the year&rsquo;s worst fall (Calmar)</td><td>C1 return &ge; worst fall, no fall deeper than &minus;40% &middot; C2 twice, &minus;25% &middot; C3 three times, &minus;15%</td><td>C1 in 12 of 12 years (Drogue)</td></tr>
+      </tbody></table></div>
+      <p style="font-size:13px;color:var(--muted);margin:10px 0 0">Two gates apply to every model: <strong>survive</strong> (at most 5% of the account per position and 50% in total, with limits on falls and daily loss) and <strong>prove it&rsquo;s real</strong> (unseen years, cost stress, random-choice comparisons and overfitting checks). No single account has reached L3, S1 and C1 together.</p>
+    </div>
+  </section>
+
+  <section id="method">
+    <h2>How we test</h2>
+    <div class="p9cols">
+      <div class="card"><h3 style="margin-top:0">The trade</h3><ul>
+        <li><strong>Instruments:</strong> listed US options &mdash; SPY and QQQ in Stage AAA, 17 large stocks in Stage BBB.</li>
+        <li><strong>Prices:</strong> buy at the ask, sell at the bid, plus $0.65 a contract.</li>
+        <li><strong>Size:</strong> at most 5% of the account per position and 50% in total.</li>
+        <li><strong>Decision:</strong> a model trades only when the expected gain clears costs; otherwise the account stays in cash.</li></ul></div>
+      <div class="card"><h3 style="margin-top:0">The test</h3><ul>
+        <li><strong>Plan first:</strong> every test and its pass marks are saved before any result.</li>
+        <li><strong>Unseen years:</strong> models are fitted on earlier years only; sealed years are opened once per frozen model.</li>
+        <li><strong>Not luck:</strong> results are compared with 1,000 random versions of the same trades and must beat 95% of them.</li>
+        <li><strong>Two data sources:</strong> results on the saved daily file are re-run on real quotes; failures are published too.</li></ul></div>
+    </div>
+  </section>
+
+  <section id="data">
+    <h2>Data</h2>
+    <p class="howread" style="max-width:none">Licensed market data stays on the owner&rsquo;s computer and is not published; only results are.</p>
+    <div class="card"><div class="table-scroll"><table class="p9t">
+      <thead><tr><th>Used in</th><th>Data</th><th>Period</th><th>Quality</th></tr></thead>
+      <tbody>
+        <tr><td><span class="stg stg-a" title="Stage AAA: SPY and QQQ index-fund options">AAA</span> daily</td><td>End-of-day option chains for SPY, QQQ and IWM with bid, ask, implied volatility and Greeks</td><td>2008&ndash;2025</td><td>Quotes on 95&ndash;100% of trading days; prices consistent within about 0.2%</td></tr>
+        <tr><td><span class="stg stg-a" title="Stage AAA: SPY and QQQ index-fund options">AAA</span> real quotes</td><td>Exchange-grade minute bid/ask quotes (QuantConnect)</td><td>2012 &ndash; Aug 2026</td><td>99&ndash;100% two-sided quotes; under 0.3% stale; about a dozen missing days</td></tr>
+        <tr><td><span class="stg stg-b" title="Stage BBB: options on 17 large stocks">BBB</span> daily</td><td>End-of-day option chains with bid and ask for the 17 stocks, joined from three sources</td><td>2017&ndash;2025</td><td>Every trading day present; sources agree within 0.04&ndash;0.5% where they overlap</td></tr>
+        <tr><td><span class="stg stg-b" title="Stage BBB: options on 17 large stocks">BBB</span> intraday</td><td>One-minute option trade records (prices and volumes, no bid or ask)</td><td>Oct 2021&ndash;2025</td><td>Used for one data test</td></tr>
+        <tr><td><span class="stg stg-c" title="Stage CCC: options on a wide stock universe (119 stocks)">CCC</span> daily</td><td>End-of-day option chains for 119 stocks (free)</td><td>Dec 2021 &ndash; Aug 2023</td><td>Every stock present on at least 99% of days</td></tr>
+        <tr><td>All stages</td><td>Volatility indices (VIX, VIX9D, VIX3M, VVIX), Treasury-bill rates, daily stock prices</td><td>1990&ndash;2025</td><td>Official sources (Cboe, Federal Reserve, Nasdaq)</td></tr>
+      </tbody></table></div>
+      <p style="font-size:13px;color:var(--muted);margin:10px 0 0">The year 2026 is kept sealed for Stage BBB. An early community database was dropped in November 2026 because many of its exit prices had to be estimated.</p>
     </div>
   </section>
 
   <section id="benchmark">
-    <h2>Published benchmark to beat</h2>
-    <p style="color:var(--muted);margin:-6px 0 14px">Published research, an institutional index and option platforms this project competes with.</p>
-    <div class="card">
-      <div class="table-scroll"><table>
-        <thead><tr><th>Capability</th><th>This project</th><th>Bali et al. (2023)</th><th>Tan et al. (2024)</th><th>Cboe PUT index</th><th>ORATS / Option Alpha</th></tr></thead>
-        <tbody>
-          <tr><td>Type</td><td>Research + daily backtests</td><td>Academic paper (RFS)</td><td>Academic paper</td><td>Institutional index</td><td>Retail / pro platforms</td></tr>
-          <tr><td>Uses ML</td><td><span class="yes">✓</span> Linear, LightGBM, neural nets tested</td><td><span class="yes">✓</span> Nonlinear ML beats linear</td><td><span class="yes">✓</span> LSTM, linear, MLP, CNN</td><td><span class="no">✗</span> Fixed rule</td><td><span class="no">✗</span> Rule-based</td></tr>
-          <tr><td>Universe</td><td><span class="part">◐</span> SPY &amp; QQQ tested; 150 underlyings defined</td><td><span class="yes">✓</span> US equity options, 12M+ obs.</td><td><span class="yes">✓</span> S&amp;P 100 options</td><td>S&amp;P 500 puts</td><td><span class="yes">✓</span> 5,000+ symbols (ORATS)</td></tr>
-          <tr><td>History tested</td><td><span class="part">◐</span> 2016&ndash;2025, daily only</td><td><span class="yes">✓</span> 1996–2020</td><td><span class="yes">✓</span> 2010–2023</td><td><span class="yes">✓</span> Since 1986</td><td><span class="yes">✓</span> Since 2007 (ORATS)</td></tr>
-          <tr><td>Costs</td><td><span class="yes">✓</span> Bid/ask fills + fees, stress-tested</td><td><span class="yes">✓</span> Conservative costs</td><td><span class="yes">✓</span> 0–50 bps tested</td><td><span class="no">✗</span> Gross index</td><td><span class="part">◐</span> User-set</td></tr>
-          <tr><td>Reported result</td><td>Linear model +2.5%/trade, Sharpe 0.68; no options-specific edge</td><td>Profitable long-short after costs</td><td>LSTM Sharpe 1.33 (0 bps) → 0.39 (50 bps)</td><td>10.1%/yr vs 9.8% S&amp;P 500, lower volatility (1986–2015)</td><td>Backtest &amp; automation tools</td></tr>
-        </tbody>
-      </table></div>
-      <p style="font-size:13px;color:var(--muted);margin:12px 0 0">✓ yes &middot; ◐ partial &middot; ✗ no. Based on public papers and vendor pages as of Oct 2026 (sources below). Results come from different markets, periods and costs, so they aren't directly comparable.</p>
-      <p style="font-size:13px;margin:8px 0 0"><strong>Our own check, Nov 7:</strong> we rebuilt the Cboe PUT and BXM strategies from real option quotes (correlation 0.98 with the official indices) and compared them with buy-and-hold and our best model &mdash; <a href="project-09-research.html#results">see Benchmark 1 in Results</a>. More benchmarks (Goyal&ndash;Saretto, Bali et al., Tan et al.) follow one by one.</p>
-    </div>
-    <div class="card" style="margin-top:16px">
-      <div class="chart-title"><h3>Costs decide the winner: Sharpe ratio at different trading costs</h3></div>
-      <p class="chart-note">Tan, Roberts &amp; Zohren (2024), S&amp;P 100 straddles, 2010–2023. The deep model beats the best rule up to 20 bps and falls behind at 50 bps, unless trained with a turnover penalty.</p>
-      <div id="cost"></div>
-    </div>
-    <div class="grid g3" style="margin-top:16px">
-      <div class="card"><h3>Where we're ahead</h3><p>A wider design than any single paper: forecasts, regimes, strategy choice, sizing, a cost gate and risk limits, with institutional benchmarks built in.</p></div>
-      <div class="card"><h3>Where we're behind</h3><p>Only daily SPY/QQQ backtests so far, no intraday option data, and no proven edge. The published studies cover more markets and show profits after costs.</p></div>
-      <div class="card"><h3>Biggest lesson</h3><p>The published profits come from <em>simple, cross-sectional</em> designs tested net of costs. Reproduce one of those first, then add layers only if they add profit.</p></div>
-    </div>
-  </section>
-
-  <section id="roadmap">
-    <h2>Status &amp; roadmap</h2>
-    <div class="card">
-      <h3>Progress by phase (Phase 10 is now the main build path)</h3>
-      <div class="legend"><span style="--c:var(--accent)">Done</span><span style="--c:var(--warn)">Partial</span><span style="--c:var(--line)">Not started</span></div>
-      <div id="phases"></div>
-    </div>
-    <div class="grid g2" style="margin-top:16px">
-      <div class="card">
-        <h3>Benchmark track (Phase 9)</h3>
-        <ol class="steps">
-          <li><strong>Selection rule</strong>: now account growth first, survival limits as gates.</li>
-          <li><strong>Choose a data vendor</strong> and lock a point-in-time dataset.</li>
-          <li><strong>Rule benchmark</strong>: the Goyal–Saretto IV–RV straddle sort.</li>
-          <li><strong>Reproduce Bali et al.</strong>: ML on delta-hedged option returns.</li>
-          <li><strong>Reproduce Tan et al.</strong> with a turnover penalty, at 0–50 bps.</li>
-          <li>IV baseline, Cboe PUT/BXM comparison, deep hedging later, multiple-testing control, paper trading.</li>
-        </ol>
-      </div>
-      <div class="card">
-        <h3>Main challenges</h3>
-        <ul>
-          <li><span class="tag bad">Data</span> Free data is collected; years of intraday option bid/ask prices still need a paid vendor.</li>
-          <li><span class="tag warn">Costs</span> Option spreads are wide, and published edges shrink fast as costs rise.</li>
-          <li><span class="tag warn">Overfitting</span> Every model and setting tried is logged and corrected for before any result counts. Bigger models already overfit on daily data.</li>
-          <li><span class="tag bad">Edge</span> No options-specific edge found yet: the best model is a modest market-timing signal for buying calls.</li>
-          <li><span class="tag warn">Target vs risk</span> 5% a day is far above any published result; the risk limits may make it unreachable.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="approach">
-    <h2>Approach</h2>
-    <div class="dqg">
-      <div class="card">
-        <h3>Recommended system: 10 layers</h3>
-        <div class="arch"><img src="img/p9-architecture.png" alt="Recommended ML options system: data, features, forecasts, regime engine, strategy selector, sizing and hedging, cost gate, risk limits, execution and monitoring" loading="lazy" width="576" height="608"></div>
-        <p style="font-size:13px;color:var(--muted);margin:10px 0 0">Signals flow top to bottom. Any trade whose expected edge doesn't clear total costs stops at the cost gate.</p>
-      </div>
-      <div class="card">
-        <h3>Validation plan</h3>
-        <ol class="steps">
-          <li><strong>Statistical</strong>: does it predict IV, RV and returns?</li>
-          <li><strong>Economic</strong>: net profit, win rate, drawdown.</li>
-          <li><strong>Execution</strong>: still profitable after spread, slippage, commission and impact?</li>
-          <li><strong>Crisis</strong>: 2008, 2020 and 2022 tested separately.</li>
-          <li><strong>Walk-forward</strong>: train 2010–2018, validate 2019–2020, test 2021, then roll forward a year.</li>
-          <li><strong>Paper trading</strong> before any capital.</li>
-        </ol>
-      </div>
+    <h2>Published benchmarks</h2>
+    <p class="howread" style="max-width:none">Published research and an institutional index this project is measured against. Results come from different markets, periods and costs, so they are not directly comparable.</p>
+    <div class="card"><div class="table-scroll"><table>
+      <thead><tr><th>Capability</th><th>This project</th><th>Bali et al. (2023)</th><th>Tan et al. (2024)</th><th>Cboe PUT index</th></tr></thead>
+      <tbody>
+        <tr><td>Type</td><td>Pre-registered backtests</td><td>Academic paper</td><td>Academic paper</td><td>Institutional index</td></tr>
+        <tr><td>Models</td><td>Rules, linear, trees, neural networks, transformers</td><td>Nonlinear ML beats linear</td><td>LSTM, linear, MLP, CNN</td><td>Fixed rule</td></tr>
+        <tr><td>Universe</td><td>SPY &amp; QQQ; 17 large stocks</td><td>US equity options, 12M+ observations</td><td>S&amp;P 100 options</td><td>S&amp;P 500 puts</td></tr>
+        <tr><td>History</td><td>2014&ndash;2025, plus unseen 2026</td><td>1996&ndash;2020</td><td>2010&ndash;2023</td><td>Since 1986</td></tr>
+        <tr><td>Costs</td><td>Bid/ask fills plus fees</td><td>Conservative costs</td><td>0&ndash;50 bps tested</td><td>Gross index</td></tr>
+        <tr><td>Result</td><td>Up to +0.44% a day on 2014&ndash;2025; not confirmed in 2026</td><td>Profitable long-short after costs</td><td>Sharpe 1.33 at 0 bps, 0.39 at 50 bps</td><td>10.1% a year vs 9.8% for the S&amp;P 500 (1986&ndash;2015)</td></tr>
+      </tbody></table></div>
+      <p style="font-size:13px;color:var(--muted);margin:10px 0 0">Our own check rebuilt the Cboe PUT and BXM strategies from real quotes (correlation 0.98 with the official indexes). Both papers find that profits shrink fast as costs rise and come mostly from simple, cross-sectional designs &mdash; consistent with this project&rsquo;s own finding that simple beats complex.</p>
     </div>
   </section>
 
   <section id="background">
     <h2>Background research</h2>
-    <p style="color:var(--muted);margin:-6px 0 14px">The literature review, the audit of a working ML options system and the frameworks compared at the start of the project (Sep&ndash;Nov 2026).</p>
-    <details class="card" style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">What the studies say</summary>
-  <div id="findings">
-    <h2>Research background: what the studies say</h2>
-    <div class="card" style="border-left:4px solid var(--accent)">
-      <div class="eyebrow" style="margin-bottom:8px">Main conclusion</div>
-      <p style="font-family:var(--serif);font-size:20px;line-height:1.45;margin:0">No single model wins in options. The best model is the one with a stable edge <em>after costs</em> on data it never saw, not the one with the lowest prediction error.</p>
-    </div>
-    <div class="grid g2" style="margin-top:16px">
-      <div class="card">
-        <h3>Six core model families</h3>
-        <div class="table-scroll"><table>
-          <thead><tr><th>Model</th><th>Best role</th><th>Daily</th><th>Medium</th></tr></thead>
-          <tbody>
-            <tr><td><strong>XGBoost / LightGBM</strong></td><td>IV and RV forecasts, trade selection</td><td class="num">5</td><td class="num">5</td></tr>
-            <tr><td><strong>LSTM</strong></td><td>Volatility sequences</td><td class="num">5</td><td class="num">5</td></tr>
-            <tr><td><strong>Transformer / TFT</strong></td><td>Many features, several horizons</td><td class="num">5</td><td class="num">5</td></tr>
-            <tr><td><strong>GNN</strong></td><td>Whole option chain / IV surface</td><td class="num">4.5</td><td class="num">5</td></tr>
-            <tr><td><strong>PPO / deep hedging</strong></td><td>Sizing, hedging, exits</td><td class="num">4.5</td><td class="num">4</td></tr>
-            <tr><td><strong>Elastic Net</strong> <span class="tag muted">control</span></td><td>Simple benchmark</td><td class="num">5</td><td class="num">4</td></tr>
-          </tbody>
-        </table></div>
-        <p style="font-size:13px;color:var(--muted);margin:10px 0 0">Ratings out of 5 are qualitative opinions from the research chat, not test results. The other 14 models stay as secondary benchmarks.</p>
-      </div>
-      <div class="card">
-        <h3>What matters most (rated 10/10)</h3>
-        <ul>
-          <li><strong>Data quality</strong>, including clean bid/ask quotes.</li>
-          <li><strong>No leakage</strong>: expiring contracts, IV derived from prices and stale quotes all leak future information.</li>
-          <li><strong>The right target</strong>: IV change, IV–RV gap or probability of a profitable trade, not the next option price.</li>
-          <li><strong>Real costs</strong>: a +0.20% forecast is worthless at a 0.35% cost.</li>
-          <li><strong>Out-of-sample testing</strong>: walk-forward in time, never random splits, with 2008, 2020 and 2022 tested separately.</li>
-        </ul>
-      </div>
-    </div>
-  </div></details>
-    <details class="card" style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">A working system, examined</summary>
-  <div id="reference">
-    <h2>A working system, examined</h2>
-    <p style="color:var(--muted);margin:-6px 0 14px">On Oct 29 we reviewed 21 screenshots of a third-party ML options system ("m14.fund3") shown publicly on video. It's the best real-world model of what to build &mdash; but none of its returns can be verified.</p>
-    <div class="grid g2">
-      <div class="card">
-        <h3>What it shows</h3>
-        <ul>
-          <li>A trained, checkpointed neural model (PyTorch-style file, &asymp;553 million training steps) with versioned runs.</li>
-          <li>The model is scored on <strong>gain</strong> and <strong>tradability</strong>, separately for calls and puts.</li>
-          <li>Separate scanner, live ranking, risk view, <strong>independent exit schedule</strong> and two brokers (Alpaca, Schwab).</li>
-          <li>Displayed realized profit of <strong>$53,917</strong> on positions opened Aug 17&ndash;27, 2026.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>What it doesn't prove</h3>
-        <ul>
-          <li><span class="tag bad">No daily return</span> Percentages are on option cost per entry day, not on the account. Account size isn't shown.</li>
-          <li><span class="tag warn">Concentrated</span> About <strong>85%</strong> of the profit ($45,855) came from positions opened on one day.</li>
-          <li><span class="tag warn">Unreconciled</span> One total shows 7.7% where its own formula gives &asymp;5.8%; some daily figures changed between snapshots.</li>
-          <li>A training chart value of &asymp;9.7 is a model metric with unknown units, <strong>not</strong> a 9.7% daily return.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="card" style="margin-top:16px">
-      <div class="chart-title"><h3>Displayed realized profit by entry day, Aug 2026 ($)</h3></div>
-      <p class="chart-note">From the reference system's dashboard, not this project. One entry day accounts for most of the total.</p>
-      <div id="refpnl"></div>
-    </div>
-    <p style="font-size:13px;color:var(--muted);margin:10px 0 0">What we copy: the structure &mdash; train on real profit after costs, add a tradability output, keep every trade linked to the model version that made it, and run exits and accounting separately from the model.</p>
-      <p style="margin-top:8px"><strong>Tested Nov 7:</strong> we rebuilt its network from the screenshots (5 layers &times; 200 units, gain and tradability outputs, separate calls and puts) and ran it on our daily data. It did <strong>not</strong> beat our simple linear model (&minus;0.7% per trade at a 1-day hold, +2.1% at 5 days); its tradability output helped a little. Whatever edge the original has likely depends on its unseen intraday data and inputs. <a href="project-09-research.html#results">See results</a>.</p>
-  </div></details>
-    <details class="card" style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">Five frameworks compared</summary>
-  <div id="frameworks">
-    <h2>Five frameworks compared</h2>
-    <div class="card">
-      <div class="chart-title"><h3>Profit rating by framework (qualitative, out of 5)</h3></div>
-      <p class="chart-note">Ranked by the owner's first priority, profit. Ratings come from the research review, not from backtests.</p>
-      <div id="fw"></div>
-      <div class="table-scroll" style="margin-top:14px"><table>
-        <thead><tr><th>#</th><th>Framework</th><th>Main goal</th><th>Profit</th><th>Risk control</th><th>Intraday</th><th>Daily</th><th>Medium</th><th>Long</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td><strong>Adaptive ML volatility + relative value</strong></td><td>Net risk-adjusted alpha</td><td class="num">5</td><td class="num">4.5</td><td class="num">4.5</td><td class="num">5</td><td class="num">5</td><td class="num">4</td></tr>
-          <tr><td>3</td><td><strong>ML + deep hedging / RL</strong></td><td>Net P&amp;L after costs and risk</td><td class="num">5</td><td class="num">5</td><td class="num">4</td><td class="num">5</td><td class="num">5</td><td class="num">4.5</td></tr>
-          <tr><td>2</td><td><strong>Regime-switching ML</strong></td><td>Consistency across regimes</td><td class="num">4.5</td><td class="num">5</td><td class="num">4.5</td><td class="num">5</td><td class="num">5</td><td class="num">5</td></tr>
-          <tr><td>4</td><td>Institutional volatility risk premium <span class="tag muted">benchmark</span></td><td>Steady premium harvesting</td><td class="num">4</td><td class="num">4.5</td><td class="num">3</td><td class="num">4.5</td><td class="num">5</td><td class="num">5</td></tr>
-          <tr><td>5</td><td>Institutional option overlay <span class="tag muted">benchmark</span></td><td>Portfolio outcome</td><td class="num">3</td><td class="num">5</td><td class="num">2</td><td class="num">4</td><td class="num">4.5</td><td class="num">5</td></tr>
-        </tbody>
-      </table></div>
-    </div>
-  </div></details>
+    <p class="howread" style="max-width:none">The literature review and early studies from the start of the project (Sep&ndash;Nov 2026), kept for reference.</p>
+    <details class="p9bg"><summary>What the studies say</summary>
+      <p>No single model wins in options. The best model is the one with a stable edge after costs on data it never saw, not the one with the lowest prediction error. Six model families were shortlisted: gradient-boosted trees, LSTMs, transformers, graph networks, deep hedging and reinforcement learning, with Elastic Net as the simple control. All were later tested; none beat the simple rules.</p>
+      <p style="margin-bottom:0">Rated most important: clean bid/ask data; no leakage (expiring contracts, stale quotes); the right target (a profitable trade, not the next price); real costs; and walk-forward testing with crisis years shown separately.</p></details>
+    <details class="p9bg"><summary>A third-party system, examined</summary>
+      <p>In October 2026 we reviewed screenshots of a third-party machine-learning options system shown publicly on video. It scored contracts on expected gain and tradability, separately for calls and puts, with separate exits and accounting. Its displayed profit could not be verified: about 85% came from positions opened on one day, and its percentages were per trade, not per account.</p>
+      <p style="margin-bottom:0">We rebuilt its network from the screenshots and ran it on our data: it did not beat a simple linear model. Its structure &mdash; training on profit after costs and adding a tradability output &mdash; was kept.</p></details>
+    <details class="p9bg"><summary>Five frameworks compared</summary>
+      <p style="margin-bottom:0">Adaptive machine-learning volatility trading, machine learning with deep hedging, regime-switching models, a volatility-risk-premium benchmark and an institutional option-overlay benchmark were compared at the start. In testing, the volatility-risk-premium idea (selling put spreads) proved the most durable.</p></details>
+    <details class="p9bg"><summary>Data sources checked</summary>
+      <p style="margin-bottom:0">More than 25 data sources were checked in November 2026. Exchange-grade minute quotes on QuantConnect were chosen for real-quote tests; a saved end-of-day file was used for daily work. Paid intraday quote vendors remain an option but were not bought; the Stage BBB data tests suggest more data of the same kind would not help.</p></details>
   </section>
 
   <section id="disclosure">
     <h2>Disclosures</h2>
-    <div class="card"><p style="margin:0">All results are simulated backtests on historical option quotes with real bid/ask costs; none is a proven edge, and nothing here is investment advice. Licensed market data stays on the owner&rsquo;s computer. Ratings are qualitative opinions from the research review; figures from other studies are the authors&rsquo; own.</p></div>
+    <p class="disclosure">All results are simulated backtests on historical option quotes with real bid/ask costs; none is a proven edge, and nothing here is investment advice. Licensed market data stays on the owner&rsquo;s computer. Figures from other studies are their authors&rsquo; own.</p>
   </section>
 
   <section id="sources">
@@ -466,148 +264,9 @@ nav.toc{position:sticky;top:0;z-index:30;background:var(--bg);padding:10px 0;mar
       <li><a href="https://orats.com/blog/best-options-backtesting-platforms-in-2024">ORATS: options backtesting platforms compared</a> &middot; <a href="https://optionalpha.com/backtester">Option Alpha backtester</a></li>
     </ul></div>
   </section>
-
   <a class="back" href="./">&larr; Back to AI Trading</a>
   <section><h2 style="text-align:center">Browse categories</h2><nav class="catnav" aria-label="Project categories"><a class="c-ai on" href="../ai-trading/"><span class="mini-ring"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 38 L17 26 L25 32 L41 13"/><path d="M33 13h8v8"/><path d="M6 42h36"/></svg></span>AI Trading</a><a class="c-stk" href="../stocks-investment/"><span class="mini-ring"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 8v32"/><rect x="9" y="15" width="8" height="14" rx="1.5"/><path d="M24 12v28"/><rect x="20" y="20" width="8" height="12" rx="1.5"/><path d="M35 6v30"/><rect x="31" y="10" width="8" height="16" rx="1.5"/></svg></span>Stocks Investment</a><a class="c-home" href="../home-projects/"><span class="mini-ring"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 22 L24 8 L41 22"/><path d="M12 19v21h24V19"/><path d="M21 40V29h6v11"/></svg></span>Home Projects</a><a class="c-biz" href="../business/"><span class="mini-ring"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="15" width="34" height="24" rx="3"/><path d="M18 15v-4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4"/><path d="M7 26h34"/><path d="M22 26v4h4v-4"/></svg></span>Business Projects</a><a class="c-gen" href="../general/"><span class="mini-ring"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><rect x="27" y="8" width="13" height="13" rx="3"/><rect x="8" y="27" width="13" height="13" rx="3"/><circle cx="33.5" cy="33.5" r="6.5"/></svg></span>General Projects</a></nav></section>
 </main>
 <footer><div class="wrap">&copy; 2026 Hamid Faghidi &middot; Trading results are hypothetical backtests. Nothing on this site is investment advice.</div></footer>
-<script src="../charts.js"></script>
-<script>function bcP9(id,d,o){var h=document.getElementById(id);if(h&&window.barChart)barChart(h,d,o)}</script>
-<script>
-(function(){
-var FW=[{"label":"Adaptive ML","value":5},{"label":"ML + deep hedging","value":5},{"label":"Regime ML","value":4.5},{"label":"Inst. VRP","value":4},{"label":"Inst. overlay","value":3}];
-var REF=[{"label":"Aug 17","value":6118},{"label":"Aug 18","value":4337},{"label":"Aug 19","value":1712},{"label":"Aug 20","value":-2356},{"label":"Aug 21","value":-6231},{"label":"Aug 24","value":4865},{"label":"Aug 25","value":-4080},{"label":"Aug 26","value":45855},{"label":"Aug 27","value":3696}];
-var EXP=[{"label":"Elastic Net","value":2.62},{"label":"Always call","value":-0.36},{"label":"Neural net","value":-1.83},{"label":"Momentum","value":-1.93},{"label":"LightGBM","value":-2.81},{"label":"Random","value":-3.38},{"label":"Always put","value":-4.75}];
-var COST=[{"label":"LSTM · 0 bps","value":1.329},{"label":"Best rule · 0 bps","value":0.762},{"label":"LSTM · 20 bps","value":0.952},{"label":"Best rule · 20 bps","value":0.663},{"label":"LSTM · 50 bps","value":0.388},{"label":"Best rule · 50 bps","value":0.514},{"label":"LSTM + turnover penalty · 50 bps","value":0.689}];
-function f1(v){return (+v).toFixed(1);}function f2(v){return (+v).toFixed(2);}
-function draw(){
- bcP9('fw',FW.map(function(d){return{label:d.label,value:d.value,tip:d.label+': '+d.value+' / 5'}}),{height:240,rotate:window.innerWidth<600,fmt:f1});
- bcP9('refpnl',REF.map(function(d){return{label:d.label,value:d.value,tip:d.label+': '+(d.value<0?'-$':'$')+Math.abs(d.value).toLocaleString()}}),{height:240,rotate:window.innerWidth<600,fmt:function(v){return (v<0?'-$':'$')+Math.round(Math.abs(v)/1000)+'k'}});
- bcP9('exp01',EXP.map(function(d){return{label:d.label,value:d.value,tip:d.label+': '+(d.value>0?'+':'')+f2(d.value)+'% per trade'}}),{height:240,rotate:window.innerWidth<600,fmt:f1});
- bcP9('cost',COST.map(function(d){return{label:d.label,value:d.value,tip:d.label+': Sharpe '+f2(d.value)}}),{height:260,rotate:true,fmt:f1});}
-
-var G=window.P9G={"labels":["Start","Jan 2016","Feb 2016","Mar 2016","Apr 2016","May 2016","Jun 2016","Jul 2016","Aug 2016","Sep 2016","Oct 2016","Nov 2016","Dec 2016","Jan 2017","Feb 2017","Mar 2017","Apr 2017","May 2017","Jun 2017","Jul 2017","Aug 2017","Sep 2017","Oct 2017","Nov 2017","Dec 2017","Jan 2018","Feb 2018","Mar 2018","Apr 2018","May 2018","Jun 2018","Jul 2018","Aug 2018","Sep 2018","Oct 2018","Nov 2018","Dec 2018","Jan 2019","Feb 2019","Mar 2019","Apr 2019","May 2019","Jun 2019","Jul 2019","Aug 2019","Sep 2019","Oct 2019","Nov 2019","Dec 2019","Jan 2020","Feb 2020","Mar 2020","Apr 2020","May 2020","Jun 2020","Jul 2020","Aug 2020","Sep 2020","Oct 2020","Nov 2020","Dec 2020","Jan 2021","Feb 2021","Mar 2021","Apr 2021","May 2021","Jun 2021","Jul 2021","Aug 2021","Sep 2021","Oct 2021","Nov 2021","Dec 2021","Jan 2022","Feb 2022","Mar 2022","Apr 2022","May 2022","Jun 2022","Jul 2022","Aug 2022","Sep 2022","Oct 2022","Nov 2022","Dec 2022","Jan 2023","Feb 2023","Mar 2023","Apr 2023","May 2023","Jun 2023","Jul 2023","Aug 2023","Sep 2023","Oct 2023","Nov 2023","Dec 2023","Jan 2024","Feb 2024","Mar 2024","Apr 2024","May 2024","Jun 2024","Jul 2024","Aug 2024","Sep 2024","Oct 2024","Nov 2024","Dec 2024","Jan 2025","Feb 2025","Mar 2025","Apr 2025","May 2025","Jun 2025","Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],"EN_0.5pct":[1000,976,985,990,995,995,1005,1005,995,997,985,995,1003,1004,1005,1001,1000,1001,999,1000,1005,1004,1006,1011,1011,1013,1007,999,1018,1017,1016,1017,1020,1022,1023,1030,1041,1061,1064,1072,1074,1050,1065,1064,1059,1056,1060,1059,1071,1081,1091,1094,1103,1101,1101,1099,1097,1092,1084,1100,1103,1104,1108,1113,1113,1113,1113,1116,1116,1117,1117,1110,1118,1114,1114,1140,1129,1130,1125,1136,1132,1124,1130,1129,1124,1124,1124,1124,1124,1124,1124,1124,1124,1124,1124,1124,1124,1129,1159,1166,1147,1164,1177,1173,1185,1196,1188,1208,1209,1212,1202,1180,1197,1208,1207,1211,1209,1214,1230,1219,1220],"R0_0.5pct":[1000,983,982,988,973,977,971,985,971,966,947,945,953,954,978,956,959,967,947,953,946,942,951,958,958,993,975,962,961,968,959,964,977,973,946,942,909,925,930,941,946,914,940,933,926,915,926,928,950,955,953,926,944,956,965,976,998,985,976,994,987,991,990,990,996,987,999,1003,1012,982,1005,1003,1011,983,965,975,946,939,922,938,922,904,908,921,891,913,893,905,897,910,926,931,920,894,884,914,920,935,953,948,923,938,951,953,953,959,952,960,946,944,925,905,902,916,920,912,911,924,927,913,903],"R2_0.5pct":[1000,1017,1000,982,972,940,916,929,911,888,868,859,856,847,852,825,828,811,796,788,776,759,754,744,732,759,781,799,789,776,782,776,773,761,770,772,782,778,773,774,779,790,787,783,767,777,788,781,790,796,837,833,820,801,786,781,794,791,791,777,756,748,749,744,736,739,739,736,723,716,730,725,708,715,700,713,726,729,729,720,734,740,732,722,702,702,691,678,667,659,655,646,648,649,652,673,670,663,671,656,643,647,639,656,662,663,643,636,616,594,591,584,594,587,582,583,571,565,560,555,550],"EN_2pct":[1000,906,938,959,978,975,1014,1014,974,981,935,972,1003,1009,1014,995,991,996,988,993,1011,1010,1015,1036,1035,1044,1021,988,1065,1061,1058,1060,1072,1083,1083,1115,1160,1251,1264,1303,1311,1196,1265,1260,1234,1222,1237,1234,1290,1340,1389,1398,1448,1435,1436,1428,1416,1387,1350,1427,1444,1452,1471,1499,1499,1495,1495,1512,1512,1517,1518,1480,1523,1501,1504,1645,1580,1587,1561,1617,1597,1552,1583,1576,1551,1551,1551,1551,1551,1551,1551,1551,1551,1551,1551,1551,1551,1574,1745,1786,1670,1769,1852,1821,1896,1960,1912,2036,2045,2066,1993,1848,1957,2027,2018,2044,2030,2063,2171,2093,2098],"EN_5pct":[1000,777,843,888,930,918,1007,1007,909,925,819,900,973,988,998,951,942,952,934,946,989,986,999,1052,1047,1070,1012,930,1119,1108,1100,1105,1138,1166,1160,1244,1366,1640,1681,1806,1830,1448,1659,1640,1546,1505,1546,1535,1715,1881,2044,2070,2254,2200,2204,2172,2125,2016,1884,2161,2221,2251,2326,2438,2438,2418,2418,2488,2488,2508,2514,2358,2529,2438,2444,3050,2752,2776,2662,2897,2805,2602,2731,2694,2590,2590,2590,2590,2590,2590,2590,2590,2590,2590,2590,2590,2590,2672,3422,3613,3032,3484,3893,3681,4050,4389,4112,4785,4820,4924,4483,3690,4213,4563,4500,4637,4546,4726,5345,4853,4882],"EN_10pct":[1000,591,683,756,823,786,925,925,752,775,606,723,844,868,885,801,784,801,770,790,861,857,879,972,964,1006,898,754,1082,1062,1046,1054,1116,1171,1135,1301,1536,2183,2284,2604,2657,1631,2115,2052,1782,1678,1751,1722,2138,2559,2960,2984,3512,3341,3348,3248,3108,2778,2421,3170,3330,3420,3648,3999,3999,3935,3935,4163,4163,4227,4244,3726,4273,3956,3960,6096,4928,4987,4566,5351,5005,4258,4654,4510,4163,4163,4163,4163,4163,4163,4163,4163,4163,4163,4163,4163,4163,4347,6911,7604,5225,6780,8373,7179,8529,9918,8597,11444,11483,11846,9693,6426,8080,9261,8918,9407,8970,9634,12173,9853,9964],"EN_25pct":[1000,223,284,360,421,327,412,412,241,252,131,191,273,292,306,228,213,225,203,217,264,261,278,353,346,384,280,175,406,387,372,373,429,483,383,527,712,1554,1684,2151,2162,540,957,836,488,398,404,382,632,960,1196,1081,1543,1348,1337,1233,1097,786,548,1039,1126,1203,1404,1741,1741,1671,1671,1913,1913,1982,1991,1414,1950,1563,1519,4127,2281,2257,1755,2435,2016,1216,1445,1286,1041,1041,1041,1041,1041,1041,1041,1041,1041,1041,1041,1041,1041,1004,2608,3014,970,1650,2589,1275,1723,2345,1482,2681,2491,2470,1349,404,555,669,565,615,514,588,968,491,502]};
-window.mlcP9=mlc;function mlc(host,series,o){if(!host)return;var G=o.data||window.P9G;host.innerHTML='';var W=host.clientWidth||640,H=o.h||280,L=58,R=10,T=10,B=26,n=G.labels.length,lg=!!o.log;
-var all=[];series.forEach(function(s){all=all.concat(G[s.k].filter(function(v){return v!=null}))});var mn=Math.min.apply(null,all),mx=Math.max.apply(null,all);
-var tf=lg?function(v){return Math.log10(v)}:function(v){return v};var lo,hi,ticks=[];
-if(lg){lo=Math.floor(tf(mn)*2)/2;hi=Math.ceil(tf(mx)*2)/2;for(var e=Math.ceil(lo);e<=hi;e++){[1,3].forEach(function(m){var v=m*Math.pow(10,e);if(tf(v)>=lo&&tf(v)<=hi)ticks.push(v)})}}
-else{var st=[50,100,200,250,500][0],span=mx-mn;st=span>600?200:span>300?100:50;lo=Math.floor(mn/st)*st;hi=Math.ceil(mx/st)*st;for(var v=lo;v<=hi+1e-9;v+=st)ticks.push(v);lo=tf(lo);hi=tf(hi);}
-var x=function(i){return L+(W-L-R)*i/(n-1)},y=function(v){return T+(H-T-B)*(1-(tf(v)-lo)/(hi-lo||1))};
-var NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 '+W+' '+H);host.appendChild(svg);
-function el(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
-var cs=getComputedStyle(host),line=getComputedStyle(document.documentElement).getPropertyValue('--line').trim();
-var money=function(v){return '$'+Math.round(v).toLocaleString()};
-ticks.forEach(function(v){el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:line,'stroke-width':1});var t=el('text',{x:L-6,y:y(v)+4,'text-anchor':'end',class:'ax'});t.textContent=money(v)});
-var step=W<500?24:12;for(var i=1;i<n;i+=step){var t=el('text',{x:x(i),y:H-6,'text-anchor':'middle',class:'ax'});t.textContent=G.labels[i].slice(-4)}
-var si=G.labels.indexOf('Jan 2024');if(si>0){el('line',{x1:x(si),x2:x(si),y1:T,y2:H-B,stroke:cs.getPropertyValue('--muted')||'#888','stroke-dasharray':'4 4','stroke-width':1})}
-el('line',{x1:L,x2:W-R,y1:y(1000),y2:y(1000),stroke:'currentColor',opacity:.25,'stroke-width':1});
-series.forEach(function(s){var p='',pen=0;G[s.k].forEach(function(v,i){if(v==null){pen=0;return}p+=(pen?' L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1);pen=1});el('path',{d:p,fill:'none',stroke:cs.getPropertyValue(s.c).trim(),'stroke-width':2,'stroke-linejoin':'round'})});
-var tip=document.createElement('div');tip.className='tip';host.appendChild(tip);var cr=el('line',{y1:T,y2:H-B,stroke:'currentColor',opacity:0,'stroke-width':1});
-var hit=el('rect',{x:L,y:0,width:W-L-R,height:H,fill:'transparent'});
-function mv(ev){var r=svg.getBoundingClientRect(),px=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left,sx=px*W/r.width,i=Math.max(0,Math.min(n-1,Math.round((sx-L)/(W-L-R)*(n-1))));
-cr.setAttribute('x1',x(i));cr.setAttribute('x2',x(i));cr.setAttribute('opacity',.35);
-tip.innerHTML='<b>'+G.labels[i]+'</b><br>'+series.map(function(s){return G[s.k][i]==null?'':'<span style="color:'+cs.getPropertyValue(s.c).trim()+'">&#9632;</span> '+s.n+': '+money(G[s.k][i])}).filter(Boolean).join('<br>');
-var tx=x(i)*r.width/W;tip.style.left=Math.min(Math.max(tx-tip.offsetWidth/2,0),r.width-tip.offsetWidth)+'px';tip.style.top='0px';tip.classList.add('on')}
-hit.addEventListener('mousemove',mv);hit.addEventListener('touchstart',mv,{passive:true});hit.addEventListener('mouseleave',function(){tip.classList.remove('on');cr.setAttribute('opacity',0)})}
-function drawG(){mlc(document.getElementById('g1'),[{k:'EN_0.5pct',n:'Elastic Net',c:'--s1'},{k:'R0_0.5pct',n:'Always buy a call',c:'--s2'},{k:'R2_0.5pct',n:'Momentum rule',c:'--s3'}],{h:280});
-mlc(document.getElementById('g2'),[{k:'EN_0.5pct',n:'0.5%',c:'--s1'},{k:'EN_2pct',n:'2%',c:'--s2'},{k:'EN_5pct',n:'5%',c:'--s3'},{k:'EN_10pct',n:'10%',c:'--s4'},{k:'EN_25pct',n:'25%',c:'--s5'}],{h:300,log:true});}
-var GA=window.P9GA={"labels":["Start","Jan 2016","Feb 2016","Mar 2016","Apr 2016","May 2016","Jun 2016","Jul 2016","Aug 2016","Sep 2016","Oct 2016","Nov 2016","Dec 2016","Jan 2017","Feb 2017","Mar 2017","Apr 2017","May 2017","Jun 2017","Jul 2017","Aug 2017","Sep 2017","Oct 2017","Nov 2017","Dec 2017","Jan 2018","Feb 2018","Mar 2018","Apr 2018","May 2018","Jun 2018","Jul 2018","Aug 2018","Sep 2018","Oct 2018","Nov 2018","Dec 2018","Jan 2019","Feb 2019","Mar 2019","Apr 2019","May 2019","Jun 2019","Jul 2019","Aug 2019","Sep 2019","Oct 2019","Nov 2019","Dec 2019","Jan 2020","Feb 2020","Mar 2020","Apr 2020","May 2020","Jun 2020","Jul 2020","Aug 2020","Sep 2020","Oct 2020","Nov 2020","Dec 2020","Jan 2021","Feb 2021","Mar 2021","Apr 2021","May 2021","Jun 2021","Jul 2021","Aug 2021","Sep 2021","Oct 2021","Nov 2021","Dec 2021","Jan 2022","Feb 2022","Mar 2022","Apr 2022","May 2022","Jun 2022","Jul 2022","Aug 2022","Sep 2022","Oct 2022","Nov 2022","Dec 2022","Jan 2023","Feb 2023","Mar 2023","Apr 2023","May 2023","Jun 2023","Jul 2023","Aug 2023","Sep 2023","Oct 2023","Nov 2023","Dec 2023","Jan 2024","Feb 2024","Mar 2024","Apr 2024","May 2024","Jun 2024","Jul 2024","Aug 2024","Sep 2024","Oct 2024","Nov 2024","Dec 2024","Jan 2025","Feb 2025","Mar 2025","Apr 2025","May 2025","Jun 2025","Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],"EN":[1000,976,985,990,995,995,1005,1005,995,997,985,995,1003,1004,1005,1001,1000,1001,999,1000,1005,1004,1006,1011,1011,1013,1007,999,1018,1017,1016,1017,1020,1022,1023,1030,1041,1061,1064,1072,1074,1050,1065,1064,1059,1056,1060,1059,1071,1081,1091,1094,1103,1101,1101,1099,1097,1092,1084,1100,1103,1104,1108,1113,1113,1113,1113,1116,1116,1117,1117,1110,1118,1114,1114,1140,1129,1130,1125,1136,1132,1124,1130,1129,1124,1124,1124,1124,1124,1124,1124,1124,1124,1124,1124,1124,1124,1129,1159,1166,1147,1164,1177,1173,1185,1196,1188,1208,1209,1212,1202,1180,1197,1208,1207,1211,1209,1214,1230,1219,1220],"R0":[1000,983,982,988,973,977,971,985,971,966,947,945,953,954,978,956,959,967,947,953,946,942,951,958,958,993,975,962,961,968,959,964,977,973,946,942,909,925,930,941,946,914,940,933,926,915,927,928,950,955,953,926,944,956,965,976,998,985,976,994,987,991,990,990,996,987,999,1003,1012,982,1005,1003,1011,983,965,975,946,939,922,938,922,904,908,921,891,913,893,905,897,910,926,931,920,894,884,914,920,935,953,948,923,938,951,953,953,959,952,960,946,944,925,905,902,916,920,912,911,924,927,913,903],"NN":[1000,975,965,932,931,932,949,920,903,946,940,955,930,907,887,873,861,868,857,848,851,830,814,807,820,817,797,804,780,782,772,778,783,774,764,766,798,769,754,760,746,756,727,720,750,751,744,762,761,742,735,746,739,740,748,744,759,750,749,753,750,747,741,741,754,738,744,751,751,768,766,745,770,763,755,755,764,786,796,794,798,786,794,810,841,828,819,814,808,789,775,769,767,773,773,745,727,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"SH":[1000,1008,1003,989,981,974,983,968,964,998,991,989,966,946,916,914,904,907,897,880,881,868,852,829,820,814,838,848,849,848,840,840,828,829,833,831,816,812,811,818,813,817,810,815,823,824,823,832,824,835,841,894,896,889,875,882,887,885,917,913,905,911,911,897,896,892,873,874,873,867,860,853,839,835,850,834,837,839,874,873,879,881,876,878,887,879,874,878,875,882,881,878,880,878,870,866,858,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"R2":[1000,1017,1000,982,972,940,916,929,911,888,868,859,856,847,852,825,828,811,796,788,776,759,754,744,732,759,781,799,789,776,782,776,773,761,770,772,782,778,773,774,779,790,787,783,767,777,788,781,790,796,837,833,820,801,786,781,794,791,791,777,756,748,749,744,736,739,739,736,723,716,730,725,708,715,700,713,726,729,729,720,734,740,732,722,702,702,691,678,667,659,655,646,648,649,652,673,670,663,671,656,643,647,639,656,662,663,643,636,616,594,591,584,594,587,582,583,571,565,560,555,550],"GB":[1000,970,945,918,919,915,928,913,896,910,902,890,868,844,829,817,815,812,811,808,801,781,768,766,769,780,760,744,756,764,765,763,770,770,754,767,759,730,708,697,679,701,677,667,675,675,672,674,684,690,699,693,720,721,718,720,736,736,724,725,720,708,701,694,694,688,677,681,685,676,676,671,680,669,665,669,662,678,670,684,670,656,661,677,662,671,668,674,666,657,637,628,623,637,636,626,612,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"R3":[1000,986,965,951,938,935,941,938,918,903,883,865,836,823,815,784,774,772,739,727,730,717,715,707,694,681,695,685,677,680,667,668,667,650,663,661,669,669,668,666,647,641,637,622,613,604,611,606,603,604,590,589,574,567,568,570,570,587,596,580,568,572,563,563,551,555,552,550,554,549,542,535,529,541,542,542,531,539,524,533,537,538,533,542,541,527,527,521,515,518,512,508,515,524,513,505,503,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"R1":[1000,1006,998,967,966,947,948,917,904,902,902,886,861,837,803,796,777,760,765,740,735,720,701,685,669,646,662,671,659,643,640,628,608,601,625,625,645,628,611,600,587,605,582,578,584,582,566,555,536,534,543,562,549,535,528,516,500,504,504,488,481,477,471,466,455,455,442,436,425,431,417,418,410,421,428,420,433,436,443,432,438,444,442,435,444,431,434,425,421,413,402,395,396,404,404,388,380,372,364,360,367,355,345,350,349,342,339,329,332,329,331,332,340,331,322,317,311,300,296,296,293],"M14":[1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,998,998,998,998,995,1005,1005,1008,1008,1017,1017,1017,1025,1030,1031,1026,1033,1033,1037,1043,1041,1030,1051,1054,1049,1045,1054,1063,1054,1059,1063,1077,1055,1065,1052,1048,1051,1054,1066,1059,1069,1046,1067,1058,1016,1000,1007,1014,995,1009,1012,985,981,963,962,927,922,907,884,877,899,903,899,897,902,898,933,919,914,910,912,905,908,900,882,936,943,933,926,923,925,927,934,927]};
-var ALL=[['EN','Elastic Net (best)','--s1'],['R0','Always buy a call','--s2'],['SH','Shuffled-label check','--s7'],['NN','Neural network','--s5'],['R2','Momentum rule','--s3'],['GB','LightGBM','--s6'],['R3','Random pick','--s8'],['R1','Always buy a put','--s4'],['M14','Reference network (M14)','--s9']];
-function drawA(){if(!document.getElementById('g0'))return;mlc(document.getElementById('g0'),ALL.map(function(a){return{k:a[0],n:a[1],c:a[2]}}),{h:320,data:GA});}
-var GB={"labels":["Dec 2015","Jan 2016","Feb 2016","Mar 2016","Apr 2016","May 2016","Jun 2016","Jul 2016","Aug 2016","Sep 2016","Oct 2016","Nov 2016","Dec 2016","Jan 2017","Feb 2017","Mar 2017","Apr 2017","May 2017","Jun 2017","Jul 2017","Aug 2017","Sep 2017","Oct 2017","Nov 2017","Dec 2017","Jan 2018","Feb 2018","Mar 2018","Apr 2018","May 2018","Jun 2018","Jul 2018","Aug 2018","Sep 2018","Oct 2018","Nov 2018","Dec 2018","Jan 2019","Feb 2019","Mar 2019","Apr 2019","May 2019","Jun 2019","Jul 2019","Aug 2019","Sep 2019","Oct 2019","Nov 2019","Dec 2019","Jan 2020","Feb 2020","Mar 2020","Apr 2020","May 2020","Jun 2020","Jul 2020","Aug 2020","Sep 2020","Oct 2020","Nov 2020","Dec 2020","Jan 2021","Feb 2021","Mar 2021","Apr 2021","May 2021","Jun 2021","Jul 2021","Aug 2021","Sep 2021","Oct 2021","Nov 2021","Dec 2021","Jan 2022","Feb 2022","Mar 2022","Apr 2022","May 2022","Jun 2022","Jul 2022","Aug 2022","Sep 2022","Oct 2022","Nov 2022","Dec 2022","Jan 2023","Feb 2023","Mar 2023","Apr 2023","May 2023","Jun 2023","Jul 2023","Aug 2023","Sep 2023","Oct 2023","Nov 2023","Dec 2023","Jan 2024","Feb 2024","Mar 2024","Apr 2024","May 2024","Jun 2024","Jul 2024","Aug 2024","Sep 2024","Oct 2024","Nov 2024","Dec 2024","Jan 2025","Feb 2025","Mar 2025","Apr 2025","May 2025","Jun 2025","Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025"],"BH":[1000,939,960,1027,1044,1033,1043,1090,1104,1083,1086,1109,1149,1158,1201,1216,1203,1222,1251,1272,1251,1291,1332,1336,1387,1460,1422,1433,1394,1418,1455,1468,1497,1540,1457,1444,1277,1414,1472,1499,1545,1523,1574,1591,1547,1605,1603,1677,1734,1795,1803,1244,1559,1557,1686,1758,1855,1814,1905,1949,2034,2070,2149,2153,2306,2293,2301,2392,2459,2456,2480,2609,2567,2445,2424,2489,2452,2182,2058,2166,2374,2177,2114,2237,2175,2246,2311,2221,2348,2384,2512,2585,2495,2544,2417,2586,2704,2779,2878,2946,2861,3060,3157,3183,3214,3304,3400,3406,3449,3487,3500,3300,3081,3477,3488,3684,3777,3906,3910,3879],"BXM":[1000,959,987,1012,1025,1028,1047,1066,1081,1069,1086,1100,1120,1134,1144,1159,1161,1177,1195,1209,1198,1219,1231,1241,1258,1273,1254,1278,1264,1286,1307,1322,1335,1357,1297,1309,1185,1219,1237,1259,1277,1274,1304,1322,1303,1337,1355,1374,1399,1415,1432,1013,1080,1115,1155,1187,1218,1213,1242,1277,1307,1333,1362,1388,1410,1426,1454,1478,1502,1521,1546,1569,1566,1526,1554,1599,1608,1469,1427,1471,1511,1416,1418,1461,1456,1496,1529,1502,1548,1576,1609,1638,1605,1640,1587,1624,1654,1680,1705,1735,1717,1751,1782,1809,1840,1879,1907,1942,1985,2022,2058,1976,1886,1948,1991,2031,2068,2110,2143,2177],"PUT":[1000,959,984,1007,1020,1023,1039,1059,1073,1059,1076,1090,1102,1115,1125,1136,1136,1150,1162,1174,1164,1178,1188,1197,1208,1219,1200,1219,1203,1223,1238,1252,1265,1280,1224,1237,1112,1145,1163,1178,1194,1191,1212,1231,1213,1239,1257,1274,1291,1303,1319,927,985,1017,1051,1085,1112,1103,1129,1163,1186,1206,1233,1253,1274,1288,1308,1329,1351,1364,1386,1407,1399,1360,1384,1419,1427,1304,1262,1299,1336,1248,1249,1288,1280,1315,1345,1320,1359,1384,1411,1436,1408,1436,1390,1422,1446,1468,1489,1515,1499,1530,1555,1578,1606,1637,1664,1694,1727,1757,1790,1715,1635,1684,1720,1754,1786,1820,1848,1876],"PS":[1000,995,997,999,1001,1001,1003,1005,1006,1004,1006,1007,1009,1010,1012,1013,1013,1015,1016,1018,1018,1020,1021,1023,1025,1026,1025,1028,1027,1030,1033,1036,1038,1041,1037,1040,1037,1041,1044,1047,1050,1052,1055,1058,1058,1061,1064,1067,1069,1071,1074,1070,1072,1074,1076,1079,1081,1079,1081,1083,1085,1086,1088,1089,1090,1091,1092,1094,1095,1096,1097,1099,1097,1092,1093,1095,1095,1090,1086,1090,1094,1091,1092,1098,1099,1106,1112,1112,1119,1125,1131,1138,1139,1145,1146,1153,1159,1166,1172,1178,1182,1189,1196,1202,1209,1217,1223,1229,1236,1241,1248,1246,1244,1250,1257,1263,1269,1276,1281,1287],"STR":[1000,979,1012,990,999,1016,1040,1032,1047,1042,1073,1077,1070,1087,1067,1077,1090,1102,1104,1110,1108,1106,1092,1106,1089,1054,1049,1077,1082,1099,1102,1118,1119,1118,1079,1111,1021,972,962,974,970,979,987,1005,1004,1015,1044,1024,1022,1008,1028,740,648,691,682,694,691,698,696,720,720,733,738,763,733,753,777,772,776,795,812,795,801,796,832,855,877,822,819,825,792,755,779,782,796,814,827,829,832,849,837,843,839,857,846,825,817,820,814,823,830,806,808,826,847,856,858,888,914,937,968,944,920,859,893,879,889,893,920,956],"EN_1day_plus_cash":[1000,976,985,991,996,996,1006,1006,997,999,987,997,1006,1008,1009,1005,1005,1006,1005,1007,1013,1013,1016,1022,1023,1026,1022,1014,1036,1036,1037,1039,1044,1048,1051,1060,1074,1096,1101,1112,1116,1093,1112,1112,1109,1108,1113,1114,1128,1140,1153,1157,1167,1164,1165,1163,1161,1155,1148,1164,1167,1169,1173,1179,1179,1178,1178,1181,1181,1182,1183,1175,1184,1180,1180,1208,1196,1198,1194,1207,1206,1200,1210,1212,1212,1217,1221,1225,1231,1236,1241,1247,1252,1258,1264,1270,1275,1287,1326,1340,1325,1350,1373,1374,1394,1413,1410,1438,1446,1454,1448,1426,1452,1470,1475,1485,1488,1500,1524,1516]};
-function drawB(){mlc(document.getElementById('gb'),[{k:'BH',n:'Buy & hold SPY',c:'--s2'},{k:'BXM',n:'Covered calls',c:'--s3'},{k:'PUT',n:'Cash-secured puts',c:'--s5'},{k:'EN_1day_plus_cash',n:'Elastic Net + cash',c:'--s1'},{k:'PS',n:'Put spread (risk limit)',c:'--s7'},{k:'STR',n:'Short straddle',c:'--s4'}],{h:300,data:GB,log:true});}
-drawB();window.addEventListener('resize',function(){clearTimeout(window._b);window._b=setTimeout(drawB,150)});
-drawA();window.addEventListener('resize',function(){clearTimeout(window._a);window._a=setTimeout(drawA,150)});
-drawG();window.addEventListener('resize',function(){clearTimeout(window._g);window._g=setTimeout(drawG,150)});
-draw();var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(draw,150)});
-var phases=[["0 · Research review (models, factors, frameworks)",1,0,0],["1 · Verify key papers",0,1,0],["2 · Strategy × model grid",0,0,1],["3 · Data vendor & dataset",0,1,0],["4 · Targets & regime thresholds",0,0,1],["5 · Baselines (Elastic Net, VRP, overlay)",0,1,0],["6 · XGBoost / LightGBM, then LSTM",0,1,0],["7 · Regime engine, Transformer/GNN, RL",0,0,1],["8 · Multiple-testing checks & paper trading",0,0,1],["9 · Benchmark track (papers, Cboe PUT/BXM)",0,0,10],["10 · Build: define → data → baselines → models → paper → pilot → scale",1,2,5],["R · Research track: new-model discovery (new)",0,1,6]];var host=document.getElementById('phases');
-var PH=document.getElementById('phases');if(PH)phases.forEach(function(p){var tot=p[1]+p[2]+p[3];var r=document.createElement('div');r.className='phase';r.innerHTML='<div>'+p[0]+'</div><div class="sbar"><i class="d" style="width:'+(100*p[1]/tot)+'%"></i><i class="p" style="width:'+(100*p[2]/tot)+'%"></i></div><div class="n">'+(p[1]?'Done':p[2]?'Partial':'—')+'</div>';host.appendChild(r);});
-})();
-</script>
-
-<script>
-(function(){
-var Y=['2012','2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','2026'];
-var D={y:Y,
-two_spy:[99.0,99.7,99.4,100,100,100,100,100,100,99.9,100,100,100,100,100],two_qqq:[90.8,92.8,99.4,99.6,99.2,99.6,100,100,100,100,100,100,100,100,100],
-st_spy:[0.0,0.1,0.1,0.3,0.0,0.0,0.1,0.0,0.1,0.1,0.2,0.2,0.1,0.2,0.2],st_qqq:[1.1,0.0,0.1,0.3,0.2,0.1,0.1,0.1,0.2,0.1,2.4,0.3,0.2,0.9,2.7],
-c0:[.95,.95,.96,.92,.96,.92,.93,.96,.96,.94,.97,.96,.95,.94,.94],cm:[-.02,-.01,-.02,.03,0,-.01,-.02,-.02,-.01,-.02,0,-.01,0,0,-.01],cp:[-.03,-.01,-.03,0,-.02,-.02,-.01,0,.03,.01,.01,0,.02,.01,-.01],
-pp_spy:[3.4,3.3,3.1,2.7,2.8,3.7,3.2,2.6,4.5,5.4,4.2,3.1,4.1,3.9,4.3],pp_qqq:[2.0,0.9,1.2,1.2,1.1,0.8,1.0,1.0,1.2,1.7,1.4,2.0,2.4,2.4,2.3]};
-function qlc(host,series,o){if(!host)return;host.innerHTML='';var W=host.clientWidth||560,H=o.h||200,L=40,R=8,T=8,B=24,n=Y.length,lo=o.min,hi=o.max;
-var NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 '+W+' '+H);host.appendChild(svg);
-function el(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
-var cs=getComputedStyle(host),line=getComputedStyle(document.documentElement).getPropertyValue('--line').trim();
-var x=function(i){return L+(W-L-R)*i/(n-1)},y=function(v){return T+(H-T-B)*(1-(v-lo)/(hi-lo))};
-o.ticks.forEach(function(v){el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:line,'stroke-width':1});var t=el('text',{x:L-5,y:y(v)+4,'text-anchor':'end',class:'ax'});t.textContent=o.fmt(v)});
-for(var i=0;i<n;i+=(W<420?3:2)){var t=el('text',{x:x(i),y:H-6,'text-anchor':'middle',class:'ax'});t.textContent=Y[i]}
-series.forEach(function(s){var p='';D[s.k].forEach(function(v,i){p+=(i?' L':'M')+x(i).toFixed(1)+','+y(Math.max(lo,Math.min(hi,v))).toFixed(1)});el('path',{d:p,fill:'none',stroke:cs.getPropertyValue(s.c).trim(),'stroke-width':2,'stroke-linejoin':'round'});
-D[s.k].forEach(function(v,i){el('circle',{cx:x(i),cy:y(Math.max(lo,Math.min(hi,v))),r:2.5,fill:cs.getPropertyValue(s.c).trim()})})});
-var tip=document.createElement('div');tip.className='tip';host.appendChild(tip);var hit=el('rect',{x:L,y:0,width:W-L-R,height:H,fill:'transparent'});
-function mv(ev){var r=svg.getBoundingClientRect(),px=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left,i=Math.max(0,Math.min(n-1,Math.round((px*W/r.width-L)/(W-L-R)*(n-1))));
-tip.innerHTML='<b>'+Y[i]+'</b><br>'+series.map(function(s){return '<span style="color:'+cs.getPropertyValue(s.c).trim()+'">&#9632;</span> '+s.n+': '+o.fmt(D[s.k][i],1)}).join('<br>');
-var tx=x(i)*r.width/W;tip.style.left=Math.min(Math.max(tx-tip.offsetWidth/2,0),r.width-tip.offsetWidth)+'px';tip.style.top='0px';tip.classList.add('on')}
-hit.addEventListener('mousemove',mv);hit.addEventListener('touchstart',mv,{passive:true});hit.addEventListener('mouseleave',function(){tip.classList.remove('on')})}
-var pc=function(v,t){return t?(+v).toFixed(1)+'%':v+'%'},bp=function(v,t){return t?(+v).toFixed(1)+' bp':v},cr=function(v,t){return (+v).toFixed(t?2:1)};
-function drawDQ(){
-qlc(document.getElementById('dq1'),[{k:'two_spy',n:'SPY',c:'--s1'},{k:'two_qqq',n:'QQQ',c:'--s2'}],{min:90,max:100,ticks:[90,92,94,96,98,100],fmt:pc});
-qlc(document.getElementById('dq2'),[{k:'st_spy',n:'SPY',c:'--s1'},{k:'st_qqq',n:'QQQ',c:'--s2'}],{min:0,max:3,ticks:[0,1,2,3],fmt:pc});
-qlc(document.getElementById('dq3'),[{k:'c0',n:'Same minute',c:'--s3'},{k:'cm',n:'Stock 1 min earlier',c:'--s4'},{k:'cp',n:'Stock 1 min later',c:'--s5'}],{min:-0.2,max:1,ticks:[-0.2,0,0.2,0.4,0.6,0.8,1],fmt:cr});
-qlc(document.getElementById('dq4'),[{k:'pp_spy',n:'SPY',c:'--s1'},{k:'pp_qqq',n:'QQQ',c:'--s2'}],{min:0,max:6,ticks:[0,2,4,6],fmt:bp});
-if(window.barChart){bcP9('dq5',[{label:'2012-16',value:2.8,tip:'2012-2016: median 2.8%, 60 months'},{label:'2017-21',value:2.7,tip:'2017-2021: median 2.7%, 58 months'},{label:'2022-25',value:4.0,tip:'2022-2025: median 4.0%, 44 months'}],{height:200,fmt:function(v){return (+v).toFixed(1)+'%'}})}}
-drawDQ();var t2;window.addEventListener('resize',function(){clearTimeout(t2);t2=setTimeout(drawDQ,150)});
-})();
-</script>
-
-
-<script>
-window.P9GI={"labels":["Start","Jan 2016","Feb 2016","Mar 2016","Apr 2016","May 2016","Jun 2016","Jul 2016","Aug 2016","Sep 2016","Oct 2016","Nov 2016","Dec 2016","Jan 2017","Feb 2017","Mar 2017","Apr 2017","May 2017","Jun 2017","Jul 2017","Aug 2017","Sep 2017","Oct 2017","Nov 2017","Dec 2017","Jan 2018","Feb 2018","Mar 2018","Apr 2018","May 2018","Jun 2018","Jul 2018","Aug 2018","Sep 2018","Oct 2018","Nov 2018","Dec 2018","Jan 2019","Feb 2019","Mar 2019","Apr 2019","May 2019","Jun 2019","Jul 2019","Aug 2019","Sep 2019","Oct 2019","Nov 2019","Dec 2019","Jan 2020","Feb 2020","Mar 2020","Apr 2020","May 2020","Jun 2020","Jul 2020","Aug 2020","Sep 2020","Oct 2020","Nov 2020","Dec 2020","Jan 2021","Feb 2021","Mar 2021","Apr 2021","May 2021","Jun 2021","Jul 2021","Aug 2021","Sep 2021","Oct 2021","Nov 2021","Dec 2021","Jan 2022","Feb 2022","Mar 2022","Apr 2022","May 2022","Jun 2022","Jul 2022","Aug 2022","Sep 2022","Oct 2022","Nov 2022","Dec 2022","Jan 2023","Feb 2023","Mar 2023","Apr 2023","May 2023","Jun 2023","Jul 2023","Aug 2023","Sep 2023","Oct 2023","Nov 2023","Dec 2023"],"R0":[1000,974,963,961,940,917,902,891,861,840,813,794,765,750,745,722,700,684,657,645,628,607,594,586,559,560,548,528,512,505,493,486,482,468,448,444,420,420,412,404,399,390,382,375,368,361,355,350,344,339,333,326,322,319,315,313,312,305,300,298,294,292,289,287,285,280,277,277,277,270,270,267,262,254,251,247,240,237,232,236,232,227,228,228,221,224,223,223,221,221,221,218,215,208,206,207,206],"R1":[1000,989,961,910,889,864,839,805,783,757,741,725,706,676,643,617,605,581,572,552,536,522,504,484,472,452,449,447,443,427,417,402,384,378,384,374,382,366,355,348,337,332,327,320,320,315,308,299,291,285,285,273,268,264,260,255,249,248,246,242,238,236,231,227,222,219,214,209,202,201,196,193,189,190,189,186,187,186,184,177,176,175,172,169,169,164,162,159,156,154,149,148,147,148,148,143,140],"R2":[1000,995,967,941,901,885,875,847,816,813,789,765,743,718,693,663,653,633,612,603,589,569,555,546,525,509,510,508,502,485,472,463,449,442,438,428,420,410,397,394,384,374,371,364,363,359,351,344,337,329,324,310,305,303,300,298,294,293,285,283,279,276,273,270,264,256,251,252,249,246,245,243,244,239,237,235,236,236,233,233,228,228,232,228,225,226,227,228,229,225,222,221,222,220,219,215,212],"EN":[1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,997,993,996,996,996,996,996,995,986,986,982,981,981,981,981,981,981,981,982,982,982,982,982,981,978,973,973,973,973,973,973,970,970,970,970,970,970,970,970,970,970,970,970,970,970,970,970,970,970,970,970,970,970,970,970,970,970,970,970,970,970,970,970,970,970,970,970,970,970,970,970],"GB":[1000,996,1005,1005,1007,1008,1003,1001,1001,996,993,985,984,982,979,978,980,978,978,981,971,970,970,970,970,970,943,925,913,914,910,915,921,915,902,892,894,894,893,894,895,889,888,887,889,890,887,886,883,878,872,858,851,848,839,839,829,809,803,801,792,798,798,794,793,788,785,786,783,787,788,789,785,783,780,784,790,802,800,791,792,794,782,790,783,790,790,787,789,792,794,792,787,790,787,792,793],"NN":[1000,990,992,992,989,980,973,968,955,953,931,932,923,911,902,904,886,876,872,863,848,846,843,828,813,803,799,785,764,751,739,732,728,717,709,702,689,678,665,658,649,635,627,618,607,605,594,582,575,564,562,556,553,552,545,537,531,522,515,513,510,511,520,513,511,501,501,500,500,488,481,481,476,474,470,467,471,468,458,458,452,447,442,430,424,423,417,411,410,410,407,396,394,384,379,373,366],"SH":[1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1001,1004,1001,1000,1001,1000,999,998,995,986,981,974,974,974,974,974,974,974,974,974,974,974,974,974,974,974,973,973,973,973,973,973,969,969,972,971,971,971,971,971,971,971,971,971,972,972,971,971,971,971,970,970,972,971,971,971,971,972,972,972,972,972,972,972,972,972,971,971,971,971,971,971],"R3":[1000,974,951,918,898,872,848,825,787,772,754,733,698,675,652,629,607,582,557,542,514,505,485,468,452,447,440,425,418,411,396,386,380,371,364,353,353,351,341,334,324,315,307,297,294,293,290,280,273,268,267,259,253,248,246,243,239,231,228,226,222,218,215,210,206,204,199,197,195,194,192,189,185,183,180,175,172,170,169,168,165,163,161,157,155,155,154,152,150,145,143,141,140,136,136,135,132]};
-(function(){
-function fill(){['GB','EN','SH','NN','R2','R0','R1','R3'].forEach(function(k){var v=document.getElementById('smiv_'+k),a=window.P9GI[k],last=a[a.length-1];if(v){v.textContent='$'+last.toLocaleString();v.style.color=last>=1000?'#2e7d32':'#b0333a'}})}
-function cmp(){var GA=window.P9GA,GI=window.P9GI;if(!GA||!window.mlcP9)return;var d={labels:GI.labels,EN_d:GA.EN.slice(0,97),R0_d:GA.R0.slice(0,97),GB_i:GI.GB,EN_i:GI.EN,R0_i:GI.R0};
-window.mlcP9(document.getElementById('gdi'),[{k:'EN_d',n:'Elastic Net, daily',c:'--s1'},{k:'R0_d',n:'Always call, daily',c:'--s2'},{k:'GB_i',n:'LightGBM, intraday',c:'--s6'},{k:'EN_i',n:'Elastic Net, intraday',c:'--s5'},{k:'R0_i',n:'Always call, intraday',c:'--s4'}],{h:300,data:d,log:true})}
-fill();cmp();var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(cmp,150)});})();
-</script>
-<script>
-window.P9GC={"labels":["Start","Jan 2016","Feb 2016","Mar 2016","Apr 2016","May 2016","Jun 2016","Jul 2016","Aug 2016","Sep 2016","Oct 2016","Nov 2016","Dec 2016","Jan 2017","Feb 2017","Mar 2017","Apr 2017","May 2017","Jun 2017","Jul 2017","Aug 2017","Sep 2017","Oct 2017","Nov 2017","Dec 2017","Jan 2018","Feb 2018","Mar 2018","Apr 2018","May 2018","Jun 2018","Jul 2018","Aug 2018","Sep 2018","Oct 2018","Nov 2018","Dec 2018","Jan 2019","Feb 2019","Mar 2019","Apr 2019","May 2019","Jun 2019","Jul 2019","Aug 2019","Sep 2019","Oct 2019","Nov 2019","Dec 2019","Jan 2020","Feb 2020","Mar 2020","Apr 2020","May 2020","Jun 2020","Jul 2020","Aug 2020","Sep 2020","Oct 2020","Nov 2020","Dec 2020","Jan 2021","Feb 2021","Mar 2021","Apr 2021","May 2021","Jun 2021","Jul 2021","Aug 2021","Sep 2021","Oct 2021","Nov 2021","Dec 2021","Jan 2022","Feb 2022","Mar 2022","Apr 2022","May 2022","Jun 2022","Jul 2022","Aug 2022","Sep 2022","Oct 2022","Nov 2022","Dec 2022","Jan 2023","Feb 2023","Mar 2023","Apr 2023","May 2023","Jun 2023","Jul 2023","Aug 2023","Sep 2023","Oct 2023","Nov 2023","Dec 2023","Jan 2024","Feb 2024","Mar 2024","Apr 2024","May 2024","Jun 2024","Jul 2024","Aug 2024","Sep 2024","Oct 2024","Nov 2024","Dec 2024","Jan 2025","Feb 2025","Mar 2025","Apr 2025","May 2025","Jun 2025","Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],"A":[1000,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0],"B":[1000,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,999.9,1010.9,1016.6,1027.6,1000.6,1018.6,1023.1,1012.6,1011.6,1018.4,1009.3,1032.1,1029.0,1029.0,1029.0,1029.0,1029.0,1029.0,1029.0,1029.0,1029.0,1029.0,1029.0,1029.0,1039.7,1032.8,1027.6,1048.2,1040.0,1048.4,1053.1,1053.1,1043.5,1049.8,1061.8,1064.9,1061.5,1061.5,1061.5,1061.5,1061.5,1061.5,1061.5,1061.5,1061.5,1061.5,1061.5,1061.5,1061.5,1061.5,1061.5,1061.5,1061.5,1061.5,1061.5,1061.5,1061.5,1061.5,1061.5,1061.5,1053.6,1059.6,1060.4,1079.4,1074.8,1058.6,1050.9,1057.6,1061.9,1052.2,1078.3,1062.5,1058.2,1058.2,1058.2,1058.2,1058.2,1058.2,1058.2,1058.2,1058.2,1058.2,1058.2,1058.2],"C":[1000,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0],"D":[1000,978.0,980.8,991.4,985.3,986.0,989.9,993.8,988.5,991.7,979.4,983.9,985.1,982.5,983.3,986.1,985.6,985.6,985.6,984.2,986.2,986.3,986.3,986.3,986.3,991.4,989.0,981.8,981.8,983.4,980.5,988.9,997.2,1001.8,988.8,994.3,985.6,997.7,1004.1,1010.1,1021.7,996.3,1010.2,1014.8,1005.0,1005.5,1006.1,1014.1,1022.1,1030.7,1039.1,1028.2,1037.7,1046.8,1049.4,1059.1,1081.0,1065.4,1061.8,1078.4,1081.6,1082.5,1080.4,1076.2,1095.8,1087.0,1092.8,1103.5,1108.3,1086.9,1105.3,1110.5,1114.1,1086.5,1076.2,1086.5,1053.2,1049.5,1032.9,1049.7,1038.8,1017.6,1027.4,1036.6,1016.6,1022.0,1017.5,1015.2,1009.2,1004.6,1008.2,1020.1,1017.8,999.5,993.9,1006.4,1008.6,1015.9,1013.3,1018.1,1013.6,1014.7,1024.8,1017.6,1023.2,1028.8,1026.6,1030.5,1037.2,1038.7,1032.0,1014.4,1018.6,1034.3,1041.1,1043.2,1039.1,1045.7,1057.9,1054.5,1052.2]};
-(function(){['A','B','C','D'].forEach(function(k){var v=document.getElementById('smcv_'+k),a=window.P9GC[k],last=a[a.length-1];if(v){v.textContent='$'+Math.round(last).toLocaleString();v.style.color=last>1000.5?'#2e7d32':(last<999.5?'#b0333a':'')}})})();
-</script>
-<script>
-window.P9GD={"labels":["Start","Jan 2016","Feb 2016","Mar 2016","Apr 2016","May 2016","Jun 2016","Jul 2016","Aug 2016","Sep 2016","Oct 2016","Nov 2016","Dec 2016","Jan 2017","Feb 2017","Mar 2017","Apr 2017","May 2017","Jun 2017","Jul 2017","Aug 2017","Sep 2017","Oct 2017","Nov 2017","Dec 2017","Jan 2018","Feb 2018","Mar 2018","Apr 2018","May 2018","Jun 2018","Jul 2018","Aug 2018","Sep 2018","Oct 2018","Nov 2018","Dec 2018","Jan 2019","Feb 2019","Mar 2019","Apr 2019","May 2019","Jun 2019","Jul 2019","Aug 2019","Sep 2019","Oct 2019","Nov 2019","Dec 2019","Jan 2020","Feb 2020","Mar 2020","Apr 2020","May 2020","Jun 2020","Jul 2020","Aug 2020","Sep 2020","Oct 2020","Nov 2020","Dec 2020","Jan 2021","Feb 2021","Mar 2021","Apr 2021","May 2021","Jun 2021","Jul 2021","Aug 2021","Sep 2021","Oct 2021","Nov 2021","Dec 2021","Jan 2022","Feb 2022","Mar 2022","Apr 2022","May 2022","Jun 2022","Jul 2022","Aug 2022","Sep 2022","Oct 2022","Nov 2022","Dec 2022","Jan 2023","Feb 2023","Mar 2023","Apr 2023","May 2023","Jun 2023","Jul 2023","Aug 2023","Sep 2023","Oct 2023","Nov 2023","Dec 2023","Jan 2024","Feb 2024","Mar 2024","Apr 2024","May 2024","Jun 2024","Jul 2024","Aug 2024","Sep 2024","Oct 2024","Nov 2024","Dec 2024","Jan 2025","Feb 2025","Mar 2025","Apr 2025","May 2025","Jun 2025","Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],"A":[1000,983.2,1001.3,995.2,990.2,987.2,1000.3,970.1,945.9,940.5,933.8,925.4,946.9,946.8,932.6,901.8,893.8,915.0,900.3,913.7,893.8,886.1,905.0,926.2,921.7,1024.9,1025.5,1012.2,992.8,995.8,1010.6,1032.4,1053.3,1034.1,1010.8,993.4,970.7,1002.5,1009.0,1023.7,1045.5,1013.1,1047.0,1042.9,1017.0,1014.1,1019.6,1030.2,1033.6,1001.1,1011.1,1001.2,1010.3,1020.4,1037.1,1053.1,1067.4,1047.9,1046.1,1074.6,1066.7,1094.5,1101.3,1095.0,1094.6,1073.6,1067.2,1082.2,1089.7,1071.2,1101.5,1100.5,1125.1,1092.9,1056.7,1063.3,1028.9,1030.4,1025.3,1055.5,1047.8,1039.2,1041.2,1042.1,1006.9,994.5,976.2,988.3,981.6,993.4,990.8,995.5,978.6,954.7,934.5,968.9,989.8,1001.4,1005.9,1007.4,995.5,994.2,1016.6,998.5,1011.1,1025.6,996.7,1005.0,996.6,1000.7,966.5,929.6,946.1,978.2,1009.1,997.1,981.8,986.9,982.3,983.3,987.8],"B":[1000,988.2,987.3,985.3,991.8,1004.4,980.8,1036.3,1017.1,993.5,964.7,964.8,969.0,981.2,1031.5,1017.5,1021.8,1045.7,1057.7,1076.5,1040.0,1031.7,1046.9,1098.7,1097.8,1237.9,1230.3,1215.4,1198.0,1205.7,1228.5,1233.1,1254.4,1232.8,1197.4,1203.2,1191.2,1205.4,1211.2,1205.8,1237.5,1194.3,1229.0,1220.2,1195.9,1191.0,1196.8,1225.6,1229.3,1270.6,1278.0,1278.0,1278.0,1278.0,1282.8,1276.2,1315.0,1306.8,1299.0,1293.3,1285.4,1281.5,1271.1,1250.2,1297.0,1275.6,1300.1,1324.9,1320.6,1300.5,1363.5,1384.2,1368.0,1333.5,1318.0,1334.3,1288.7,1283.4,1268.5,1282.1,1273.5,1257.4,1262.8,1268.7,1242.2,1264.2,1243.0,1254.1,1234.0,1280.0,1332.1,1354.9,1329.4,1295.2,1259.2,1330.1,1348.3,1393.7,1373.5,1377.3,1351.3,1367.0,1380.2,1422.4,1425.8,1440.9,1408.7,1399.0,1384.8,1400.6,1368.2,1345.2,1335.5,1324.7,1357.4,1375.5,1358.7,1374.5,1374.8,1342.0,1346.7],"C":[1000,986.0,997.3,980.3,972.4,951.6,957.9,936.9,921.1,953.6,956.2,934.5,923.9,930.3,961.9,954.0,954.7,974.2,974.6,988.9,965.7,958.8,984.1,1014.3,1009.1,1113.5,1120.8,1108.3,1098.4,1102.9,1117.6,1143.0,1163.1,1144.0,1117.8,1116.6,1080.9,1086.6,1103.0,1124.4,1146.1,1116.5,1128.1,1136.6,1106.6,1069.9,1078.2,1084.8,1105.4,1122.3,1132.9,1123.3,1156.2,1170.8,1178.4,1194.4,1223.3,1184.0,1188.7,1224.9,1221.6,1241.3,1227.6,1221.5,1246.9,1225.0,1221.7,1252.0,1255.4,1230.8,1264.8,1270.3,1273.9,1232.3,1203.3,1197.3,1151.0,1142.5,1143.0,1180.6,1172.9,1166.4,1163.0,1161.8,1122.2,1149.3,1127.2,1133.2,1119.3,1143.1,1097.6,1119.8,1098.2,1128.8,1107.6,1135.1,1104.2,1142.6,1149.9,1154.0,1140.4,1154.5,1180.1,1203.0,1200.5,1221.4,1192.2,1209.2,1219.9,1214.4,1196.3,1160.2,1170.5,1188.3,1209.2,1212.3,1201.2,1213.5,1230.7,1196.6,1217.4]};
-(function(){['A','B','C'].forEach(function(k){var v=document.getElementById('smdv_'+k),a=window.P9GD[k],last=a[a.length-1];if(v){v.textContent='$'+Math.round(last).toLocaleString();v.style.color=last>1000.5?'#2e7d32':(last<999.5?'#b0333a':'')}})})();
-</script>
-<script>
-window.P9GE={"labels":["Start","Jan 03, 2022","Jan 10, 2022","Jan 17, 2022","Jan 24, 2022","Jan 31, 2022","Feb 07, 2022","Feb 14, 2022","Feb 21, 2022","Feb 28, 2022","Mar 07, 2022","Mar 14, 2022","Mar 21, 2022","Mar 28, 2022","Apr 04, 2022","Apr 11, 2022","Apr 18, 2022","Apr 25, 2022","May 02, 2022","May 09, 2022","May 16, 2022","May 23, 2022","May 30, 2022","Jun 06, 2022","Jun 13, 2022","Jun 20, 2022","Jun 27, 2022","Jul 04, 2022","Jul 11, 2022","Jul 18, 2022","Jul 25, 2022","Aug 01, 2022","Aug 08, 2022","Aug 15, 2022","Aug 22, 2022","Aug 29, 2022","Sep 05, 2022","Sep 12, 2022","Sep 19, 2022","Sep 26, 2022","Oct 03, 2022","Oct 10, 2022","Oct 17, 2022","Oct 24, 2022","Oct 31, 2022","Nov 07, 2022","Nov 14, 2022","Nov 21, 2022","Nov 28, 2022","Dec 05, 2022","Dec 12, 2022","Dec 19, 2022","Dec 26, 2022","Jan 02, 2023","Jan 09, 2023","Jan 16, 2023","Jan 23, 2023","Jan 30, 2023","Feb 06, 2023","Feb 13, 2023","Feb 20, 2023","Feb 27, 2023","Mar 06, 2023","Mar 13, 2023","Mar 20, 2023","Mar 27, 2023","Apr 03, 2023","Apr 10, 2023","Apr 17, 2023","Apr 24, 2023","May 01, 2023","May 08, 2023","May 15, 2023","May 22, 2023","May 29, 2023","Jun 05, 2023","Jun 12, 2023","Jun 19, 2023","Jun 26, 2023","Jul 03, 2023","Jul 10, 2023","Jul 17, 2023","Jul 24, 2023","Jul 31, 2023","Aug 07, 2023","Aug 14, 2023","Aug 21, 2023","Aug 28, 2023","Sep 04, 2023","Sep 11, 2023","Sep 18, 2023","Sep 25, 2023","Oct 02, 2023","Oct 09, 2023","Oct 16, 2023","Oct 23, 2023","Oct 30, 2023","Nov 06, 2023","Nov 13, 2023","Nov 20, 2023","Nov 27, 2023","Dec 04, 2023","Dec 11, 2023","Dec 18, 2023","Dec 25, 2023","Jan 01, 2024","Jan 08, 2024","Jan 15, 2024","Jan 22, 2024","Jan 29, 2024","Feb 05, 2024","Feb 12, 2024","Feb 19, 2024","Feb 26, 2024","Mar 04, 2024","Mar 11, 2024","Mar 18, 2024","Mar 25, 2024","Apr 01, 2024","Apr 08, 2024","Apr 15, 2024","Apr 22, 2024","Apr 29, 2024","May 06, 2024","May 13, 2024","May 20, 2024","May 27, 2024","Jun 03, 2024","Jun 10, 2024","Jun 17, 2024","Jun 24, 2024","Jul 01, 2024","Jul 08, 2024","Jul 15, 2024","Jul 22, 2024","Aug 12, 2024","Aug 19, 2024","Aug 26, 2024","Sep 02, 2024","Sep 09, 2024","Sep 16, 2024","Sep 23, 2024","Sep 30, 2024","Oct 07, 2024","Oct 14, 2024","Oct 21, 2024","Oct 28, 2024","Nov 04, 2024","Nov 11, 2024","Nov 18, 2024","Nov 25, 2024","Dec 02, 2024","Dec 09, 2024","Dec 16, 2024","Dec 23, 2024","Dec 30, 2024","Jan 06, 2025","Jan 13, 2025","Jan 20, 2025","Jan 27, 2025","Feb 03, 2025","Feb 10, 2025","Feb 17, 2025","Feb 24, 2025","Mar 03, 2025","Mar 10, 2025","Mar 17, 2025","Mar 24, 2025","Mar 31, 2025","Apr 07, 2025","Apr 14, 2025","Apr 21, 2025","Apr 28, 2025","May 05, 2025","May 12, 2025","May 19, 2025","May 26, 2025","Jun 02, 2025","Jun 09, 2025","Jun 16, 2025","Jun 23, 2025","Jun 30, 2025","Jul 07, 2025","Jul 14, 2025","Jul 21, 2025","Jul 28, 2025","Aug 04, 2025","Aug 11, 2025","Aug 18, 2025","Aug 25, 2025","Sep 01, 2025","Sep 08, 2025","Sep 15, 2025","Sep 22, 2025","Sep 29, 2025","Oct 06, 2025","Oct 13, 2025","Oct 20, 2025","Oct 27, 2025","Nov 03, 2025","Nov 10, 2025","Nov 17, 2025","Nov 24, 2025","Dec 01, 2025","Dec 08, 2025","Dec 15, 2025","Dec 22, 2025","Dec 29, 2025"],"A":[1000,1000.0,1000.0,1002.4,1004.3,1004.3,1004.3,1004.3,1004.0,1004.0,1004.0,1004.0,1004.0,1004.0,1004.0,1003.9,1003.9,1004.8,1004.8,1004.8,1004.8,1001.6,998.6,1002.1,999.3,999.1,999.1,996.8,996.8,996.8,996.8,996.8,996.8,996.8,996.2,996.2,997.1,997.1,997.3,996.4,996.4,996.5,996.5,994.2,994.4,993.4,993.2,990.3,990.3,990.3,989.8,989.8,989.1,987.5,983.0,979.2,978.2,975.6,974.4,971.7,968.6,965.0,968.2,966.4,961.9,959.4,958.5,953.7,953.7,953.7,953.1,951.5,951.0,955.5,951.5,952.3,950.1,952.5,952.7,951.2,951.0,949.3,948.7,948.0,945.1,947.3,945.6,941.7,940.0,940.5,941.9,940.8,943.2,941.3,941.8,939.6,935.8,934.1,933.1,932.8,932.8,932.8,932.8,932.8,933.9,933.9,935.1,933.8,931.7,933.1,932.9,933.9,930.1,929.6,930.7,930.1,926.9,927.2,931.1,931.7,932.4,929.7,926.6,923.4,921.9,920.7,920.3,917.9,915.5,914.5,913.0,914.5,914.9,918.4,921.6,920.9,921.5,920.7,921.5,921.8,918.5,921.3,921.1,920.8,920.1,920.3,919.5,919.4,921.7,921.4,919.0,918.7,919.5,920.1,917.8,919.1,919.1,919.1,925.1,924.3,924.2,924.2,925.2,925.5,925.6,921.3,920.4,920.4,920.4,919.0,919.4,915.3,913.6,913.4,913.4,913.4,912.7,912.7,912.7,912.7,912.7,912.7,912.7,912.7,912.7,912.7,911.5,911.5,911.5,911.3,910.6,910.6,910.6,910.6,910.6,910.6,910.6,910.3,910.3,910.3,910.3,910.6,908.9,908.7,908.7,908.7,908.7,908.7],"B":[1000,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,999.4,999.4,999.1,999.1,999.1,999.1,999.1,999.1,999.1,999.1,999.1,999.1,999.1,999.1,998.5,998.5,998.5,998.5,998.5,997.0,997.0,997.0,997.0,997.0,997.0,997.0,997.0,997.0,997.4,997.2,997.2,997.2,997.2,997.2,997.2,997.2,997.2,997.2,997.2,997.2,997.2,997.2,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1,996.1],"C":[1000,1000.0,1000.0,1001.3,1003.0,1002.6,1002.6,1002.2,1000.6,1004.6,1003.7,1003.1,1001.2,1000.9,1002.0,1002.2,1002.4,1003.1,1007.3,1007.3,1006.0,1003.6,1001.2,1006.7,1006.7,1006.6,1008.3,1005.4,1000.8,1000.8,1001.1,998.6,998.6,998.6,998.6,996.3,997.3,994.3,993.5,992.2,992.9,991.0,989.7,983.8,981.7,982.6,980.3,979.5,979.3,979.7,979.6,979.6,979.1,978.3,972.3,972.3,973.4,973.3,973.6,971.6,971.6,970.4,983.7,983.2,980.6,981.0,979.7,979.7,977.5,974.4,973.8,973.0,973.0,970.5,967.2,967.1,967.1,966.5,964.5,964.5,963.7,963.0,963.0,962.3,961.3,963.2,962.7,960.9,959.3,960.0,963.0,963.4,963.3,962.9,964.9,966.1,966.1,965.8,966.3,965.6,965.2,965.5,964.8,963.4,966.4,964.3,964.7,962.6,962.1,963.6,963.3,965.1,965.8,964.8,964.2,961.9,956.1,959.8,962.4,962.1,960.4,962.2,963.9,960.4,958.7,955.9,955.8,951.9,952.1,952.1,953.9,952.0,953.7,953.6,955.0,954.9,954.3,958.6,958.6,957.7,957.7,958.4,961.5,961.5,962.0,962.2,964.3,962.1,961.7,962.2,962.3,959.9,957.6,955.3,955.1,958.1,961.8,960.7,975.8,975.6,974.0,974.9,979.9,982.1,990.4,988.2,988.2,988.6,1004.7,1001.1,1001.1,1000.1,1000.8,1000.9,1000.9,1001.2,996.6,994.9,994.5,991.9,993.0,998.5,998.5,996.3,996.0,997.2,997.2,995.3,995.3,994.5,996.5,998.4,995.1,995.6,1005.9,1008.7,1008.7,1009.1,1008.8,1007.1,1007.1,1006.2,1006.2,1003.3,1002.4,1000.7,997.5,1001.1],"D":[1000,993.2,981.4,975.0,972.7,958.0,949.1,937.9,925.6,919.0,914.0,898.2,890.0,883.0,879.5,873.0,863.2,860.5,854.7,848.9,836.7,832.7,827.0,818.5,808.9,801.8,798.2,792.1,787.0,778.8,772.2,763.4,755.9,751.2,746.1,741.0,735.7,727.1,723.7,720.5,715.6,711.5,707.8,702.6,696.6,690.1,684.3,682.1,678.2,673.0,667.9,663.8,658.9,650.0,646.4,646.9,645.8,641.1,638.3,631.2,623.9,619.4,615.2,611.4,608.5,603.0,600.7,595.1,590.0,586.1,580.8,576.2,573.9,574.3,569.7,563.8,561.0,558.9,552.1,549.1,546.0,543.6,542.7,539.8,538.5,537.1,535.3,531.3,529.4,525.5,523.4,523.6,520.4,518.7,513.3,511.1,503.1,498.5,490.9,490.0,487.7,483.2,479.4,474.1,471.1,466.6,465.6,463.7,462.1,462.2,455.1,454.0,450.0,444.6,439.5,435.3,431.7,429.8,426.6,426.0,421.7,419.8,416.0,409.7,406.4,404.3,398.7,395.6,392.8,388.2,387.3,383.7,380.2,376.1,374.0,370.1,368.2,370.0,364.8,360.9,356.3,354.0,349.3,346.8,344.3,342.1,338.8,337.8,336.5,333.2,330.8,327.9,324.7,322.8,320.5,318.6,315.9,314.0,314.7,310.1,307.7,305.1,303.9,303.0,299.1,295.2,292.4,287.8,287.8,284.0,280.1,278.4,277.4,274.6,276.0,275.2,270.7,267.5,265.7,264.1,261.9,260.9,258.8,256.9,256.4,254.9,252.7,250.5,249.2,249.7,246.7,246.1,245.4,245.0,243.3,242.3,238.7,235.6,234.0,232.2,230.3,228.9,226.9,223.4,221.2,218.3,216.8,214.1],"E":[1000,988.3,982.3,973.7,972.8,963.4,955.7,950.5,944.9,925.2,923.3,919.7,917.6,910.5,901.1,899.5,887.0,879.6,869.5,869.3,861.3,860.4,858.0,844.4,843.8,838.4,833.6,832.2,832.3,831.4,830.7,829.9,828.4,820.7,814.2,811.6,804.6,793.6,787.6,783.1,777.3,775.7,776.7,773.5,770.5,758.2,756.9,757.5,754.9,748.7,745.9,743.6,741.2,741.9,746.3,746.6,745.0,742.0,740.6,736.8,737.5,738.4,731.5,729.7,730.2,731.1,729.0,730.5,732.5,727.1,721.6,722.6,719.0,712.0,711.5,706.8,704.7,703.2,702.7,701.8,699.5,698.6,697.7,693.1,693.0,689.4,690.0,690.3,688.8,686.8,682.1,682.0,680.1,680.7,677.0,676.4,677.7,674.7,675.1,678.2,675.2,674.2,672.0,670.0,664.9,662.0,661.3,660.4,659.1,657.1,655.4,651.0,648.8,646.8,642.5,639.4,640.0,639.2,636.1,633.1,631.7,630.5,630.9,631.8,631.6,630.9,628.4,627.2,624.7,620.9,619.3,617.7,616.3,611.7,608.6,607.1,602.9,603.2,600.1,598.5,598.3,596.8,592.6,591.3,588.5,585.1,585.7,583.7,580.6,580.1,580.4,575.8,567.7,562.0,561.1,555.4,551.8,552.8,547.4,544.9,544.8,543.5,539.3,536.5,527.9,529.6,529.2,527.1,513.6,509.8,508.8,508.6,510.6,508.5,506.4,505.7,507.0,506.2,506.3,505.2,504.1,501.9,503.1,504.1,503.4,499.0,498.4,498.8,497.3,498.4,496.7,493.3,492.1,493.7,489.7,487.0,487.7,488.8,487.5,485.6,482.6,481.1,482.5,482.8,482.4,481.7,482.0,478.6]};
-(function(){['A','B','C','D','E'].forEach(function(k){var v=document.getElementById('smev_'+k),a=window.P9GE[k],last=a[a.length-1];if(v){v.textContent='$'+Math.round(last).toLocaleString();v.style.color=last>1000.5?'#2e7d32':(last<999.5?'#b0333a':'')}})})();
-</script>
-<script>
-window.P9GF={"labels":["Start","Jan 2021","Feb 2021","Mar 2021","Apr 2021","May 2021","Jun 2021","Jul 2021","Aug 2021","Sep 2021","Oct 2021","Nov 2021","Dec 2021","Jan 2022","Feb 2022","Mar 2022","Apr 2022","May 2022","Jun 2022","Jul 2022","Aug 2022","Sep 2022","Oct 2022","Nov 2022","Dec 2022","Jan 2023","Feb 2023","Mar 2023","Apr 2023","May 2023","Jun 2023","Jul 2023","Aug 2023","Sep 2023","Oct 2023","Nov 2023","Dec 2023","Jan 2024","Feb 2024","Mar 2024","Apr 2024","May 2024","Jun 2024","Jul 2024","Aug 2024","Sep 2024","Oct 2024","Nov 2024","Dec 2024","Jan 2025","Feb 2025","Mar 2025","Apr 2025","May 2025","Jun 2025","Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],"A":[1000,1030.8,1046.9,1023.3,1008.1,1040.0,1043.8,1024.3,1031.0,1019.3,1026.1,1003.4,1010.2,975.3,978.6,985.4,959.9,970.2,926.3,942.8,919.6,911.2,935.0,950.0,942.5,973.5,952.5,955.2,929.2,965.0,983.9,982.0,968.7,933.1,925.2,953.1,962.1,974.8,987.2,986.5,976.7,999.7,987.2,980.9,977.2,1003.4,997.1,999.2,981.7,999.7,999.5,971.5,963.5,964.0,958.8,957.2,957.7,1032.7,1051.5,1050.8,1057.6],"B":[1000,1018.8,1026.5,1012.4,988.5,1000.6,1005.9,998.4,1001.3,1004.1,1025.7,1035.5,1045.0,1033.4,1028.6,1033.0,1016.0,1030.5,998.2,1024.8,1023.4,1005.6,1023.5,1042.7,1036.5,1063.2,1040.1,1031.3,1004.0,1017.6,1044.8,1054.9,1030.3,997.5,997.1,998.5,1002.3,1035.0,1035.5,1034.6,1012.4,999.9,991.3,987.9,977.5,975.8,970.8,979.2,948.0,952.7,937.3,919.3,930.8,949.4,953.6,981.7,979.1,1012.4,1017.2,1010.4,1009.5],"C":[1000,1019.7,1003.0,973.5,955.9,961.2,954.7,942.8,940.7,954.4,971.4,946.0,942.6,946.0,924.8,928.9,914.2,926.3,905.2,904.9,908.9,904.4,937.1,941.0,916.4,905.6,883.7,875.4,862.7,863.9,872.0,874.0,880.9,850.1,838.0,849.1,853.9,906.6,933.5,930.4,909.6,944.3,954.8,936.0,932.7,996.0,1003.8,1037.9,1046.1,1075.0,1037.9,1008.7,1023.9,1047.1,1042.2,1057.7,1048.2,1083.1,1081.9,1082.2,1087.0],"D":[1000,998.6,1028.0,1012.6,1011.5,1002.6,1000.8,1005.1,1003.8,988.3,1016.1,1001.6,1008.2,993.5,982.0,991.9,975.2,975.3,948.1,958.7,941.9,916.5,943.3,970.2,948.2,970.2,949.3,944.7,936.4,919.1,916.6,922.7,909.3,879.0,873.3,896.4,913.1,906.0,896.2,902.8,875.3,878.1,905.8,909.6,923.1,936.2,936.4,961.7,936.0,949.9,935.2,914.9,909.1,922.3,940.5,932.2,952.1,962.3,996.7,984.2,979.5],"E":[1000,1043.6,1069.6,1036.0,1009.2,1062.6,1068.5,1038.3,1042.5,1026.4,1039.6,1010.9,1011.2,970.1,976.7,983.8,954.1,967.8,920.7,939.0,906.6,891.0,925.4,946.7,934.4,976.2,949.3,950.3,916.1,974.2,1005.7,1000.8,977.7,935.9,925.1,968.4,988.1,1016.8,1044.1,1070.8,1055.0,1092.1,1085.4,1084.6,1069.7,1125.7,1126.8,1142.3,1112.3,1142.3,1145.5,1103.9,1082.0,1077.2,1066.2,1067.5,1065.1,1203.4,1229.9,1228.9,1238.0]};
-(function(){['A','B','C','D','E'].forEach(function(k){var v=document.getElementById('smfv_'+k),a=window.P9GF[k],last=a[a.length-1];if(v){v.textContent='$'+Math.round(last).toLocaleString();v.style.color=last>1000.5?'#2e7d32':(last<999.5?'#b0333a':'')}})})();
-</script>
-<script>
-window.P9GG={"labels":["Start","Jan 2018","Feb 2018","Mar 2018","Apr 2018","May 2018","Jun 2018","Jul 2018","Aug 2018","Sep 2018","Oct 2018","Nov 2018","Dec 2018","Jan 2019","Feb 2019","Mar 2019","Apr 2019","May 2019","Jun 2019","Jul 2019","Aug 2019","Sep 2019","Oct 2019","Nov 2019","Dec 2019","Jan 2020","Feb 2020","Mar 2020","Apr 2020","May 2020","Jun 2020","Jul 2020","Aug 2020","Sep 2020","Oct 2020","Nov 2020","Dec 2020","Jan 2021","Feb 2021","Mar 2021","Apr 2021","May 2021","Jun 2021","Jul 2021","Aug 2021","Sep 2021","Oct 2021","Nov 2021","Dec 2021","Jan 2022","Feb 2022","Mar 2022","Apr 2022","May 2022","Jun 2022","Jul 2022","Aug 2022","Sep 2022","Oct 2022","Nov 2022","Dec 2022","Jan 2023","Feb 2023","Mar 2023","Apr 2023","May 2023","Jun 2023","Jul 2023","Aug 2023","Sep 2023","Oct 2023","Nov 2023","Dec 2023","Jan 2024","Feb 2024","Mar 2024","Apr 2024","May 2024","Jun 2024","Jul 2024","Aug 2024","Sep 2024","Oct 2024","Nov 2024","Dec 2024","Jan 2025","Feb 2025","Mar 2025","Apr 2025","May 2025","Jun 2025","Jul 2025","Aug 2025","Sep 2025","Oct 2025","Nov 2025","Dec 2025"],"A":[1000,1082.8,1082.8,1078.3,1098.9,1098.9,1110.0,1091.8,1113.9,1096.2,1062.7,1068.9,1063.4,1063.4,1063.4,1063.4,1063.4,1051.2,1069.0,1064.3,1059.1,1060.7,1064.1,1053.4,1062.9,1064.7,1064.7,1073.3,1080.4,1077.9,1078.4,1076.3,1074.0,1068.6,1061.5,1074.6,1074.6,1074.6,1078.2,1083.4,1083.4,1083.4,1083.4,1083.4,1083.4,1083.4,1083.7,1083.7,1089.8,1087.7,1088.2,1105.8,1103.4,1104.6,1100.1,1110.1,1106.6,1098.9,1104.6,1103.3,1099.0,1099.0,1099.0,1099.0,1099.0,1099.0,1099.0,1099.0,1099.0,1099.0,1099.0,1099.0,1099.0,1099.0,1099.0,1099.0,1099.0,1099.0,1099.0,1099.0,1099.0,1099.0,1099.0,1099.0,1099.0,1098.1,1088.2,1068.3,1076.7,1076.7,1082.6,1082.6,1066.8,1066.8,1066.8,1070.6,1070.6],"B":[1000,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1000.0,1034.0,1025.0,1013.2,1019.1,1019.1,1019.1,1012.1,1007.6,1034.0,1001.6,1018.6,1014.2,1004.1,1000.0,1002.7,1006.6,1012.5,1051.1,1048.5,1054.0,1061.0,1057.4,1057.6,1051.9,1053.4,1046.1,1039.1,1050.1,1045.6,1047.0,1050.5,1055.5,1055.5,1044.1,1044.1,1044.1,1044.1,1045.0,1045.2,1045.2,1044.0,1042.0,1042.4,1059.3,1057.0,1058.2,1053.9,1063.4,1060.8,1053.3,1058.8,1057.6,1057.9,1057.9,1057.9,1057.9,1057.9,1057.9,1057.9,1057.9,1071.8,1083.0,1083.0,1083.0,1083.0,1083.0,1083.0,1075.0,1084.1,1084.1,1084.1,1144.4,1144.4,1144.4,1144.4,1132.9,1132.9,1132.0,1121.8,1101.2,1109.9,1109.9,1116.0,1116.0,1116.0,1116.0,1116.0,1119.9,1130.7],"C":[1000,1130.0,1119.3,1107.7,1109.5,1115.6,1135.8,1140.8,1163.9,1146.7,1121.1,1115.7,1115.7,1115.7,1106.4,1096.1,1126.7,1063.1,1080.2,1071.7,1045.1,1038.4,1046.8,1071.3,1086.8,1134.0,1119.1,1119.1,1119.1,1119.1,1120.2,1112.2,1143.6,1130.8,1116.6,1117.5,1113.9,1112.1,1106.8,1093.8,1134.7,1115.2,1136.5,1161.6,1157.9,1141.1,1196.7,1206.9,1201.3,1169.2,1168.9,1170.6,1143.5,1143.5,1143.5,1143.5,1143.5,1143.5,1143.5,1143.5,1126.2,1126.2,1107.3,1116.8,1098.8,1139.8,1186.2,1206.5,1183.8,1153.3,1131.8,1175.7,1191.8,1236.9,1251.5,1262.6,1218.5,1250.9,1277.7,1312.2,1326.3,1351.8,1313.7,1325.6,1313.8,1332.3,1290.1,1265.7,1265.7,1229.6,1258.9,1279.8,1262.2,1282.1,1299.0,1256.9,1262.1],"D":[1000,1130.0,1117.0,1094.4,1099.3,1105.3,1125.3,1130.2,1153.1,1136.1,1104.1,1117.3,1117.7,1152.8,1161.6,1165.3,1197.8,1130.2,1179.5,1170.2,1141.2,1133.9,1143.0,1169.8,1186.7,1238.3,1257.2,1259.7,1271.0,1268.0,1273.0,1264.6,1300.4,1285.8,1269.6,1281.8,1277.8,1275.7,1269.5,1254.7,1301.6,1279.2,1303.7,1332.4,1328.1,1308.9,1372.7,1384.4,1378.0,1338.6,1323.6,1370.8,1310.8,1306.9,1286.4,1312.0,1299.2,1273.7,1285.8,1290.3,1258.5,1280.8,1259.3,1270.6,1250.2,1296.9,1349.6,1372.7,1346.8,1312.2,1275.7,1347.6,1366.0,1417.7,1434.4,1447.2,1396.6,1433.7,1464.5,1503.9,1523.4,1552.6,1508.9,1522.5,1509.0,1530.2,1481.7,1430.0,1441.0,1442.4,1476.7,1501.4,1480.7,1504.0,1523.8,1474.4,1480.5],"E":[1000,1002.1,996.7,988.5,1007.4,1006.4,1005.7,1006.3,1009.2,1011.7,1012.2,1019.4,1030.1,1049.9,1052.8,1060.9,1062.6,1039.0,1053.7,1052.9,1047.7,1045.3,1048.6,1047.9,1059.9,1069.9,1079.9,1082.1,1091.8,1089.2,1089.5,1087.9,1085.6,1080.2,1073.0,1088.1,1091.3,1092.8,1096.5,1101.7,1101.7,1100.9,1100.9,1104.1,1104.1,1104.9,1105.2,1098.3,1106.2,1102.3,1102.8,1128.1,1116.9,1118.2,1113.7,1123.7,1120.2,1112.4,1118.1,1116.9,1112.5,1112.5,1112.5,1112.5,1112.5,1112.5,1112.5,1112.5,1112.5,1112.5,1112.5,1112.5,1112.5,1117.0,1146.7,1153.7,1134.9,1151.6,1165.1,1160.8,1173.0,1183.0,1175.9,1194.8,1196.4,1199.5,1189.0,1167.2,1184.8,1195.6,1194.5,1198.5,1196.6,1201.5,1217.1,1206.4,1207.1]};
-(function(){['A','B','C','D','E'].forEach(function(k){var v=document.getElementById('smgv_'+k),a=window.P9GG[k],last=a[a.length-1];if(v){v.textContent='$'+Math.round(last).toLocaleString();v.style.color=last>1000.5?'#2e7d32':(last<999.5?'#b0333a':'')}})})();
-</script>
-<script>
-(function(){if(!window.P9GA)return;
-function sm(host){var gd=host.closest('.smg').dataset,G=window[gd.src||'P9GA'],k=host.getAttribute('data-k'),c=host.getAttribute('data-c');host.innerHTML='';var W=host.clientWidth||300,H=150,L=44,R=6,T=6,B=20,n=G.labels.length,lo=+(gd.lo||200),hi=+(gd.hi||1400),TK=(gd.ticks||'200,600,1000,1400').split(',').map(Number);
-var NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 '+W+' '+H);host.appendChild(svg);
-function el(t,a){var e=document.createElementNS(NS,t);for(var q in a)e.setAttribute(q,a[q]);svg.appendChild(e);return e}
-var cs=getComputedStyle(host),col=cs.getPropertyValue(c).trim(),line=getComputedStyle(document.documentElement).getPropertyValue('--line').trim();
-var x=function(i){return L+(W-L-R)*i/(n-1)},y=function(v){return T+(H-T-B)*(1-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo))};
-TK.forEach(function(v){el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:line,'stroke-width':1});var t=el('text',{x:L-5,y:y(v)+4,'text-anchor':'end',class:'ax'});t.textContent='$'+v.toLocaleString()});
-(function(){var seen={},ys=[];G.labels.forEach(function(lb,i){var m=lb.match(/(19|20)\d\d$/);if(m&&!seen[m[0]]){seen[m[0]]=1;ys.push([m[0],i])}});var st=ys.length>6?4:(ys.length>3?2:1);ys.forEach(function(y,j){if(j%st)return;var t=el('text',{x:x(y[1]),y:H-5,'text-anchor':'middle',class:'ax'});t.textContent=y[0]})})();
-var si=G.labels.indexOf('Jan 2024');if(si>0)el('line',{x1:x(si),x2:x(si),y1:T,y2:H-B,stroke:cs.getPropertyValue('--muted')||'#888','stroke-dasharray':'3 3','stroke-width':1});
-el('line',{x1:L,x2:W-R,y1:y(1000),y2:y(1000),stroke:'currentColor',opacity:.35,'stroke-width':1});
-var p='',a='',last=null,li=0;G[k].forEach(function(v,i){if(v==null)return;p+=(p?' L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1);last=v;li=i});
-a=p+' L'+x(li).toFixed(1)+','+y(1000).toFixed(1)+' L'+x(0).toFixed(1)+','+y(1000).toFixed(1)+' Z';
-el('path',{d:a,fill:col,opacity:.12});el('path',{d:p,fill:'none',stroke:col,'stroke-width':2,'stroke-linejoin':'round'});
-var v=(gd.src&&gd.src!=='P9GA')?null:document.getElementById('smv_'+k);if(v){v.textContent='$'+Math.round(last).toLocaleString();v.style.color=last>=1000?'#2e7d32':'#b0333a'}
-var tip=document.createElement('div');tip.className='tip';host.appendChild(tip);var hit=el('rect',{x:L,y:0,width:W-L-R,height:H,fill:'transparent'});
-function mv(ev){var r=svg.getBoundingClientRect(),px=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left,i=Math.max(0,Math.min(n-1,Math.round((px*W/r.width-L)/(W-L-R)*(n-1))));var val=G[k][i];if(val==null){tip.classList.remove('on');return}
-tip.innerHTML='<b>'+G.labels[i]+'</b><br>$'+Math.round(val).toLocaleString();var tx=x(i)*r.width/W;tip.style.left=Math.min(Math.max(tx-tip.offsetWidth/2,0),r.width-tip.offsetWidth)+'px';tip.style.top='0px';tip.classList.add('on')}
-hit.addEventListener('mousemove',mv);hit.addEventListener('touchstart',mv,{passive:true});hit.addEventListener('mouseleave',function(){tip.classList.remove('on')})}
-function all(){document.querySelectorAll('.smg .mlc').forEach(sm)}all();var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(all,150)});})();
-</script>
-<script>document.querySelectorAll("#background details").forEach(function(d){d.addEventListener("toggle",function(){if(d.open)window.dispatchEvent(new Event("resize"))})});</script>
 </body>
 </html>
