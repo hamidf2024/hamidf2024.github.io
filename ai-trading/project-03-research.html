@@ -632,7 +632,7 @@ main code{overflow-wrap:anywhere}
     <p style="color:var(--muted);margin:-6px 0 14px">Added 2026-12-02. The owner asked for a new model built from what the top five models taught. Training years only (data copies cut at 2023-12-29, deleted afterwards).</p>
     <div class="card" style="border-left:4px solid var(--accent)">
       <div class="eyebrow" style="margin-bottom:8px">Result</div>
-      <p style="font-family:var(--serif);font-size:20px;line-height:1.45;margin:0"><strong>Model V is the first design whose losing months stay within &minus;3% in every training year, but it trades too rarely for eight months of +5%, and it fails on the peer stocks.</strong> It did not pass the test, so it was not run on 2024&ndash;2026 (still 24 runs).</p>
+      <p style="font-family:var(--serif);font-size:20px;line-height:1.45;margin:0"><strong>Model V is the first design whose losing months stayed within &minus;3% in every training year, but it traded too rarely for eight months of +5%, and it failed on the peer stocks.</strong> It did not pass the test; at the owner&rsquo;s request it was run once on 2024&ndash;2026 anyway (run 25): +0.50% a trade, 61.8% winners, worst month &minus;8.8% (against about &minus;30% for M, U and T), but 3&ndash;4 losing months a year.</p>
     </div>
     <div class="grid g2" style="margin-top:16px">
       <div class="card">
@@ -653,6 +653,23 @@ main code{overflow-wrap:anywhere}
           <li><strong>What goal 4 demands:</strong> a monthly total averaging about +7.6% with a spread under about 5.1% &mdash; a mean-to-spread ratio of about 1.5. The tested models reach 0.26&ndash;0.31; V reached 0.58 on the training years.</li>
         </ul>
       </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3 style="margin-top:0">The run on 2024&ndash;2026 (run 25, without passing the test)</h3>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Year</th><th class="num">Trades</th><th class="num">Profit per trade</th><th class="num">Win rate</th><th class="num">S months</th><th class="num">Months of 5%+</th><th class="num">Losing months</th><th class="num">Worst month</th></tr></thead>
+        <tbody>
+          <tr><td>2024</td><td class="num">50</td><td class="num">+0.44%</td><td class="num">58.0%</td><td class="num">3</td><td class="num">3</td><td class="num">3</td><td class="num">&minus;8.8%</td></tr>
+          <tr><td>2025</td><td class="num">50</td><td class="num">+0.64%</td><td class="num">68.0%</td><td class="num">4</td><td class="num">3</td><td class="num">3</td><td class="num">&minus;8.2%</td></tr>
+          <tr><td>2026 (11 months)</td><td class="num">31</td><td class="num">+0.35%</td><td class="num">58.1%</td><td class="num">4</td><td class="num">2</td><td class="num">4</td><td class="num">&minus;7.2%</td></tr>
+          <tr><td><strong>All</strong></td><td class="num"><strong>131</strong></td><td class="num"><strong>+0.50%</strong></td><td class="num"><strong>61.8%</strong></td><td colspan="4">Level: WR1; worst trade &minus;3.5% (inside the 5% limit); rank 11 of 31</td></tr>
+        </tbody>
+      </table></div>
+      <ul style="margin-top:10px">
+        <li><strong>The hedge did its job, partly:</strong> the same entries without it made +0.08% a trade with 18 losing months (worst &minus;11.7%).</li>
+        <li><strong>Training promise not kept in full:</strong> 0 / 0 / 2 losing months on the training years became 3 / 3 / 4; profit per trade halved (+1.09% to +0.50%), though it stayed positive every year and its likely range (+0.15% to +0.83%) is above zero.</li>
+        <li><strong>Costs:</strong> each trade has two legs, so trading costs are about twice the scoreboard&rsquo;s 1-cent allowance.</li>
+      </ul>
     </div>
     <p style="font-size:13.5px;color:var(--muted);margin:12px 0 0">Full write-up: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/15_Stage16_Anchor_Model.md">docs/15_Stage16_Anchor_Model.md</a>. A short sale needs a margin account; the goals do not price the short leg.</p>
   </section>
