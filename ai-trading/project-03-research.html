@@ -954,6 +954,27 @@ main code{overflow-wrap:anywhere}
     </div>
   </section>
 
+  <section id="stage28">
+    <h2>Stage 28 &mdash; labels matched to the exit (triple barrier) and a drift switch</h2>
+    <p style="color:var(--muted);margin:-6px 0 14px">Added 2026-12-02. Training years only (data copies cut at 2023-12-29, deleted afterwards). No run on 2024&ndash;2026; the count stays at 31.</p>
+    <div class="card" style="border-left:4px solid var(--accent)">
+      <div class="eyebrow" style="margin-bottom:8px">Result</div>
+      <p style="font-family:var(--serif);font-size:20px;line-height:1.45;margin:0"><strong>No setting passed.</strong> Training the forecast on the trade&rsquo;s own outcome (target reached before the stop) did not beat model R&rsquo;s ordinary 20-day forecast once both were compared on the same months, and the drift switch removed good trades with the bad.</p>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="table-scroll"><table>
+        <thead><tr><th>Exit +3% / 15% / 60 sessions, regime filter on, 2022&ndash;2023</th><th class="num">Trades</th><th class="num">Profit / trade</th><th class="num">Win rate</th><th class="num">P(year passes all four)</th></tr></thead>
+        <tbody>
+          <tr><td>Model R&rsquo;s forecast (same months)</td><td class="num">38</td><td class="num">+3.13%</td><td class="num">&mdash;</td><td class="num"><strong>0.98</strong></td></tr>
+          <tr><td>Triple-barrier forecast</td><td class="num">32</td><td class="num">+3.11%</td><td class="num">96.9%</td><td class="num">0.92</td></tr>
+          <tr><td>Triple-barrier forecast, uniqueness weights</td><td class="num">36</td><td class="num">+2.99%</td><td class="num">97.2%</td><td class="num">0.98</td></tr>
+          <tr><td>With the drift switch</td><td class="num">24</td><td class="num">+3.0% to +3.4%</td><td class="num">100%</td><td class="num">0.37&ndash;0.47</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-bottom:0;font-size:14.5px">With 60-session labels there was too little earlier history to forecast 2021, so these forecasts cover 2022&ndash;2023 only: model Z&rsquo;s good years, without its &minus;30% month of 2021. That is why the comparison is with model R on the same months. Shorter exits (+3% / 5% / 20 and +2% / 3% / 10) made &minus;0.6% to +0.4% a trade with either forecast. The new forecasts track the same 20-day oil and sector moves as model R (correlation with the 20-day return 0.29&ndash;0.40). The drift switch raised profit per trade by trading less, but cut the chance of a passing year by 0.09. Full write-up: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/26_Stage28_Triple_Barrier_and_Drift.md">docs/26</a>.</p>
+    </div>
+  </section>
+
   <section id="roadmap">
     <h2>Status &amp; roadmap</h2>
     <div class="card">

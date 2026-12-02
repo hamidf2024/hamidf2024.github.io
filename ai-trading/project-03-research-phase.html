@@ -53,22 +53,23 @@ main code{overflow-wrap:anywhere}
   <section class="hero" style="padding-top:28px">
     <div class="eyebrow">Project 3 &middot; Research phase summary</div>
     <h1>The CNQ research phase on one page</h1>
-    <p class="lede">What was tried, what worked, what did not, and where the four goals stand. The project went from hand-drawn chart zones to machine learning, transformers and physics-based models, always trained on 2020&ndash;2023 and tested once on 2024&ndash;2026. The full stage-by-stage detail is in the <a href="project-03-research.html">research record</a>.</p>
+    <p class="lede">What was tried, what worked, what did not, and where the four goals stand. The project went from hand-drawn chart zones to machine learning, deep learning, physics-based models and a strict validation layer, always trained on 2020&ndash;2023 and tested once on 2024&ndash;2026. Twenty-eight stages and 37 scored models later, this page is the summary. The full stage-by-stage detail is in the <a href="project-03-research.html">research record</a>.</p>
     <p style="margin-top:14px"><a class="tag" href="project-03.html" style="text-decoration:none">&larr; Scoreboard</a> <a class="tag" href="project-03-research.html" style="text-decoration:none">Research record &rarr;</a> <span class="tag muted">Aug 19 &ndash; Dec 2, 2026</span> <span class="tag muted">Updated Dec 2, 2026</span></p>
-    <nav class="toc" aria-label="On this page"><a href="#short">In short</a><a href="#stages">Stages</a><a href="#methods">Methods tested</a><a href="#mlstages">Machine learning</a><a href="#ml">ML compared</a><a href="#stage15">Stage 15</a><a href="#stage20">Stage 20</a><a href="#goals">Goals today</a><a href="#lessons">What was learned</a><a href="#fair">Fair test</a><a href="#next">Next</a></nav>
+    <nav class="toc" aria-label="On this page"><a href="#short">In short</a><a href="#stages">Stages</a><a href="#methods">Methods tested</a><a href="#mlstages">Machine learning</a><a href="#ml">ML compared</a><a href="#stage15">Stage 15</a><a href="#stage20">Stage 20</a><a href="#goals">Goals today</a><a href="#sure">How sure</a><a href="#lessons">What was learned</a><a href="#fair">Fair test</a><a href="#next">Next</a></nav>
   </section>
 
   <section id="short">
     <div class="statstrip">
-      <div class="primary"><div class="k">Models scored</div><div class="v">37</div><div class="s">from 19 research stages</div></div>
+      <div class="primary"><div class="k">Models scored</div><div class="v">37</div><div class="s">from 28 research stages</div></div>
       <div><div class="k">Best profit / trade</div><div class="v">+1.85%</div><div class="s">model M, inside the 15% loss limit</div></div>
       <div><div class="k">Best win rate</div><div class="v">90.7%</div><div class="s">model Z, inside the 15% loss limit</div></div>
       <div><div class="k">Runs on test years</div><div class="v">31</div><div class="s">each logged, none re-tuned</div></div>
-      <div><div class="k">All four goals</div><div class="v sm">Not yet</div><div class="s">three of four reached by model M</div></div>
+      <div><div class="k">All four goals</div><div class="v sm">Not yet</div><div class="s">three of four by model M; one year at a time by U, Z, AB</div></div>
     </div>
     <div class="card" style="border-left:4px solid var(--accent);margin-top:16px">
       <div class="eyebrow" style="margin-bottom:8px">In short</div>
-      <p style="font-family:var(--serif);font-size:19px;line-height:1.5;margin:0">Same-day zone trading on CNQ has a real but tiny edge (about 0.02% a trade) that trading costs erase. Holding for days, adding peer oil stocks and selling at a profit target moved the best model to +1.85% a trade with an 88.6% win rate and steady months: level 1 on three of the four goals. The fourth goal, eight months of +5% with no more than two losing months (each no worse than &minus;10% since December 2, 2026), has not been reached, and tests on the training years suggest a one-stock strategy cannot meet both halves at once. Stage 15 tried nine more methods from the research list; none passed the test for a run on 2024&ndash;2026, and the two closest, run anyway, reached level 1 on profit and win rate but not on steady months. Stage 20 tried fourteen more (deep sequence models, reinforcement learning, chart-picture CNNs, symbolic regression, Gaussian processes, bandits, change points, synthetic data, order flow) and tested whether more data helps: it did not, on the data at hand; no method passed. The two closest were run once anyway: Z (model R traded only in settled price regimes) made +1.38% a trade with 90.7% winners, the best win rate inside the loss limit, and its 2026 meets goal 4; Y (an LSTM network) reached steady months in every year but only +0.80% a trade.</p>
+      <p style="font-family:var(--serif);font-size:19px;line-height:1.5;margin:0">Same-day zone trading on CNQ has a real but tiny edge (about 0.02% a trade) that trading costs erase. Holding for days, adding peer oil stocks and selling at a profit target moved the best model (M) to +1.85% a trade with an 88.6% win rate and steady months: level 1 on three of the four goals. The fourth goal (eight months of +5% a year, with at most two losing months, each no worse than &minus;10%) has been met only one year at a time: U&rsquo;s 2025, and Z&rsquo;s and AB&rsquo;s 2026. Never two years in a row.</p>
+      <p style="margin:12px 0 0">After about 20,000 configurations, a strict validation layer (Stage 22) found that no model&rsquo;s result can yet be told apart from luck. Model Z has the best chance of a passing year (0.35), which became the bar for new models. Stages 24&ndash;28 then tried the remaining ideas from a review of the trading literature: monthly profit locks, adaptive exits, volatility-sized stakes, an oil-report engine, a second engine and labels matched to the exit. None passed. Runs 29&ndash;31, made at the owner&rsquo;s request, confirmed it: a volatility-sized target did slightly worse than Z&rsquo;s fixed one on new data. The common limit is that one stock offers too few independent trades. Nine frozen models are now in a pre-registered forward test from November 23, 2026, the only clean evidence left.</p>
     </div>
   </section>
 
@@ -98,6 +99,7 @@ main code{overflow-wrap:anywhere}
       <li><div class="when"><b>Stage 25b</b>Dec 2, 2026</div><div><h3>Three open tests, then runs 29&ndash;31 on the unseen years</h3><p>Robustness checks on the volatility-sized target (AB), the many-trade engine with open risk capped (AC), and volatility-sized stakes (AD). Each was run once on 2024&ndash;2026 at the owner&rsquo;s request, without passing the training test.</p><p class="out"><span class="tag bad">AB did not hold</span> +1.29% a trade on the test years, against +1.38% for model Z&rsquo;s fixed +3% target; ranked 3rd of 37. <span class="tag bad">AC</span> +0.73% a trade, 63% winners. <span class="tag warn">AD</span> best chance yet of a passing test year (0.40), but its worst trade (&minus;18.9% of $1,000) breaks the 15% limit.</p></div></li>
       <li><div class="when"><b>Stage 26</b>Dec 2, 2026</div><div><h3>An oil-event engine around the weekly EIA report</h3><p>The release time comes from EIA&rsquo;s schedule, confirmed by the oil fund&rsquo;s volume spike. The oil market&rsquo;s first 30-minute move stands in for the inventory surprise, and CNQ is bought when that move is large. 24 settings on the training years.</p><p class="out"><span class="tag bad">No information</span> the oil move after the report predicted CNQ&rsquo;s next 1&ndash;5 days no better than on Tuesdays. <span class="tag bad">None passed</span> &minus;0.37% to +0.36% a trade, at most 1.5 trades a month.</p></div></li>
       <li><div class="when"><b>Stage 27</b>Dec 2, 2026</div><div><h3>A second CNQ engine, and the combination with model Z</h3><p>A short-term reversal rule (RSI(2) family: buy after a sharp 1&ndash;3 day drop in an uptrend, sell on the bounce), tested alone and added to model Z&rsquo;s monthly campaign. 24 settings on the training years.</p><p class="out"><span class="tag bad">Not independent</span> 0.5&ndash;1 trades a month, with months that move with Z&rsquo;s (correlation up to 0.43). <span class="tag warn">Small gain together</span> the best combination raised the chance of a passing training year from 0.56 to 0.61, but its worst month deepened to &minus;38%. None passed.</p></div></li>
+      <li><div class="when"><b>Stage 28</b>Dec 2, 2026</div><div><h3>Labels matched to the exit (triple barrier) and a drift switch</h3><p>The forecast trained on the trade&rsquo;s own outcome (target reached before the stop) instead of the 20-day return, with optional uniqueness weights and a switch that stands aside when recent accuracy turns negative. 24 settings on the training years.</p><p class="out"><span class="tag bad">No gain</span> compared on the same months, it ranked days like model R&rsquo;s forecast (chance of a passing year 0.92&ndash;0.98 against 0.98). <span class="tag bad">Drift switch</span> fewer trades, not better ones. None passed.</p></div></li>
     </ul></div>
   </section>
 
@@ -110,6 +112,8 @@ main code{overflow-wrap:anywhere}
         <li>Donchian channel breakout (&ldquo;Turtle&rdquo;), long-only and long + short</li>
         <li>Percent-of-price stops and targets</li>
         <li>Dip-timed campaign (model P) and trend-following short side (model Q)</li>
+          <li>Monthly +5% profit lock, scale-out, capped open risk (Stages 24, 25b)</li>
+          <li>Oil-event engine around the weekly EIA report; short-term reversal (RSI(2)) as a second engine (Stages 26, 27)</li>
       </ul></div>
       <div class="card mcard"><div class="k">Machine learning</div><h3>Gradient-boosted trees and linear models</h3><ul>
         <li>Gradient-boosted classifier on zone touches (Stage 8, Rule OR / AND model)</li>
@@ -118,6 +122,7 @@ main code{overflow-wrap:anywhere}
         <li>Macro-fusion GBM with 51 market features (Stage 14, model R)</li>
         <li>Ridge (linear) model, ensembles and meta-labelling gates (D, G)</li>
         <li>Symbolic regression by genetic programming, Gaussian processes, Hedge weights and a Thompson-sampling bandit over signals (Stage 20)</li>
+          <li>Triple-barrier labels with uniqueness weights, and a drift switch (Stage 28)</li>
       </ul></div>
       <div class="card mcard"><div class="k">Deep learning</div><h3>Transformers</h3><ul>
         <li>PatchTST-style encoder, self-trained on CNQ&rsquo;s own 5-minute bars by filling in masked patches, then a linear probe (C)</li>
@@ -133,6 +138,8 @@ main code{overflow-wrap:anywhere}
         <li>First-passage exits: sell at a target small next to the monthly swing (I, J, M, O)</li>
         <li>Optimal-entry timing for a dip (P) and beta hedging against XLE and XOP</li>
         <li>Bayesian online change-point detection, order-flow and liquidity estimates from bars, synthetic data (TimeGAN-style) (Stage 20)</li>
+          <li>Volatility-sized targets, stops and stakes, break-even stops, decaying targets (Stage 25)</li>
+          <li>Validation: deflated Sharpe ratio, probability of backtest overfitting, White&rsquo;s reality check, block bootstrap of the chance of a passing year (Stage 22)</li>
       </ul></div>
     </div>
   </section>
@@ -167,6 +174,9 @@ main code{overflow-wrap:anywhere}
           <tr><td class="num">20</td><td><strong>CNN on chart pictures</strong></td><td>Learns from black-and-white chart images: 20 daily bars, or two days of 5-minute bars</td><td>5-minute pictures: no forecast (rank correlation about 0); daily: weak (0.12); not run</td></tr>
           <tr><td class="num">20</td><td><strong>Symbolic regression, Gaussian process</strong></td><td>Evolved readable formulas; a smooth model with its own uncertainty</td><td>Formulas changed every year; GP forecast 0.20 at 20 sessions but no steadier trades; not run</td></tr>
           <tr><td class="num">20</td><td><strong>Bandits, change points, synthetic data, order flow</strong></td><td>Switching between signals; trading only in settled price regimes; invented extra data; liquidity and imbalance from bars</td><td>The change-point filter on model R met all four goals in 2 of 3 training years and was run anyway (model Z): +1.38%, 90.7% winners, 2026 meets goal 4. The others added nothing</td></tr>
+          <tr><td class="num">22</td><td><strong>Validation layer</strong></td><td>Deflated Sharpe ratio over about 20,000 tries, probability of overfitting, reality check, bootstrap chance of a passing year</td><td>No model distinguishable from luck; Z has the best chance of a passing year (0.35), the new bar (Gate F)</td></tr>
+          <tr><td class="num">25</td><td><strong>Volatility-sized exits and stakes</strong></td><td>Target, stop or stake sized to CNQ&rsquo;s 20-day range on model Z&rsquo;s campaign</td><td>Run anyway: AB +1.29% (Z +1.38%), AD best chance of a passing year (0.40) but breaks the 15% loss limit</td></tr>
+          <tr><td class="num">28</td><td><strong>Triple-barrier labels, drift switch</strong></td><td>Trees trained on &ldquo;target before stop&rdquo;, uniqueness weights, stand aside when recent accuracy turns negative</td><td>No better than model R on the same months; not run</td></tr>
         </tbody>
       </table></div>
     </div>
@@ -199,6 +209,7 @@ main code{overflow-wrap:anywhere}
           <tr><td>AA. Guarded pyramid</td><td>Three forecasts, regime filter, second buy only on strength (Stage 21)</td><td class="num">43</td><td class="num">+0.78%</td><td class="num">80.5%</td></tr>
           <tr><td>AB. Volatility-sized target</td><td>Model Z with a target sized to the 20-day range (Stage 25)</td><td class="num">54</td><td class="num">+1.29%</td><td class="num">90.7%</td></tr>
           <tr><td>AC. Capped many-trade engine</td><td>Three forecasts, many trades a month, open risk capped (Stage 25)</td><td class="num">81</td><td class="num">+0.73%</td><td class="num">63.0%</td></tr>
+          <tr><td>AD. Volatility-sized stakes</td><td>Model AB with stakes scaled to volatility; breaks the 15% limit, not ranked (Stage 25)</td><td class="num">54</td><td class="num">+1.18%</td><td class="num">90.7%</td></tr>
           <tr><td><strong>Z. Regime-age campaign</strong></td><td>Tree forecast, traded only in settled price regimes (Stage 20)</td><td class="num">54</td><td class="num">+1.38%</td><td class="num"><strong>90.7%</strong></td></tr>
         </tbody>
       </table></div>
@@ -260,12 +271,29 @@ main code{overflow-wrap:anywhere}
     <h2>Where the four goals stand</h2>
     <p class="sub">Level 1 of each goal, scored on 2024&ndash;2026 inside the 15% loss limit.</p>
     <div class="gl">
-      <div class="card"><div class="k">G &middot; profit per trade</div><div class="v">Reached</div><p>Level 1 (+1%) by M (+1.85%), U (+1.56%), T (+1.48%), E (+1.41%), Z (+1.38%) and L (+1.05%).</p></div>
-      <div class="card"><div class="k">WR &middot; win rate</div><div class="v">Level 3</div><p>Above 75% by Z (90.7%), M (88.6%), Y (85.0%), T (82.8%), U (81.2%), P (80.0%) and O (78.6%).</p></div>
-      <div class="card"><div class="k">S &middot; steady months</div><div class="v">Reached</div><p>Level 1 by M (10 / 12 / 9 months), O (9 / 10 / 8) and Y (9 / 8 / 8). Z missed it by one month in 2024 (7 / 8 / 9).</p></div>
-      <div class="card"><div class="k">GM &middot; monthly profit</div><div class="v">Not yet</div><p>No model has it in every year, even with losing months now allowed down to &minus;10%. Two years meet it: U&rsquo;s 2025 (8 months of +5%, no losing month) and Z&rsquo;s 2026 (9 months, no losing month). Y had 8 / 8 / 8 months of +5% but a losing month below &minus;10% in each year; O has 8 / 10 / 8 months of +5% but up to 3 losing months a year.</p></div>
+      <div class="card"><div class="k">G &middot; profit per trade</div><div class="v">Reached</div><p>Level 1 (+1%) by M (+1.85%), U (+1.56%), T (+1.48%), E (+1.41%), Z (+1.38%), AB (+1.29%) and L (+1.05%).</p></div>
+      <div class="card"><div class="k">WR &middot; win rate</div><div class="v">Level 3</div><p>Above 75% by Z and AB (90.7%), M (88.6%), Y (85.0%), T (82.8%), U (81.2%), AA (80.5%), P (80.0%) and O (78.6%).</p></div>
+      <div class="card"><div class="k">S &middot; steady months</div><div class="v">Reached</div><p>Level 1 by M (10 / 12 / 9 months), O (9 / 10 / 8) and Y (9 / 8 / 8). Z and AB missed it by one month in 2024 (7 / 8 / 9).</p></div>
+      <div class="card"><div class="k">GM &middot; monthly profit</div><div class="v">Not yet</div><p>No model has it in every year, even with losing months now allowed down to &minus;10%. Three years of ranked models meet it: U&rsquo;s 2025 (8 months of +5%, no losing month), and Z&rsquo;s and AB&rsquo;s 2026 (9 months, no losing month). Y had 8 / 8 / 8 months of +5% but a losing month below &minus;10% in each year; O has 8 / 10 / 8 months of +5% but up to 3 losing months a year.</p></div>
     </div>
-    <div class="card" style="margin-top:12px"><p style="margin:0">Leaders: <strong>M</strong>, Z, U, T, Y. Model M is level 1 on three goals; its weak spot is goal 4 and a sensitivity to the exact entry time (buying a few hours later, as O does, cut the profit sharply).</p></div>
+    <div class="card" style="margin-top:12px"><p style="margin:0">Leaders: <strong>M</strong>, Z, AB, U, T, Y. Model M is level 1 on three goals; its weak spot is goal 4 and a sensitivity to the exact entry time (buying a few hours later, as O does, cut the profit sharply).</p></div>
+    <div class="card" style="margin-top:12px"><p style="margin:0"><strong>On the training years</strong>, only model Z&rsquo;s family (Z and its variants AB, AD and Z plus a reversal rule) met all four goals in both 2022 and 2023, out of 2,331 settings with year-by-year results. All of them failed 2021 with a &minus;30% month, and the settings were chosen on those years, so this is not independent evidence.</p></div>
+  </section>
+
+  <section id="sure">
+    <h2>How sure can we be?</h2>
+    <p class="sub">Stage 22, refreshed after runs 29&ndash;31. The project has tried about 20,000 configurations, so some will look good by luck.</p>
+    <div class="card"><div class="table-scroll"><table>
+      <thead><tr><th>Model (2024&ndash;2026)</th><th class="num">Sharpe ratio (a year)</th><th class="num">Luck-adjusted (deflated), 0.95 needed</th><th class="num">Chance a year passes all four goals</th></tr></thead>
+      <tbody>
+        <tr><td>M. One-a-month, 15% stop</td><td class="num">1.03</td><td class="num">0.03</td><td class="num">0.00</td></tr>
+        <tr><td><strong>Z. Regime-age campaign</strong></td><td class="num">0.81</td><td class="num">0.01</td><td class="num"><strong>0.35</strong></td></tr>
+        <tr><td>AB. Volatility-sized target</td><td class="num">0.77</td><td class="num">0.01</td><td class="num">0.28</td></tr>
+        <tr><td>T. Wavelet-feature campaign</td><td class="num">0.95</td><td class="num">0.02</td><td class="num">0.11</td></tr>
+        <tr><td>U. Meta-labelled campaign</td><td class="num">0.91</td><td class="num">0.01</td><td class="num">0.08</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin:10px 0 0;font-size:14.5px">The chance of a passing year resamples each model&rsquo;s own months in blocks of about three months. Across the ranked models, the probability of backtest overfitting is 0.74. A new model must now also pass <strong>Gate F</strong>: a better chance of a passing year than Z, overfitting probability at most 0.05, and a deflated Sharpe ratio of at least 0.95. The full table is on the <a href="project-03.html#validation">scoreboard</a>.</p></div>
   </section>
 
   <section id="lessons">
@@ -289,6 +317,7 @@ main code{overflow-wrap:anywhere}
       <li><b>A training peak with weak neighbours is fitted noise.</b><span>The volatility-sized target beat the fixed +3% on the training years, but the settings next to it were much weaker. On the test years it did slightly worse than the fixed target.</span></li>
       <li><b>A scheduled event is priced within minutes.</b><span>The oil market&rsquo;s reaction to the weekly EIA report did not predict CNQ over the next days any better than on a day with no report. Always compare an event with a placebo day.</span></li>
       <li><b>A second engine on the same stock is not independent.</b><span>A reversal rule&rsquo;s trades came in the same oil-driven months as model Z&rsquo;s, so adding it gave more trades but not more independent bets, and it deepened Z&rsquo;s worst month.</span></li>
+      <li><b>Compare on the same months.</b><span>A forecast trained on the trade&rsquo;s own outcome looked better until it was compared with model R&rsquo;s on the same months; then the gain vanished. Matching the label to the exit did not change which days were picked.</span></li>
     </ol></div>
   </section>
 
@@ -298,11 +327,12 @@ main code{overflow-wrap:anywhere}
       <div class="card"><ol class="steps">
         <li><strong>Walk-forward</strong>: trained on 2020&ndash;2023 in folds (validate on 2021, 2022, 2023), with labels purged so no training example sees the future.</li>
         <li><strong>Frozen, then run once</strong>: each model is saved with a fingerprint and run a single time on 2024&ndash;2026. All 31 runs are logged; none was re-tuned.</li>
-        <li><strong>Leak check</strong>: the test years are cut from the data at load. All 108 features came out identical whether the data ended in December 2023 or June 2025.</li>
+        <li><strong>Leak check</strong>: the test years are cut from the data at load. All 108 features came out identical whether the data ended in December 2023 or June 2025, and again before runs 28&ndash;31 (December 2026).</li>
+        <li><strong>Count every try</strong>: a ledger of about 20,000 configurations feeds the luck-adjusted Sharpe ratio and Gate F (Stage 22).</li>
       </ol></div>
       <div class="card"><ol class="steps">
         <li><strong>No-skill line</strong>: each model is compared with buying on every day using the same exit, so a rising market cannot pass as skill.</li>
-        <li><strong>Gate before a test run</strong>: a spare month on every goal, the same result on the five peer stocks, and a shifted-entry check.</li>
+        <li><strong>Gate before a test run</strong>: a spare month on every goal, the same result on the five peer stocks, a shifted-entry check, and since Stage 24 Gate F. Runs made without passing it are marked as such.</li>
         <li><strong>Trades re-checked</strong>: blind trades are checked against the raw price file, and a full re-run rebuilds each frozen model exactly.</li>
       </ol></div>
     </div>
@@ -312,7 +342,7 @@ main code{overflow-wrap:anywhere}
     <h2>What happens next</h2>
     <div class="grid g2">
       <div class="card"><h3>Forward test (pre-registered)</h3><p>Nine frozen models (M, L, O, T, U, V, Y, Z and AA) were pre-registered on December 2, 2026, with fingerprints. Only trades opened on or after November 23, 2026 are scored, with no change to the models, and at least 12 months are needed before any result counts. This is the only clean evidence left, since the test years have been used 31 times.</p></div>
-      <div class="card"><h3>The plan: Stages 22 to 35</h3><p>A deep review of the algorithmic-trading literature (December 2, 2026) found that most published method families have already been tried here. What is left that could move the goals is mainly <strong>more independent trades per month</strong> and <strong>better monthly accounting</strong>, not a bigger model. The plan, one stage at a time:</p>
+      <div class="card"><h3>The plan: Stages 22 to 35</h3><p>Stages 22&ndash;28 are done. A deep review of the algorithmic-trading literature (December 2, 2026) found that most published method families have already been tried here. What is left that could move the goals is mainly <strong>more independent trades per month</strong> and <strong>better monthly accounting</strong>, not a bigger model. The plan, one stage at a time:</p>
         <ul style="margin:8px 0 0;padding-left:18px;font-size:14.5px;list-style:none">
           <li>&#10003; <b>22</b> stricter validation (purged and combinatorial cross-validation, deflated Sharpe, probability of overfitting) for every model</li>
           <li>&#10003; <b>23</b> forward-test harness, pre-registered</li>
@@ -320,8 +350,8 @@ main code{overflow-wrap:anywhere}
           <li>&#10003; <b>25</b> exits that adapt to volatility and regime (none passed; a volatility-sized target helps the per-trade goals only)</li>
           <li>&#10003; <b>26</b> an oil-event engine around the weekly EIA report (no information left after 30 minutes; none passed)</li>
           <li>&#10003; <b>27</b> a second, different CNQ engine and the combination of both (its trades move with Z&rsquo;s; none passed)</li>
-          <li><b>28</b> labels matched to the exit (triple barrier) and a drift switch</li>
-          <li><b>29&ndash;31</b> pre-trained models (TabPFN, Kronos, TimesFM, Chronos), oil-volatility and positioning filters, and news scores, after the owner&rsquo;s downloads</li>
+          <li>&#10003; <b>28</b> labels matched to the exit (triple barrier) and a drift switch (no gain over model R; none passed)</li>
+          <li><b>29&ndash;31</b> pre-trained models (TabPFN, Kronos, TimesFM, Chronos), oil-volatility and positioning filters, and news scores. <em>Waiting for the owner&rsquo;s downloads</em> (these sites are blocked from the research machine).</li>
           <li><b>32&ndash;33</b> tail-aware filters and defined-risk options (owner decision)</li>
           <li><b>34&ndash;35</b> a scope decision, then a final freeze and a 12-month forward test</li>
         </ul>
@@ -342,7 +372,7 @@ main code{overflow-wrap:anywhere}
 <script src="../charts.js"></script>
 <script>
 (function(){
-var D=[["V7.1",0.02],["Rule OR",0.02],["Donchian",-0.05],["A",-0.70],["B",0.99],["C",0.64],["D",0.52],["E",1.41],["F",0.43],["G",0.81],["H",0.85],["I",0.59],["J",2.24],["K",0.02],["L",1.05],["M",1.85],["N",0.74],["O",0.23],["P",-0.21],["T",1.48],["U",1.56],["V",0.50],["Y",0.80],["Z",1.38],["AA",0.78]];
+var D=[["V7.1",0.02],["Rule OR",0.02],["Donchian",-0.05],["A",-0.70],["B",0.99],["C",0.64],["D",0.52],["E",1.41],["F",0.43],["G",0.81],["H",0.85],["I",0.59],["J",2.24],["K",0.02],["L",1.05],["M",1.85],["N",0.74],["O",0.23],["P",-0.21],["T",1.48],["U",1.56],["V",0.50],["Y",0.80],["Z",1.38],["AA",0.78],["AB",1.29],["AC",0.73],["AD",1.18]];
 function pct(v){return (v<0?'−':'')+Math.abs(v).toFixed(2)+'%';}
 function draw(){var h=document.getElementById('allchart');if(!h||!window.barChart)return;
  barChart(h,D.map(function(d){return{label:d[0],value:d[1],tip:d[0]+': '+(d[1]>=0?'+':'')+pct(d[1])+' per trade'}}),{height:260,rotate:window.innerWidth<600,fmt:pct});}
