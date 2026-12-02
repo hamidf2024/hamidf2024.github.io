@@ -824,6 +824,47 @@ main code{overflow-wrap:anywhere}
     </div>
   </section>
 
+  <section id="stage22">
+    <h2>Stages 22&ndash;24 &mdash; stricter validation, a pre-registered forward test, and managing the month</h2>
+    <p style="color:var(--muted);margin:-6px 0 14px">Added 2026-12-02, from the plan in docs/20. No run on 2024&ndash;2026 was made; the count stays at 28. Stage 24 used the training years only (data copies cut at 2023-12-29, deleted afterwards).</p>
+    <div class="card" style="border-left:4px solid var(--accent)">
+      <div class="eyebrow" style="margin-bottom:8px">Result</div>
+      <p style="font-family:var(--serif);font-size:20px;line-height:1.45;margin:0"><strong>Allowing for the roughly 20,000 configurations tried, no model&rsquo;s test result can be told apart from luck.</strong> Model Z has the best chance of a year passing all four goals (0.35), so it is now the bar for a new check (Gate F). The month rules of Stage 24 did not pass.</p>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3 style="margin-top:0">Stage 22: validation of every model on 2024&ndash;2026</h3>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Model</th><th class="num">Sharpe (a year)</th><th class="num">Deflated, all 20,030 trials</th><th class="num">Deflated, 34 test models</th><th class="num">P(year passes all four)</th><th class="num">P(year passes G, WR, S)</th></tr></thead>
+        <tbody>
+          <tr><td>M. One-a-month, 15% stop</td><td class="num">1.03</td><td class="num">0.02</td><td class="num">0.32</td><td class="num">0.00</td><td class="num">0.60</td></tr>
+          <tr><td><strong>Z. Regime-age campaign</strong></td><td class="num">0.81</td><td class="num">0.01</td><td class="num">0.23</td><td class="num"><strong>0.35</strong></td><td class="num">0.52</td></tr>
+          <tr><td>U. Meta-labelled campaign</td><td class="num">0.91</td><td class="num">0.01</td><td class="num">0.25</td><td class="num">0.08</td><td class="num">0.25</td></tr>
+          <tr><td>T. Wavelet-feature campaign</td><td class="num">0.95</td><td class="num">0.01</td><td class="num">0.28</td><td class="num">0.11</td><td class="num">0.48</td></tr>
+          <tr><td>Y. LSTM campaign</td><td class="num">0.48</td><td class="num">0.00</td><td class="num">0.09</td><td class="num">0.11</td><td class="num">0.46</td></tr>
+          <tr><td>AA. Guarded pyramid</td><td class="num">0.62</td><td class="num">0.00</td><td class="num">0.11</td><td class="num">0.03</td><td class="num">0.11</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-bottom:0;font-size:14.5px">The deflated Sharpe ratio is the probability that a model&rsquo;s true Sharpe ratio beats the best expected from that many random tries; 0.95 is the usual bar. &ldquo;P(year passes&hellip;)&rdquo; resamples each model&rsquo;s own months in blocks of about 3 months (4,000 draws). Across the 31 ranked models, the probability of backtest overfitting is 0.67, and White&rsquo;s reality check gives the best model (T) p = 0.35. <strong>Gate F</strong>, now added to the test: a new model must beat the reference&rsquo;s chance of a passing year, with a family overfitting probability of at most 0.05 and a deflated Sharpe of at least 0.95.</p>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3 style="margin-top:0">Stage 23: forward test, pre-registered</h3>
+      <p style="margin-bottom:0;font-size:14.5px">Nine frozen models (M, L, O, T, U, V, Y, Z, AA) are recorded with fingerprints. Only trades opened on or after <strong>November 23, 2026</strong> count, and at least 12 months are needed before any result counts. Nothing may be changed. A check run on the existing data reproduced every model&rsquo;s test result exactly. The owner refreshes the data each month and runs <code>python3 src/stage23_forward.py score</code>.</p>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3 style="margin-top:0">Stage 24: managing the month (training years)</h3>
+      <p style="font-size:14.5px">Two rules were tested on an engine that buys on every strong day: a <strong>profit lock</strong> (no new trade once the month&rsquo;s closed trades reach +5%) and <strong>scale-out</strong> (half sold at the target, the rest&rsquo;s stop moved to break-even). There were 24 settings, all fixed in advance.</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Training years 2021&ndash;2023</th><th class="num">Profit / trade</th><th class="num">Trades a month</th><th class="num">P(year passes all four)</th><th class="num">Worst month</th></tr></thead>
+        <tbody>
+          <tr><td>Best of the 24 (three forecasts, +3% / 3%, lock and scale-out)</td><td class="num">+0.55%</td><td class="num">4.0</td><td class="num">0.02</td><td class="num">&minus;21%</td></tr>
+          <tr><td>Model Z&rsquo;s setting (reference)</td><td class="num">+2.13%</td><td class="num">about 2</td><td class="num"><strong>0.56</strong></td><td class="num">&nbsp;</td></tr>
+          <tr><td>Model M&rsquo;s design</td><td class="num">+1.71%</td><td class="num">about 2</td><td class="num">0.15</td><td class="num">&nbsp;</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-bottom:0;font-size:14.5px">None passed. On its own, the profit lock gave about one fewer losing month and 1.5 more months of +5% over three years, so it is worth keeping. Scale-out raised profit per trade by 0.14 points but added losing months. The real problem was the entries: buying on every strong day is far weaker than one campaign a month, and five open trades let months fall to &minus;21% to &minus;33%. Full write-up: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/21_Stages22_24_Validation_Forward_Accounting.md">docs/21</a>.</p>
+    </div>
+  </section>
+
   <section id="roadmap">
     <h2>Status &amp; roadmap</h2>
     <div class="card">
