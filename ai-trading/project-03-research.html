@@ -31,7 +31,7 @@ main code{overflow-wrap:anywhere}
     <h1>How each CNQ model was built and tested</h1>
     <p class="lede">The stage-by-stage record behind the <a href="project-03.html">Project 3 scoreboard</a>: the zone rules V1 to V7.1, the root-cause audits, the machine-learning experiments, walk-forward training, the Stage 11 and Stage 12 swing models, and the Stage 13 peer-and-oil models E to Q. Dollar columns assume $1,000 invested per trade.</p>
     <p style="margin-top:14px"><a class="tag" href="project-03.html" style="text-decoration:none">&larr; Scoreboard: all models against the goals</a> <a class="tag" href="project-03-research-phase.html" style="text-decoration:none">Research phase summary &rarr;</a> <span class="tag muted">Started Aug 19, 2026</span> <span class="tag muted">Last updated Dec 2, 2026</span></p>
-    <nav class="toc" aria-label="On this page"><a href="project-03-research-phase.html"><strong>Summary</strong></a><a href="#method">Method</a><a href="#versions">Versions V1&ndash;V7.1</a><a href="#rootcause">Root cause</a><a href="#mlexperiment">ML experiment</a><a href="#fullhistory">Full-history validation</a><a href="#cost">Trading costs</a><a href="#stage10">Walk-forward test</a><a href="#benchmark">Benchmark</a><a href="#goals">Earlier target</a><a href="#stage11">Stage 11</a><a href="#stage12">Stage 12</a><a href="#stage13">Stage 13</a><a href="#stage13b">Models K to Q</a><a href="#stage14">Stage 14</a><a href="#goal4">Goal 4 tightened</a><a href="#stage15">Stage 15</a><a href="#stage16">Stage 16</a><a href="#stage17">Stage 17</a><a href="#roadmap">Roadmap</a><a href="#disclosure">Disclosures</a></nav>
+    <nav class="toc" aria-label="On this page"><a href="project-03-research-phase.html"><strong>Summary</strong></a><a href="#method">Method</a><a href="#versions">Versions V1&ndash;V7.1</a><a href="#rootcause">Root cause</a><a href="#mlexperiment">ML experiment</a><a href="#fullhistory">Full-history validation</a><a href="#cost">Trading costs</a><a href="#stage10">Walk-forward test</a><a href="#benchmark">Benchmark</a><a href="#goals">Earlier target</a><a href="#stage11">Stage 11</a><a href="#stage12">Stage 12</a><a href="#stage13">Stage 13</a><a href="#stage13b">Models K to Q</a><a href="#stage14">Stage 14</a><a href="#goal4">Goal 4 tightened</a><a href="#stage15">Stage 15</a><a href="#stage16">Stage 16</a><a href="#stage17">Stage 17</a><a href="#stage19">Basket</a><a href="#roadmap">Roadmap</a><a href="#disclosure">Disclosures</a></nav>
   </section>
 
   <section id="findings">
@@ -715,6 +715,28 @@ main code{overflow-wrap:anywhere}
       <p style="margin-bottom:0">Goal 4 needs a winning trade in about 10 of 12 months every year: a 90% win rate <em>and</em> a signal in almost every month. The signals that win that often fire in only about half the months. Not run on the test years.</p>
     </div>
     <p style="font-size:13.5px;color:var(--muted);margin:12px 0 0">Full write-up: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/16_Stage17_Three_Engine_Model.md">docs/16_Stage17_Three_Engine_Model.md</a>.</p>
+  </section>
+
+  <section id="stage19">
+    <h2>Stage 19 &mdash; would a basket of oil stocks help?</h2>
+    <p style="color:var(--muted);margin:-6px 0 14px">Added 2026-12-02. CNQ, SU, CVE, IMO, XOM and CVX in one account, each traded on its own signals (its month-ahead forecast, its lag behind oil and behind the sector, and their average). Training years only, settings chosen and scored on the same years (the most favourable view).</p>
+    <div class="card" style="border-left:4px solid var(--accent)">
+      <div class="eyebrow" style="margin-bottom:8px">Result</div>
+      <p style="font-family:var(--serif);font-size:20px;line-height:1.45;margin:0"><strong>No: the basket did not bring the goals closer, and it made losing months deeper.</strong> The six stocks fall together in sector slides, so their stopped trades land in the same months. Nothing was run on 2024&ndash;2026.</p>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="table-scroll"><table>
+        <thead><tr><th>384 settings</th><th class="num">Basket (six stocks)</th><th class="num">CNQ alone</th></tr></thead>
+        <tbody>
+          <tr><td>Settings meeting all four goals in one training year</td><td class="num">2</td><td class="num">7</td></tr>
+          <tr><td>... in two or three years</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td>Monthly mean &divide; spread, typical setting</td><td class="num">0.15</td><td class="num">0.09</td></tr>
+          <tr><td>Monthly mean &divide; spread, best setting</td><td class="num">0.50</td><td class="num">0.78</td></tr>
+          <tr><td>Worst month, typical setting with profit &ge; 1% a trade</td><td class="num">&minus;40%</td><td class="num">&minus;10%</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-bottom:0;font-size:14.5px">Goal 4 (with losing months down to &minus;10%) needs a ratio of roughly 1.3. More stocks help only when their bets are independent; oil producers share the oil price and the sector, so a basket of them adds trades but not independent outcomes. Full write-up: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/17_Stage19_Basket_Check.md">docs/17_Stage19_Basket_Check.md</a>.</p>
+    </div>
   </section>
 
   <section id="roadmap">
