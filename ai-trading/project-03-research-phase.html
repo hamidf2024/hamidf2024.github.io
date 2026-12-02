@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CNQ Research Phase — Hamid Faghidi</title>
+<meta name="description" content="Project 3 research phase in one page: every stage, every method tested (rules, gradient-boosted trees, transformers, physics and engineering models), what was learned, where the four goals stand and what comes next.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+.sub{color:var(--muted);margin:-4px 0 14px;max-width:760px}
+.stages{list-style:none;margin:0;padding:0}
+.stages li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.stages li:last-child{border-bottom:0}
+.stages .when{font-size:13px;color:var(--muted);line-height:1.4}
+.stages .when b{display:block;color:var(--ink);font-size:14.5px}
+.stages h3{margin:0 0 4px;font-size:16px}
+.stages p{margin:0;font-size:14.5px}
+.stages .out{margin-top:6px;font-size:13.5px}
+.m2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mcard h3{margin:0 0 6px}
+.mcard ul{margin:6px 0 0;padding-left:18px}
+.mcard li{font-size:14px;margin:4px 0}
+.mcard .k{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lessons{counter-reset:l;list-style:none;padding:0;margin:0}
+.lessons li{counter-increment:l;position:relative;padding:12px 0 12px 44px;border-bottom:1px solid var(--line)}
+.lessons li:last-child{border-bottom:0}
+.lessons li::before{content:counter(l);position:absolute;left:0;top:12px;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.lessons b{display:block;margin-bottom:2px}
+.lessons span{font-size:14.5px;color:var(--muted)}
+.gl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gl .card{padding:16px}
+.gl .k{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.gl .v{font-family:var(--serif);font-size:22px;font-weight:600;margin:4px 0}
+.gl p{font-size:13.5px;margin:0;color:var(--muted)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+main code{overflow-wrap:anywhere}
+@media (max-width:800px){.gl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.m2{grid-template-columns:1fr}}
+@media (max-width:600px){.stages li{grid-template-columns:1fr;gap:4px}.gl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">Hamid Faghidi</a>
+  <nav><a href="../#categories">Projects</a><a href="./">AI Trading</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="crumbs" style="padding-top:20px"><a href="../">Home</a><span class="sep">/</span><a href="./">AI Trading</a><span class="sep">/</span><a href="project-03.html">Project 3</a><span class="sep">/</span><span>Research phase</span></div>
+  <section class="hero" style="padding-top:28px">
+    <div class="eyebrow">Project 3 &middot; Research phase summary</div>
+    <h1>The CNQ research phase on one page</h1>
+    <p class="lede">What was tried, what worked, what did not, and where the four goals stand. The project went from hand-drawn chart zones to machine learning, transformers and physics-based models, always trained on 2020&ndash;2023 and tested once on 2024&ndash;2026. The full stage-by-stage detail is in the <a href="project-03-research.html">research record</a>.</p>
+    <p style="margin-top:14px"><a class="tag" href="project-03.html" style="text-decoration:none">&larr; Scoreboard</a> <a class="tag" href="project-03-research.html" style="text-decoration:none">Research record &rarr;</a> <span class="tag muted">Aug 19 &ndash; Nov 24, 2026</span> <span class="tag muted">Updated Dec 2, 2026</span></p>
+    <nav class="toc" aria-label="On this page"><a href="#short">In short</a><a href="#stages">Stages</a><a href="#methods">Methods tested</a><a href="#ml">ML compared</a><a href="#goals">Goals today</a><a href="#lessons">What was learned</a><a href="#fair">Fair test</a><a href="#next">Next</a></nav>
+  </section>
+
+  <section id="short">
+    <div class="statstrip">
+      <div class="primary"><div class="k">Models scored</div><div class="v">28</div><div class="s">from 14 research stages</div></div>
+      <div><div class="k">Best profit / trade</div><div class="v">+1.85%</div><div class="s">model M, inside the 15% loss limit</div></div>
+      <div><div class="k">Best win rate</div><div class="v">88.6%</div><div class="s">models J and M</div></div>
+      <div><div class="k">Runs on test years</div><div class="v">22</div><div class="s">each logged, none re-tuned</div></div>
+      <div><div class="k">All four goals</div><div class="v sm">Not yet</div><div class="s">three of four reached by model M</div></div>
+    </div>
+    <div class="card" style="border-left:4px solid var(--accent);margin-top:16px">
+      <div class="eyebrow" style="margin-bottom:8px">In short</div>
+      <p style="font-family:var(--serif);font-size:19px;line-height:1.5;margin:0">Same-day zone trading on CNQ has a real but tiny edge (about 0.02% a trade) that trading costs erase. Holding for days, adding peer oil stocks and selling at a profit target moved the best model to +1.85% a trade with an 88.6% win rate and steady months: level 1 on three of the four goals. The fourth goal, eight months of +5% with no more than two small losing months, has not been reached, and tests on the training years suggest a one-stock strategy cannot meet both halves at once.</p>
+    </div>
+  </section>
+
+  <section id="stages">
+    <h2>Stages of the research</h2>
+    <p class="sub">Each stage asked one question. The answer decided the next stage.</p>
+    <div class="card"><ul class="stages">
+      <li><div class="when"><b>Stages 1&ndash;7</b>Aug&ndash;Nov 2026</div><div><h3>Turn the owner&rsquo;s chart zones into rules</h3><p>Zone-bounce rules V1 to V7.1 built from annotated 5-minute screenshots, with root-cause audits instead of curve-fitting.</p><p class="out"><span class="tag good">Worked</span> V7.1 earned over 10&times; the baseline on the 32-day window, 72.9% win rate. <span class="tag warn">But</span> gross only, one short window.</p></div></li>
+      <li><div class="when"><b>Stage 8</b>Machine learning</div><div><h3>Can a model beat the hand rules?</h3><p>A gradient-boosted classifier on every zone touch, alone and combined with the rule (&ldquo;rule OR model&rdquo;, &ldquo;rule AND model&rdquo;).</p><p class="out"><span class="tag bad">No</span> none beat V7.1 on net profit. &ldquo;Rule AND model&rdquo; had the best win rate (83%) on too few trades (17).</p></div></li>
+      <li><div class="when"><b>Stage 9</b>6.3 years of data</div><div><h3>Does the edge last outside 32 days?</h3><p>Every version re-run on 5-minute bars from July 2020 to November 2026, with a trading-cost check.</p><p class="out"><span class="tag warn">Partly</span> the gross edge held, but 1&ndash;2&cent; a share in costs removes it.</p></div></li>
+      <li><div class="when"><b>Stage 10</b>Walk-forward</div><div><h3>Train on 2020&ndash;2023, test once on 2024&ndash;2026</h3><p>V7, V7.1 and Rule OR Model re-fitted fold by fold, frozen, then run once on each test year.</p><p class="out"><span class="tag good">Held</span> positive in all three test years, 57&ndash;61% winners. <span class="tag bad">Tiny</span> about +0.02% a trade, negative after 1&cent; a share.</p></div></li>
+      <li><div class="when"><b>Stage 11</b>Per-trade target</div><div><h3>Can any trade structure average more than 1%?</h3><p>A feasibility check, a Donchian (&ldquo;Turtle&rdquo;) breakout swing system and a percent-of-price version of V7.1.</p><p class="out"><span class="tag warn">Finding</span> CNQ moves only about 2% a day, so a same-day trade cannot average 1%; multi-day holds can. Neither candidate worked.</p></div></li>
+      <li><div class="when"><b>Stage 12</b>Physics, ML, transformer</div><div><h3>New kinds of model for multi-day trades</h3><p>A Kalman-filter &ldquo;spring&rdquo; rule, a gradient-boosted model over 33 physics and signal features, a PatchTST-style transformer and a combined gate.</p><p class="out"><span class="tag warn">Closest so far</span> the tree model made +0.99% a trade, but on 25 trades. The transformer made +0.64%. The model picked by validation lost 0.70%.</p></div></li>
+      <li><div class="when"><b>Stage 13</b>Peers and oil</div><div><h3>Add five peer oil stocks, an oil fund and the sector fund</h3><p>Models E to J: one model trained on six stocks, a peer &ldquo;spring&rdquo;, an ensemble with a cross-asset transformer, targets, stops and campaigns.</p><p class="out"><span class="tag good">First over 1%</span> model E: +1.41% a trade over 39 trades. Model J: +2.24% and 88.6% winners, but no stop (worst trade &minus;17%).</p></div></li>
+      <li><div class="when"><b>Stage 13, cont.</b>Loss limits, goal 4</div><div><h3>Same aims inside a 5% or 15% loss limit, plus a monthly-profit goal</h3><p>Models K to Q: stops, two buys a month, a dip-timed campaign, a short side. Stops from 1% to 15% searched on the training years.</p><p class="out"><span class="tag good">Three of four</span> model M: +1.85%, 88.6%, steady months. <span class="tag bad">Goal 4</span> no model.</p></div></li>
+      <li><div class="when"><b>Stage 14</b>New information</div><div><h3>Does wider market data help?</h3><p>Eighteen more symbols: oil futures curve, Brent, natural gas, refiners, pipelines, the Canadian and US dollar, the stock market, volatility, bonds and gold.</p><p class="out"><span class="tag good">Helps</span> the month-ahead forecast improved (0.114 to 0.166). <span class="tag warn">Not enough</span> model R did not pass the checks, so it was not run.</p></div></li>
+      <li><div class="when"><b>Goal 4 checks</b>Nov 24, 2026</div><div><h3>Can goal 4 be reached at all?</h3><p>8,627 designs with many trades a month, then 3,882 designs with and without a sector hedge, all on the training years.</p><p class="out"><span class="tag bad">None</span> big monthly totals and small losing months pull in opposite directions; a hedge halves the swings but also most of the profit.</p></div></li>
+    </ul></div>
+  </section>
+
+  <section id="methods">
+    <h2>Methods tested</h2>
+    <p class="sub">Grouped by the kind of idea. Every method was trained on 2020&ndash;2023 only.</p>
+    <div class="m2">
+      <div class="card mcard"><div class="k">Rules and classic systems</div><h3>Hand-built and textbook strategies</h3><ul>
+        <li>Zone-bounce day-trading rules V1&ndash;V7.1 (opening range, prior-day levels, candle confirmation)</li>
+        <li>Donchian channel breakout (&ldquo;Turtle&rdquo;), long-only and long + short</li>
+        <li>Percent-of-price stops and targets</li>
+        <li>Dip-timed campaign (model P) and trend-following short side (model Q)</li>
+      </ul></div>
+      <div class="card mcard"><div class="k">Machine learning</div><h3>Gradient-boosted trees and linear models</h3><ul>
+        <li>Gradient-boosted classifier on zone touches (Stage 8, Rule OR / AND model)</li>
+        <li>Field-Fusion GBM over 33 physics and signal features (B)</li>
+        <li>Peer-Fusion GBM trained on six oil stocks at once (E, L and the campaigns built on it)</li>
+        <li>Macro-fusion GBM with 51 market features (Stage 14, model R)</li>
+        <li>Ridge (linear) model, ensembles and meta-labelling gates (D, G)</li>
+      </ul></div>
+      <div class="card mcard"><div class="k">Deep learning</div><h3>Transformers</h3><ul>
+        <li>PatchTST-style encoder, self-trained on CNQ&rsquo;s own 5-minute bars by filling in masked patches, then a linear probe (C)</li>
+        <li>Cross-asset transformer that reads CNQ, peers and oil together, inside ensemble G</li>
+        <li>Pattern recognition from the 11 screenshots was ruled out: far too few images to train any network</li>
+      </ul></div>
+      <div class="card mcard"><div class="k">Maths, physics, engineering</div><h3>Models of how prices move</h3><ul>
+        <li>Kalman filter for an equilibrium price; Ornstein&ndash;Uhlenbeck &ldquo;spring&rdquo; (A, F)</li>
+        <li>Hurst exponent, permutation entropy, rough-path signatures, realised volatility and jumps</li>
+        <li>First-passage exits: sell at a target small next to the monthly swing (I, J, M, O)</li>
+        <li>Optimal-entry timing for a dip (P) and beta hedging against XLE and XOP</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section id="ml">
+    <h2>Every model on the same test</h2>
+    <p class="sub">Average gross profit per trade on 2024&ndash;2026, years the models were not built on. $1,000 per trade, so +1.00% is $10.</p>
+    <div class="card">
+      <div class="chart-title"><h3>Average gross % per trade, 2024&ndash;2026</h3></div>
+      <p class="chart-note">Level 1 of the profit goal is +1%. J has no stop and breaks the 15% loss limit.</p>
+      <div id="allchart"></div>
+      <div class="table-scroll" style="margin-top:14px"><table>
+        <thead><tr><th>Model</th><th>Method</th><th class="num">Trades</th><th class="num">Avg gross / trade</th><th class="num">Win rate</th></tr></thead>
+        <tbody>
+          <tr><td>V7.1</td><td>Hand rules, walk-forward</td><td class="num">1,597</td><td class="num">+0.02%</td><td class="num">59.4%</td></tr>
+          <tr><td>Rule OR Model</td><td>Rule + gradient-boosted trees</td><td class="num">3,890</td><td class="num">+0.02%</td><td class="num">59.9%</td></tr>
+          <tr><td>B. Field-Fusion GBM</td><td>Gradient-boosted trees, physics features</td><td class="num">25</td><td class="num">+0.99%</td><td class="num">48.0%</td></tr>
+          <tr><td>C. Transformer probe</td><td>PatchTST-style transformer</td><td class="num">51</td><td class="num">+0.64%</td><td class="num">51.0%</td></tr>
+          <tr><td>D. Fusion gate</td><td>Physics rule vetoed by trees</td><td class="num">19</td><td class="num">+0.52%</td><td class="num">52.6%</td></tr>
+          <tr><td>E. Peer-Fusion GBM</td><td>Trees trained on six oil stocks</td><td class="num">39</td><td class="num">+1.41%</td><td class="num">60.5%</td></tr>
+          <tr><td>G. Fusion ensemble</td><td>Trees + ridge + cross-asset transformer</td><td class="num">38</td><td class="num">+0.81%</td><td class="num">56.8%</td></tr>
+          <tr><td>L. Peer-Fusion, 5% stop</td><td>Model E with a stop</td><td class="num">39</td><td class="num">+1.05%</td><td class="num">60.5%</td></tr>
+          <tr><td><strong>M. One-a-month, 15% stop</strong></td><td>Tree forecast + target exit</td><td class="num">35</td><td class="num"><strong>+1.85%</strong></td><td class="num"><strong>88.6%</strong></td></tr>
+          <tr><td>O. One-a-month, two buys</td><td>M&rsquo;s signal, two buys next day</td><td class="num">70</td><td class="num">+0.23%</td><td class="num">78.6%</td></tr>
+        </tbody>
+      </table></div>
+      <p style="font-size:13.5px;color:var(--muted);margin:12px 0 0">Reading it: the tree models did best, the transformers did not beat them, and the biggest jump came from new information (peer stocks) and from the exit rule, not from a bigger model. All 28 models are on the <a href="project-03.html#all">scoreboard</a>.</p>
+    </div>
+  </section>
+
+  <section id="goals">
+    <h2>Where the four goals stand</h2>
+    <p class="sub">Level 1 of each goal, scored on 2024&ndash;2026 inside the 15% loss limit.</p>
+    <div class="gl">
+      <div class="card"><div class="k">G &middot; profit per trade</div><div class="v">Reached</div><p>Level 1 (+1%) by M (+1.85%), E (+1.41%) and L (+1.05%).</p></div>
+      <div class="card"><div class="k">WR &middot; win rate</div><div class="v">Level 3</div><p>Above 75% by M (88.6%), P (80.0%) and O (78.6%).</p></div>
+      <div class="card"><div class="k">S &middot; steady months</div><div class="v">Reached</div><p>Level 1 by M (10 / 12 / 9 months) and O (9 / 10 / 8).</p></div>
+      <div class="card"><div class="k">GM &middot; monthly profit</div><div class="v">Not yet</div><p>O has 8 / 10 / 8 months of +5%, but 3, 2 and 3 losing months, the worst about &minus;30%.</p></div>
+    </div>
+    <div class="card" style="margin-top:12px"><p style="margin:0">Leaders: <strong>M</strong>, O, P, N, E. Model M is level 1 on three goals; its weak spot is goal 4 and a sensitivity to the exact entry time (buying a few hours later, as O does, cut the profit sharply).</p></div>
+  </section>
+
+  <section id="lessons">
+    <h2>What was learned</h2>
+    <div class="card"><ol class="lessons">
+      <li><b>The holding period sets the ceiling.</b><span>CNQ moves about 2% a day, so a same-day trade cannot average 1%. Every model that reached 1% held for days.</span></li>
+      <li><b>Costs decide intraday results.</b><span>The day-trading rules earn about 0.02% a trade, less than a 1&cent;-a-share cost. Multi-day trades barely notice costs.</span></li>
+      <li><b>New information beat new model types.</b><span>Training on six oil stocks gave about six times the examples and the first model over 1%. Market data improved the month-ahead forecast. Transformers did not beat simple trees.</span></li>
+      <li><b>The exit drives win rate and steady months.</b><span>Selling at a target that is small next to the monthly swing gives high win rates. The price is the stop: rare large losses.</span></li>
+      <li><b>Choosing and scoring on the same years overstates.</b><span>Model A looked best in validation and lost on the test years; model P won 96% of training trades and 80% of test trades, below its 83% break-even.</span></li>
+      <li><b>Losses come together.</b><span>Almost all stopped trades fell between May 2024 and February 2025 while CNQ slid with the oil sector.</span></li>
+      <li><b>Goal 4 has two halves that conflict.</b><span>Eight months of +5% needs large monthly totals; at most two losing months of 3% needs small swings. Hedging out the sector halves the swings and most of the profit too.</span></li>
+    </ol></div>
+  </section>
+
+  <section id="fair">
+    <h2>How the test was kept fair</h2>
+    <div class="grid g2">
+      <div class="card"><ol class="steps">
+        <li><strong>Walk-forward</strong>: trained on 2020&ndash;2023 in folds (validate on 2021, 2022, 2023), with labels purged so no training example sees the future.</li>
+        <li><strong>Frozen, then run once</strong>: each model is saved with a fingerprint and run a single time on 2024&ndash;2026. All 22 runs are logged; none was re-tuned.</li>
+        <li><strong>Leak check</strong>: the test years are cut from the data at load. All 108 features came out identical whether the data ended in December 2023 or June 2025.</li>
+      </ol></div>
+      <div class="card"><ol class="steps">
+        <li><strong>No-skill line</strong>: each model is compared with buying on every day using the same exit, so a rising market cannot pass as skill.</li>
+        <li><strong>Gate before a test run</strong>: a spare month on every goal, the same result on the five peer stocks, and a shifted-entry check.</li>
+        <li><strong>Trades re-checked</strong>: blind trades are checked against the raw price file, and a full re-run rebuilds each frozen model exactly.</li>
+      </ol></div>
+    </div>
+  </section>
+
+  <section id="next">
+    <h2>What happens next</h2>
+    <div class="grid g2">
+      <div class="card"><h3>Forward test</h3><p>Models M, O and L and one combination were frozen on November 23, 2026. Only trades opened after November 20, 2026 are scored, with no change to the models. This is the only clean evidence left, since the test years have been used 22 times.</p></div>
+      <div class="card"><h3>Not yet tried</h3><p>Pre-trained time-series models (TimesFM, Chronos, Moirai, Lag-Llama), TabPFN, quantile and conformal forecasts, regime models (hidden Markov), Hawkes processes for clustered moves, wavelets and transfer entropy between oil and CNQ, and trading several stocks in one account.</p></div>
+    </div>
+    <p style="margin-top:14px;font-size:14px;color:var(--muted)">Full detail: <a href="project-03-research.html">research record</a> &middot; <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/08_ML_and_Method_Development_Lessons.md">ML and method lessons</a> &middot; <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/07_Goals_and_Targets.md">goals and scorecard</a> &middot; <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader">project repository</a>. Price data is kept locally and not published.</p>
+  </section>
+
+  <section id="disclosure">
+    <h2>Disclosures</h2>
+    <div class="card"><p style="margin:0">Research and education only, not investment advice; the author isn't a licensed financial advisor. All results are hypothetical backtests on one stock (CNQ), gross of trading costs unless stated. Real fills, spreads and fees reduce results. Past backtested performance does not guarantee future results.</p></div>
+  </section>
+
+  <a class="back" href="project-03.html">&larr; Back to the Project 3 scoreboard</a>
+</main>
+<footer><div class="wrap">&copy; 2026 Hamid Faghidi &middot; Trading results are hypothetical backtests. Nothing on this site is investment advice.</div></footer>
+<script src="../charts.js"></script>
+<script>
+(function(){
+var D=[["V7.1",0.02],["Rule OR",0.02],["Donchian",-0.05],["A",-0.70],["B",0.99],["C",0.64],["D",0.52],["E",1.41],["F",0.43],["G",0.81],["H",0.85],["I",0.59],["J",2.24],["K",0.02],["L",1.05],["M",1.85],["N",0.74],["O",0.23],["P",-0.21]];
+function pct(v){return (v<0?'−':'')+Math.abs(v).toFixed(2)+'%';}
+function draw(){var h=document.getElementById('allchart');if(!h||!window.barChart)return;
+ barChart(h,D.map(function(d){return{label:d[0],value:d[1],tip:d[0]+': '+(d[1]>=0?'+':'')+pct(d[1])+' per trade'}}),{height:260,rotate:window.innerWidth<600,fmt:pct});}
+draw();var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(draw,150)});
+})();
+</script>
+</body>
+</html>
