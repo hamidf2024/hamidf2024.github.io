@@ -865,6 +865,27 @@ main code{overflow-wrap:anywhere}
     </div>
   </section>
 
+  <section id="stage25">
+    <h2>Stage 25 &mdash; exits that adapt to volatility</h2>
+    <p style="color:var(--muted);margin:-6px 0 14px">Added 2026-12-02. Training years only (data copies cut at 2023-12-29, deleted afterwards). No run on 2024&ndash;2026; the count stays at 28.</p>
+    <div class="card" style="border-left:4px solid var(--accent)">
+      <div class="eyebrow" style="margin-bottom:8px">Result</div>
+      <p style="font-family:var(--serif);font-size:20px;line-height:1.45;margin:0"><strong>No setting passed.</strong> None of 24 exits on model Z&rsquo;s campaign beat Z&rsquo;s own exit (+3% target, 15% stop) on the chance of a year passing all four goals. Stops tight enough to protect the &minus;10% floor destroyed the profit.</p>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="table-scroll"><table>
+        <thead><tr><th>Exit (2021&ndash;2023, 56 trades)</th><th class="num">Profit / trade</th><th class="num">Win rate</th><th class="num">Months of +5%</th><th class="num">Losing months (worst)</th><th class="num">P(year passes all four)</th><th class="num">P(year passes G, WR, S)</th></tr></thead>
+        <tbody>
+          <tr><td>Z&rsquo;s exit: +3% / 15% (reference)</td><td class="num">+2.13%</td><td class="num">94.6%</td><td class="num">7 / 9 / 10</td><td class="num">2 / 0 / 0 (&minus;30%)</td><td class="num"><strong>0.56</strong></td><td class="num">0.74</td></tr>
+          <tr><td>Target 1.25 &times; daily range (about 3.5%) / 15%</td><td class="num"><strong>+2.62%</strong></td><td class="num">94.6%</td><td class="num">7 / 9 / 8</td><td class="num">2 / 0 / 0 (&minus;30%)</td><td class="num">0.55</td><td class="num"><strong>0.83</strong></td></tr>
+          <tr><td>+3% / 15%, stop moved to entry after a partial gain</td><td class="num">+1.01%</td><td class="num">58.9%</td><td class="num">2 / 4 / 4</td><td class="num">2 / 0 / 0 (&minus;30%)</td><td class="num">0.00</td><td class="num">0.53</td></tr>
+          <tr><td>+3% / stop 2.5 &times; daily range (about 5%)</td><td class="num">+0.23%</td><td class="num">66.1%</td><td class="num">4 / 5 / 6</td><td class="num">5 / 4 / 4 (&minus;15%)</td><td class="num">0.01</td><td class="num">0.10</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-bottom:0;font-size:14.5px">CNQ moves 2&ndash;2.5% a day, so a 3&ndash;5% stop is hit by ordinary swings before the target: the win rate fell by about 25 points, and gaps still gave &minus;15% months. Moving the stop to entry turned most winners into flat trades. A target sized to volatility gave the best chance yet of a year passing G, WR and S on the training years (0.83), but fewer +5% months in calm years. A target that falls after 20 sessions changed little. The exit alone cannot remove the &minus;30% months without removing the profit, so the next stages add more independent trades. Full write-up: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/22_Stage25_Adaptive_Exits.md">docs/22</a>.</p>
+    </div>
+  </section>
+
   <section id="roadmap">
     <h2>Status &amp; roadmap</h2>
     <div class="card">
