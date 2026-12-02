@@ -31,7 +31,7 @@ main code{overflow-wrap:anywhere}
     <h1>How each CNQ model was built and tested</h1>
     <p class="lede">The stage-by-stage record behind the <a href="project-03.html">Project 3 scoreboard</a>: the zone rules V1 to V7.1, the root-cause audits, the machine-learning experiments, walk-forward training, the Stage 11 and Stage 12 swing models, and the Stage 13 peer-and-oil models E to Q. Dollar columns assume $1,000 invested per trade.</p>
     <p style="margin-top:14px"><a class="tag" href="project-03.html" style="text-decoration:none">&larr; Scoreboard: all models against the goals</a> <a class="tag" href="project-03-research-phase.html" style="text-decoration:none">Research phase summary &rarr;</a> <span class="tag muted">Started Aug 19, 2026</span> <span class="tag muted">Last updated Dec 2, 2026</span></p>
-    <nav class="toc" aria-label="On this page"><a href="project-03-research-phase.html"><strong>Summary</strong></a><a href="#method">Method</a><a href="#versions">Versions V1&ndash;V7.1</a><a href="#rootcause">Root cause</a><a href="#mlexperiment">ML experiment</a><a href="#fullhistory">Full-history validation</a><a href="#cost">Trading costs</a><a href="#stage10">Walk-forward test</a><a href="#benchmark">Benchmark</a><a href="#goals">Earlier target</a><a href="#stage11">Stage 11</a><a href="#stage12">Stage 12</a><a href="#stage13">Stage 13</a><a href="#stage13b">Models K to Q</a><a href="#stage14">Stage 14</a><a href="#goal4">Goal 4 tightened</a><a href="#stage15">Stage 15</a><a href="#stage16">Stage 16</a><a href="#roadmap">Roadmap</a><a href="#disclosure">Disclosures</a></nav>
+    <nav class="toc" aria-label="On this page"><a href="project-03-research-phase.html"><strong>Summary</strong></a><a href="#method">Method</a><a href="#versions">Versions V1&ndash;V7.1</a><a href="#rootcause">Root cause</a><a href="#mlexperiment">ML experiment</a><a href="#fullhistory">Full-history validation</a><a href="#cost">Trading costs</a><a href="#stage10">Walk-forward test</a><a href="#benchmark">Benchmark</a><a href="#goals">Earlier target</a><a href="#stage11">Stage 11</a><a href="#stage12">Stage 12</a><a href="#stage13">Stage 13</a><a href="#stage13b">Models K to Q</a><a href="#stage14">Stage 14</a><a href="#goal4">Goal 4 tightened</a><a href="#stage15">Stage 15</a><a href="#stage16">Stage 16</a><a href="#stage17">Stage 17</a><a href="#roadmap">Roadmap</a><a href="#disclosure">Disclosures</a></nav>
   </section>
 
   <section id="findings">
@@ -672,6 +672,34 @@ main code{overflow-wrap:anywhere}
       </ul>
     </div>
     <p style="font-size:13.5px;color:var(--muted);margin:12px 0 0">Full write-up: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/15_Stage16_Anchor_Model.md">docs/15_Stage16_Anchor_Model.md</a>. A short sale needs a margin account; the goals do not price the short leg.</p>
+  </section>
+
+  <section id="stage17">
+    <h2>Stage 17 &mdash; model W: three engines and a hedge switch</h2>
+    <p style="color:var(--muted);margin:-6px 0 14px">Added 2026-12-02. The owner asked for the best possible new design. Training years only (data copies cut at 2023-12-29, deleted afterwards).</p>
+    <div class="card" style="border-left:4px solid var(--accent)">
+      <div class="eyebrow" style="margin-bottom:8px">Result</div>
+      <p style="font-family:var(--serif);font-size:20px;line-height:1.45;margin:0"><strong>None of 48 settings passed, so model W was not run on 2024&ndash;2026 (still 25 runs).</strong> Combining the engines and switching the hedge both helped profit per trade, but no setting reached level 1 on steady months, and losing months ran to &minus;40% and worse.</p>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <h3>The design</h3>
+        <ul>
+          <li><strong>Three engines, three kinds of information:</strong> CNQ lagging oil (Stage 15), CNQ lagging its sector (Stage 16), and the month-ahead forecast (Stage 14). Their rankings agree only partly (correlation 0.29&ndash;0.60).</li>
+          <li><strong>Equal-weight average of the three rankings</strong>, nothing fitted; buy CNQ at the close when the average is in the top 40% or 30%.</li>
+          <li><strong>Hedge switch:</strong> when the forecast expects a weak sector, hold CNQ against XLE (as model V); otherwise hold CNQ alone.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What it showed (2021&ndash;2023)</h3>
+        <ul>
+          <li>Best: +2.00% a trade, 79&ndash;84% winners, but steady months 3 / 6 / 7 and a worst month of &minus;41% to &minus;53% (four stops in one month of 2022).</li>
+          <li>The ensemble beat each engine alone in 18 of 48 settings; the hedge switch added profit in 21 of 24 pairs.</li>
+          <li><strong>Why the goals stay out of reach:</strong> by a standard result of portfolio theory, the steadiness goal 4 asks for needs about 170 independent bets a year at the best forecast quality found here; one stock held for weeks offers 12&ndash;25.</li>
+        </ul>
+      </div>
+    </div>
+    <p style="font-size:13.5px;color:var(--muted);margin:12px 0 0">Full write-up: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/16_Stage17_Three_Engine_Model.md">docs/16_Stage17_Three_Engine_Model.md</a>.</p>
   </section>
 
   <section id="roadmap">
