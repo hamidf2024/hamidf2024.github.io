@@ -31,7 +31,7 @@ main code{overflow-wrap:anywhere}
     <h1>How each CNQ model was built and tested</h1>
     <p class="lede">The stage-by-stage record behind the <a href="project-03.html">Project 3 scoreboard</a>: the zone rules V1 to V7.1, the root-cause audits, the machine-learning experiments, walk-forward training, the Stage 11 and Stage 12 swing models, and the Stage 13 peer-and-oil models E to Q. Dollar columns assume $1,000 invested per trade.</p>
     <p style="margin-top:14px"><a class="tag" href="project-03.html" style="text-decoration:none">&larr; Scoreboard: all models against the goals</a> <a class="tag" href="project-03-research-phase.html" style="text-decoration:none">Research phase summary &rarr;</a> <span class="tag muted">Started Aug 19, 2026</span> <span class="tag muted">Last updated Dec 2, 2026</span></p>
-    <nav class="toc" aria-label="On this page"><a href="project-03-research-phase.html"><strong>Summary</strong></a><a href="#method">Method</a><a href="#versions">Versions V1&ndash;V7.1</a><a href="#rootcause">Root cause</a><a href="#mlexperiment">ML experiment</a><a href="#fullhistory">Full-history validation</a><a href="#cost">Trading costs</a><a href="#stage10">Walk-forward test</a><a href="#benchmark">Benchmark</a><a href="#goals">Earlier target</a><a href="#stage11">Stage 11</a><a href="#stage12">Stage 12</a><a href="#stage13">Stage 13</a><a href="#stage13b">Models K to Q</a><a href="#stage14">Stage 14</a><a href="#goal4">Goal 4 tightened</a><a href="#roadmap">Roadmap</a><a href="#disclosure">Disclosures</a></nav>
+    <nav class="toc" aria-label="On this page"><a href="project-03-research-phase.html"><strong>Summary</strong></a><a href="#method">Method</a><a href="#versions">Versions V1&ndash;V7.1</a><a href="#rootcause">Root cause</a><a href="#mlexperiment">ML experiment</a><a href="#fullhistory">Full-history validation</a><a href="#cost">Trading costs</a><a href="#stage10">Walk-forward test</a><a href="#benchmark">Benchmark</a><a href="#goals">Earlier target</a><a href="#stage11">Stage 11</a><a href="#stage12">Stage 12</a><a href="#stage13">Stage 13</a><a href="#stage13b">Models K to Q</a><a href="#stage14">Stage 14</a><a href="#goal4">Goal 4 tightened</a><a href="#stage15">Stage 15</a><a href="#roadmap">Roadmap</a><a href="#disclosure">Disclosures</a></nav>
   </section>
 
   <section id="findings">
@@ -582,6 +582,32 @@ main code{overflow-wrap:anywhere}
           <li><strong>Hedged trades.</strong> Buying CNQ while selling short the oil-sector fund (XLE or XOP), sized by CNQ&rsquo;s recent beta, halves the swings of each trade but also removes most of the profit. Of 3,882 hedged and unhedged designs on the training years, those that kept their losing months small traded too little for eight months of +5%. None reached level 1 on all four goals, and none was run on 2024&ndash;2026.</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section id="stage15">
+    <h2>Stage 15 &mdash; the methods on the research list</h2>
+    <p style="color:var(--muted);margin:-6px 0 14px">Added 2026-12-02. The owner asked for the methods listed in Stage 14 to be tried one by one. All work used the training years only: the copies of the price files used were cut at 2023-12-29 before any computation and deleted afterwards. One test bench, written before any method was computed, gave every method the same 40 trading settings (a monthly campaign with two buys and a 15% stop, and a many-trades-a-month campaign with 2&ndash;3% stops), the same reference (model R&rsquo;s forecast) and the same five-part test.</p>
+    <div class="card" style="border-left:4px solid var(--accent)">
+      <div class="eyebrow" style="margin-bottom:8px">Result</div>
+      <p style="font-family:var(--serif);font-size:20px;line-height:1.45;margin:0"><strong>No method passed, so none was run on 2024&ndash;2026.</strong> 1,640 settings were scored. Several reached level 1 on profit, win rate and steady months; every one broke goal 4 on a month of about &minus;30%, when both buys hit the 15% stop. The count of runs on the test years stays at 22.</p>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="table-scroll"><table>
+        <thead><tr><th>Method</th><th>What was tried</th><th>Best on 2021&ndash;2023</th><th>Why it did not pass</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Conformal prediction</strong></td><td>A lower bound on the forecast with a promised coverage (50&ndash;80%); trade only when it is above zero</td><td>+1.89% a trade</td><td>Coverage did not hold (a 70% bound held 22%, 66%, 57%); few steady months</td></tr>
+          <tr><td><strong>Quantile forecasts</strong></td><td>Forecast rise and fall over 20 sessions set each trade&rsquo;s target and stop</td><td>+2.49% a trade</td><td>Forecasts no better than past averages; 3&ndash;6 steady months; no gain over entering every day</td></tr>
+          <tr><td><strong>Meta-labelling</strong></td><td>A second model takes a signal only if its chance of reaching the target beats the past hit rate</td><td>+2.18%, 89.7% winners, S 8 / 9 / 8, losing months 1 / 2 / 1</td><td>&minus;30% months; the second model ranked trades backwards in 2022</td></tr>
+          <tr><td><strong>Hidden Markov regimes</strong></td><td>2 or 3 states from daily moves and volatility, forward-filtered; filter or features</td><td>+2.74% a trade (rising regime only)</td><td>3 / 6 / 1 steady months; &minus;30% months remain</td></tr>
+          <tr><td><strong>Hawkes jumps</strong></td><td>Self-exciting model of big daily drops; skip days of high drop intensity</td><td>Same as the reference</td><td>No clustering found for CNQ (self-excitation 0)</td></tr>
+          <tr><td><strong>Wavelets</strong></td><td>Trend and swings at 2&ndash;64 sessions for CNQ, oil and the sector, as forecast features</td><td><strong>+2.79%, 92.9% winners, S 8 / 10 / 8, GM 8 / 10 / 8, losing months 1 / 1 / 0</strong></td><td>One &minus;30% month in 2021 and in 2022; weaker with entries a few hours later</td></tr>
+          <tr><td><strong>Transfer entropy</strong></td><td>Information flow from oil, the sector and peers to CNQ</td><td>+1.75% a trade</td><td>Small flow; forecast slightly worse</td></tr>
+          <tr><td><strong>Kalman oil beta</strong></td><td>CNQ&rsquo;s lag behind oil with a beta that changes daily</td><td>Rank correlation 0.40 with the next 20 sessions; +3.08% a trade</td><td>Slow signal, few qualifying months; &minus;30% months remain</td></tr>
+          <tr><td><strong>Model-predictive exits</strong></td><td>Daily risk-versus-gain exit and a &minus;2% monthly floor</td><td>Worst month &minus;3.7%</td><td>Floor closed half the trades on dips; +0.3% a trade</td></tr>
+        </tbody>
+      </table></div>
+      <p style="font-size:13.5px;color:var(--muted);margin:12px 0 0">Reference on the same bench (model R&rsquo;s forecast): +1.71% a trade, 86.7% winners, S 8 / 9 / 7, losing months 1 / 2 / 3, the worst &minus;30%. <strong>Waiting:</strong> TimesFM, Chronos, Moirai, Lag-Llama and TabPFN need their weights downloaded from Hugging Face, which Claude&rsquo;s sessions cannot reach; the owner runs <code>src/stage15_download_pretrained.py</code> on the Mac. Full write-up: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/14_Stage15_Research_List_Methods.md">docs/14_Stage15_Research_List_Methods.md</a>. Price data is not published.</p>
     </div>
   </section>
 
