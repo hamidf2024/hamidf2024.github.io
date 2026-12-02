@@ -1021,6 +1021,21 @@ main code{overflow-wrap:anywhere}
     <p style="margin-bottom:0;font-size:14.5px">Full write-up: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/30_Runs_32_34_Best_of_Stages_28_32.md">docs/30</a>.</p></div>
   </section>
 
+  <section id="ah_ak">
+    <h2>Models AH&ndash;AK &mdash; new designs toward the four goals</h2>
+    <p style="color:var(--muted);margin:-6px 0 14px">Added 2026-12-02. Training years only; none passed its test, so none was run on 2024&ndash;2026 (the count stays at 34).</p>
+    <div class="card"><div class="table-scroll"><table>
+      <thead><tr><th>Model</th><th>Idea</th><th>Best result, 2021&ndash;2023</th></tr></thead>
+      <tbody>
+        <tr><td>AH</td><td>Two-sided campaign: model Z plus a short campaign when the forecast is in its bottom ranks</td><td>Shorts lost &minus;0.2% to &minus;0.9% a trade; chance of a passing year 0.23 (Z 0.56)</td></tr>
+        <tr><td>AI</td><td>One trade at a time; each stop = 10% + the month&rsquo;s banked profit (a monthly loss budget)</td><td><strong>Every month within &minus;10% in 20 of 24 settings</strong>; 95.6% winners, +2.08% a trade; but 1.4 trades a month, 2&ndash;5 months of +5%</td></tr>
+        <tr><td>AJ</td><td>AI with shorter trades and wider entry</td><td>About 2 trades a month, months of +5% 8 / 6 / 3; chance of a passing year 0.21</td></tr>
+        <tr><td>AK</td><td>Budgeted price grid (market-making idea): small lots below a reference price, sold on the rebound</td><td>3&ndash;5 trades a month at 0.0&ndash;0.5% a trade; 3&ndash;7 losing months a year</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-bottom:0;font-size:14.5px">The &minus;10% floor can be engineered with a monthly loss budget. Eight months of +5% cannot on one stock with these signals: the good trades come about twice a month, and every way of adding trades added near break-even ones. Full write-up: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/31_Models_AH_AK_New_Designs.md">docs/31</a>.</p></div>
+  </section>
+
   <section id="roadmap">
     <h2>Status &amp; roadmap</h2>
     <div class="card">
