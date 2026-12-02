@@ -31,7 +31,7 @@ main code{overflow-wrap:anywhere}
     <h1>How each CNQ model was built and tested</h1>
     <p class="lede">The stage-by-stage record behind the <a href="project-03.html">Project 3 scoreboard</a>: the zone rules V1 to V7.1, the root-cause audits, the machine-learning experiments, walk-forward training, the Stage 11 and Stage 12 swing models, and the Stage 13 peer-and-oil models E to Q. Dollar columns assume $1,000 invested per trade.</p>
     <p style="margin-top:14px"><a class="tag" href="project-03.html" style="text-decoration:none">&larr; Scoreboard: all models against the goals</a> <a class="tag" href="project-03-research-phase.html" style="text-decoration:none">Research phase summary &rarr;</a> <span class="tag muted">Started Aug 19, 2026</span> <span class="tag muted">Last updated Dec 2, 2026</span></p>
-    <nav class="toc" aria-label="On this page"><a href="project-03-research-phase.html"><strong>Summary</strong></a><a href="#method">Method</a><a href="#versions">Versions V1&ndash;V7.1</a><a href="#rootcause">Root cause</a><a href="#mlexperiment">ML experiment</a><a href="#fullhistory">Full-history validation</a><a href="#cost">Trading costs</a><a href="#stage10">Walk-forward test</a><a href="#benchmark">Benchmark</a><a href="#goals">Earlier target</a><a href="#stage11">Stage 11</a><a href="#stage12">Stage 12</a><a href="#stage13">Stage 13</a><a href="#stage13b">Models K to Q</a><a href="#stage14">Stage 14</a><a href="#goal4">Goal 4 tightened</a><a href="#stage15">Stage 15</a><a href="#roadmap">Roadmap</a><a href="#disclosure">Disclosures</a></nav>
+    <nav class="toc" aria-label="On this page"><a href="project-03-research-phase.html"><strong>Summary</strong></a><a href="#method">Method</a><a href="#versions">Versions V1&ndash;V7.1</a><a href="#rootcause">Root cause</a><a href="#mlexperiment">ML experiment</a><a href="#fullhistory">Full-history validation</a><a href="#cost">Trading costs</a><a href="#stage10">Walk-forward test</a><a href="#benchmark">Benchmark</a><a href="#goals">Earlier target</a><a href="#stage11">Stage 11</a><a href="#stage12">Stage 12</a><a href="#stage13">Stage 13</a><a href="#stage13b">Models K to Q</a><a href="#stage14">Stage 14</a><a href="#goal4">Goal 4 tightened</a><a href="#stage15">Stage 15</a><a href="#stage16">Stage 16</a><a href="#roadmap">Roadmap</a><a href="#disclosure">Disclosures</a></nav>
   </section>
 
   <section id="findings">
@@ -625,6 +625,36 @@ main code{overflow-wrap:anywhere}
         <li><strong>On the scoreboard:</strong> U ranks second and T third, behind model M, which still holds level 1 on profit, win rate and steady months. Runs on the test years now number 24.</li>
       </ul>
     </div>
+  </section>
+
+  <section id="stage16">
+    <h2>Stage 16 &mdash; model V: CNQ against its sector</h2>
+    <p style="color:var(--muted);margin:-6px 0 14px">Added 2026-12-02. The owner asked for a new model built from what the top five models taught. Training years only (data copies cut at 2023-12-29, deleted afterwards).</p>
+    <div class="card" style="border-left:4px solid var(--accent)">
+      <div class="eyebrow" style="margin-bottom:8px">Result</div>
+      <p style="font-family:var(--serif);font-size:20px;line-height:1.45;margin:0"><strong>Model V is the first design whose losing months stay within &minus;3% in every training year, but it trades too rarely for eight months of +5%, and it fails on the peer stocks.</strong> It did not pass the test, so it was not run on 2024&ndash;2026 (still 24 runs).</p>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <h3>The design</h3>
+        <ul>
+          <li><strong>Why:</strong> every near-miss lost about 30% in a month when both buys hit the 15% stop, because a CNQ-only trade carries the whole oil-sector swing.</li>
+          <li><strong>What:</strong> buy $1,000 of CNQ and sell short a matching amount of the sector fund XLE (the amount from a Kalman filter that updates daily) when CNQ has fallen behind its sector over the last 10 or 20 sessions; the reverse when it has run ahead.</li>
+          <li><strong>Exit:</strong> +2&ndash;3% or &minus;2&ndash;3% on the hedged result, checked every 5 minutes, or after 10 sessions; at most 4 open; a month stops after closed losses of 2%.</li>
+          <li><strong>Why it differs from the failed hedge:</strong> that hedge removed the move the model was betting on; here the bet is the gap itself, so the hedge removes only what the model does not bet on.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What it showed (2021&ndash;2023)</h3>
+        <ul>
+          <li><strong>Losing months under control:</strong> 8 of 48 settings keep at most two losing months, none below &minus;3%, in all three years. Example: 64 trades, +1.09% a trade, 73.4% winners, losing months 0 / 0 / 2, worst +4.2% / +2.0% / &minus;2.8%.</li>
+          <li><strong>Too few trades:</strong> trades in only 17 of 34 months, so months of +5% were 2 / 2 / 1 (need 7&ndash;8). Checking four times a day (V2, 24 settings) added trades on the same days and brought deep months back.</li>
+          <li><strong>Not general:</strong> the same engine on SU, CVE, IMO, XOM and CVX made between &minus;0.43% and +0.46% a trade.</li>
+          <li><strong>What goal 4 demands:</strong> a monthly total averaging about +7.6% with a spread under about 5.1% &mdash; a mean-to-spread ratio of about 1.5. The tested models reach 0.26&ndash;0.31; V reached 0.58 on the training years.</li>
+        </ul>
+      </div>
+    </div>
+    <p style="font-size:13.5px;color:var(--muted);margin:12px 0 0">Full write-up: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/15_Stage16_Anchor_Model.md">docs/15_Stage16_Anchor_Model.md</a>. A short sale needs a margin account; the goals do not price the short leg.</p>
   </section>
 
   <section id="roadmap">

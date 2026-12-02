@@ -60,7 +60,7 @@ main code{overflow-wrap:anywhere}
 
   <section id="short">
     <div class="statstrip">
-      <div class="primary"><div class="k">Models scored</div><div class="v">30</div><div class="s">from 15 research stages</div></div>
+      <div class="primary"><div class="k">Models scored</div><div class="v">30</div><div class="s">from 16 research stages</div></div>
       <div><div class="k">Best profit / trade</div><div class="v">+1.85%</div><div class="s">model M, inside the 15% loss limit</div></div>
       <div><div class="k">Best win rate</div><div class="v">88.6%</div><div class="s">models J and M</div></div>
       <div><div class="k">Runs on test years</div><div class="v">24</div><div class="s">each logged, none re-tuned</div></div>
@@ -88,6 +88,7 @@ main code{overflow-wrap:anywhere}
       <li><div class="when"><b>Goal 4 checks</b>Nov 24, 2026</div><div><h3>Can goal 4 be reached at all?</h3><p>8,627 designs with many trades a month, then 3,882 designs with and without a sector hedge, all on the training years.</p><p class="out"><span class="tag bad">None</span> big monthly totals and small losing months pull in opposite directions; a hedge halves the swings but also most of the profit.</p></div></li>
 
       <li><div class="when"><b>Stage 15</b>Dec 2, 2026</div><div><h3>Try the methods on the research list, one by one</h3><p>Conformal prediction, quantile forecasts, meta-labelling, hidden Markov regimes, Hawkes jumps, wavelets, transfer entropy, a Kalman oil beta and model-predictive exits, all on one test bench, training years only.</p><p class="out"><span class="tag warn">Close, not enough</span> wavelets and meta-labelling reached level 1 on three goals; every method still had &minus;30% months. <span class="tag bad">None</span> passed. The two closest were run once anyway at the owner&rsquo;s request (runs 23 and 24): +1.48% and +1.56% a trade, 81&ndash;83% winners, only 5 steady months in 2024.</p></div></li>
+    <li><div class="when"><b>Stage 16</b>Dec 2, 2026</div><div><h3>A new model from the lessons: CNQ against its sector</h3><p>Model V buys CNQ and sells short the sector fund XLE when CNQ has fallen behind it, so the sector swing that caused the &minus;30% months cancels; 2&ndash;3% targets and stops on the hedged result.</p><p class="out"><span class="tag good">First</span> losing months stayed within &minus;3% in every training year. <span class="tag bad">But</span> it traded in only half the months and failed on the peer stocks; not run.</p></div></li>
     </ul></div>
   </section>
 
@@ -224,6 +225,7 @@ main code{overflow-wrap:anywhere}
       <li><b>Choosing and scoring on the same years overstates.</b><span>Model A looked best in validation and lost on the test years; model P won 96% of training trades and 80% of test trades, below its 83% break-even.</span></li>
       <li><b>Losses come together.</b><span>Almost all stopped trades fell between May 2024 and February 2025 while CNQ slid with the oil sector.</span></li>
       <li><b>Goal 4 has two halves that conflict.</b><span>Eight months of +5% needs large monthly totals; at most two losing months of 3% needs small swings. Hedging out the sector halves the swings and most of the profit too.</span></li>
+      <li><b>Hedge what you are not betting on.</b><span>Model V bet on the gap between CNQ and its sector and hedged the sector: for the first time every training year kept its losing months within &minus;3%. What it lacked was frequency: goal 4 needs a monthly total averaging about +7.6% with a spread under 5.1%, about five times what any tested model reaches.</span></li>
       <li><b>The size of a losing month is the barrier.</b><span>The best Stage 15 settings had only 0&ndash;2 losing months a year, within the rule, but each lost about 30% when both buys were stopped. A hard monthly loss cap fixed the size and removed the profit.</span></li>
     </ol></div>
   </section>
