@@ -560,15 +560,15 @@ main code{overflow-wrap:anywhere}
 
   <section id="goal4">
     <h2>Goal 4 tightened &mdash; losing months</h2>
-    <p style="color:var(--muted);margin:-6px 0 14px">Added 2026-11-24. The owner noticed that model O had 8 and 10 qualifying months in 2024 and 2025 but year totals of only +2.9% and +17.9%: eight months of about +8% and two months of &minus;30% nearly cancel. Goal 4 was changed so that this cannot count. The first form of the rule allowed no losing month at all; it was then eased to allow one losing month of no more than 2%, and later the same day to two losing months of no more than 3% each.</p>
+    <p style="color:var(--muted);margin:-6px 0 14px">Added 2026-11-24. The owner noticed that model O had 8 and 10 qualifying months in 2024 and 2025 but year totals of only +2.9% and +17.9%: eight months of about +8% and two months of &minus;30% nearly cancel. Goal 4 was changed so that this cannot count. The first form of the rule allowed no losing month at all; it was then eased to allow one losing month of no more than 2%, and later the same day to two losing months of no more than 3% each. On December 2, 2026 the owner eased the floor to &minus;10%.</p>
     <div class="grid g2">
       <div class="card">
         <h3>The rule</h3>
-        <p>A month still counts when its trades add up to 5% or more, and the levels are still 8, 10 and 12 of 12. In addition, <strong>a year counts only if it has at most two losing months, and neither loses more than 3%.</strong> A month with no trades is not a losing month.</p>
+        <p>A month still counts when its trades add up to 5% or more, and the levels are still 8, 10 and 12 of 12. In addition, <strong>a year counts only if it has at most two losing months, and neither loses more than 10%</strong> (3% from November 24 to December 2, 2026). A month with no trades is not a losing month.</p>
         <ul style="margin-bottom:0">
-          <li>8 months at +8%, 2 at +1%, 1 at &minus;2% and 1 at &minus;2.9%: counts (GM1).</li>
-          <li>The same year with one losing month at &minus;3.5%: does not count.</li>
-          <li>Three losing months of &minus;0.5% each: does not count.</li>
+          <li>8 months at +8%, 2 at +1%, and losing months of &minus;9% and &minus;6%: counts (GM1).</li>
+          <li>The same year with one losing month at &minus;11%: does not count.</li>
+          <li>Three losing months of any size: does not count.</li>
         </ul>
       </div>
       <div class="card">
@@ -581,7 +581,8 @@ main code{overflow-wrap:anywhere}
           <li><strong>Can it be reached?</strong> Before building another model, 8,627 designs with many trades a month were tried on the 2021&ndash;2023 training years, choosing and scoring on the same years. None reached level 1 on all four goals, and none kept goal 4 for two years, under either the one-month or the two-month rule. Holding CNQ had three months below &minus;2% in each of those years.</li>
           <li><strong>Hedged trades.</strong> Buying CNQ while selling short the oil-sector fund (XLE or XOP), sized by CNQ&rsquo;s recent beta, halves the swings of each trade but also removes most of the profit. Of 3,882 hedged and unhedged designs on the training years, those that kept their losing months small traded too little for eight months of +5%. None reached level 1 on all four goals, and none was run on 2024&ndash;2026.</li>
         </ul>
-      </div>
+              <p style="margin-top:10px"><strong>After the floor moved to &minus;10% (December 2):</strong> still no model reaches GM1 and the ranking is unchanged. The closest year is model T&rsquo;s 2025: 10 months of +5% and one losing month of &minus;11.0%, just past the new floor. On the training years, 8,627 designs chosen and scored on the same years still include none at level 1 on all four goals (116 keep goal 4 in one year, none in two): the eight months of +5% are now the harder half.</p>
+</div>
     </div>
   </section>
 
