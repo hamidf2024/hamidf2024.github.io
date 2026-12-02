@@ -34,6 +34,7 @@
 .gl .k{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .gl .v{font-family:var(--serif);font-size:22px;font-weight:600;margin:4px 0}
 .gl p{font-size:13.5px;margin:0;color:var(--muted)}
+.mlt{min-width:720px}.mlt td{vertical-align:top}.mlt td:nth-child(2){min-width:170px}.mlt td:nth-child(4){min-width:200px}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 main code{overflow-wrap:anywhere}
 @media (max-width:800px){.gl{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -54,7 +55,7 @@ main code{overflow-wrap:anywhere}
     <h1>The CNQ research phase on one page</h1>
     <p class="lede">What was tried, what worked, what did not, and where the four goals stand. The project went from hand-drawn chart zones to machine learning, transformers and physics-based models, always trained on 2020&ndash;2023 and tested once on 2024&ndash;2026. The full stage-by-stage detail is in the <a href="project-03-research.html">research record</a>.</p>
     <p style="margin-top:14px"><a class="tag" href="project-03.html" style="text-decoration:none">&larr; Scoreboard</a> <a class="tag" href="project-03-research.html" style="text-decoration:none">Research record &rarr;</a> <span class="tag muted">Aug 19 &ndash; Nov 24, 2026</span> <span class="tag muted">Updated Dec 2, 2026</span></p>
-    <nav class="toc" aria-label="On this page"><a href="#short">In short</a><a href="#stages">Stages</a><a href="#methods">Methods tested</a><a href="#ml">ML compared</a><a href="#goals">Goals today</a><a href="#lessons">What was learned</a><a href="#fair">Fair test</a><a href="#next">Next</a></nav>
+    <nav class="toc" aria-label="On this page"><a href="#short">In short</a><a href="#stages">Stages</a><a href="#methods">Methods tested</a><a href="#mlstages">Machine learning</a><a href="#ml">ML compared</a><a href="#goals">Goals today</a><a href="#lessons">What was learned</a><a href="#fair">Fair test</a><a href="#next">Next</a></nav>
   </section>
 
   <section id="short">
@@ -116,6 +117,29 @@ main code{overflow-wrap:anywhere}
         <li>First-passage exits: sell at a target small next to the monthly swing (I, J, M, O)</li>
         <li>Optimal-entry timing for a dip (P) and beta hedging against XLE and XOP</li>
       </ul></div>
+    </div>
+  </section>
+
+  <section id="mlstages">
+    <h2>Machine learning, stage by stage</h2>
+    <p class="sub">Every machine-learning method tried, in the order it was built, and what it did on 2024&ndash;2026.</p>
+    <div class="card">
+      <div class="table-scroll"><table class="mlt">
+        <thead><tr><th class="num">Stage</th><th>Method</th><th>What it did</th><th>Result on 2024&ndash;2026</th></tr></thead>
+        <tbody>
+          <tr><td class="num">8</td><td><strong>Gradient-boosted trees (GBM)</strong></td><td>Tried to beat the hand-written zone rules on 5-minute CNQ data</td><td>Did not beat the rules</td></tr>
+          <tr><td class="num">10</td><td><strong>&ldquo;Rule OR Model&rdquo;</strong></td><td>Zone rule combined with an ML filter, trained walk-forward</td><td>Same-day, tiny profit per trade</td></tr>
+          <tr><td class="num">12</td><td><strong>B. Field-Fusion GBM</strong></td><td>Trees on 33 features from physics, signal processing and statistics</td><td>+0.99% per trade</td></tr>
+          <tr><td class="num">12</td><td><strong>C. Transformer probe</strong></td><td>Self-supervised transformer of the PatchTST kind, which learns patterns straight from sequences of price bars</td><td>+0.64% per trade</td></tr>
+          <tr><td class="num">12</td><td><strong>D. Fusion gate</strong></td><td>A physics rule (model A) that the tree model can veto</td><td>+0.52% per trade</td></tr>
+          <tr><td class="num">13</td><td><strong>E. Peer-Fusion GBM</strong></td><td>Trees trained on six oil stocks together, 57 features including oil and peer moves</td><td><strong>+1.41%</strong>, the cleanest ML result</td></tr>
+          <tr><td class="num">13</td><td><strong>Ridge regression</strong></td><td>Linear model on the same 57 features</td><td>Used inside G only</td></tr>
+          <tr><td class="num">13</td><td><strong>Cross-asset transformer</strong></td><td>Small transformer that reads the six stocks, the oil fund and the sector fund together</td><td>Best forecast score on paper, but traded worse</td></tr>
+          <tr><td class="num">13</td><td><strong>G. Fusion ensemble</strong></td><td>Averages the trees, the linear model and the transformer</td><td>+0.81%, worse than the trees alone</td></tr>
+          <tr><td class="num">13</td><td><strong>I to O</strong></td><td>Model E&rsquo;s forecast used only to pick the entry day, with profit-target exits</td><td>The exit rule did most of the work</td></tr>
+          <tr><td class="num">14</td><td><strong>Trees with 51 new features</strong></td><td>Oil futures curve, Brent&ndash;WTI gap, gas, refiners, currency, market, volatility, credit</td><td>Better month-ahead forecast; model R did not pass the training-years test, so it was not run</td></tr>
+        </tbody>
+      </table></div>
     </div>
   </section>
 
