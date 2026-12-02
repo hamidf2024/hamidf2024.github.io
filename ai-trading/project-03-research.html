@@ -914,6 +914,26 @@ main code{overflow-wrap:anywhere}
     </div>
   </section>
 
+  <section id="stage26">
+    <h2>Stage 26 &mdash; an oil-event engine around the weekly EIA report</h2>
+    <p style="color:var(--muted);margin:-6px 0 14px">Added 2026-12-02. Training years only (data copies cut at 2023-12-29, deleted afterwards). No run on 2024&ndash;2026; the count stays at 31.</p>
+    <div class="card" style="border-left:4px solid var(--accent)">
+      <div class="eyebrow" style="margin-bottom:8px">Result</div>
+      <p style="font-family:var(--serif);font-size:20px;line-height:1.45;margin:0"><strong>No setting passed, and the weekly oil report carries no usable information for CNQ.</strong> The oil market&rsquo;s move after the report did not predict CNQ over the next 1&ndash;5 days any better than on Tuesdays, when there is no report.</p>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <p style="font-size:14.5px">No EIA download was needed. The release was placed on its schedule (Wednesday 10:30, or Thursday 11:00 after a Monday holiday), which the oil fund USO&rsquo;s trading volume confirmed: a median 3.4 times the earlier bars, and more than twice in 75% of 179 weeks. USO&rsquo;s move in the next 30 minutes was the surprise, and CNQ was bought at the end of that window when the surprise was large. There were 24 settings, all fixed in advance.</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Rank correlation with CNQ&rsquo;s return after the entry</th><th class="num">1 day</th><th class="num">3 days</th><th class="num">5 days</th></tr></thead>
+        <tbody>
+          <tr><td>Oil surprise, report days</td><td class="num">0.02</td><td class="num">0.02</td><td class="num">&minus;0.01</td></tr>
+          <tr><td>Same measure on Tuesdays (no report)</td><td class="num">0.08</td><td class="num">0.04</td><td class="num">&minus;0.04</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-bottom:0;font-size:14.5px">Trading it made between &minus;0.37% and +0.36% a trade, with 0.5 to 1.5 trades a month and no chance of a year passing all four goals. In 2022 every setting did worse than simply buying after every report. The report is priced within minutes: by the time the reaction is known, CNQ has already moved with oil. Full write-up: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/24_Stage26_EIA_Event_Engine.md">docs/24</a>.</p>
+    </div>
+  </section>
+
   <section id="roadmap">
     <h2>Status &amp; roadmap</h2>
     <div class="card">
