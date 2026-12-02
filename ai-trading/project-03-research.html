@@ -934,6 +934,26 @@ main code{overflow-wrap:anywhere}
     </div>
   </section>
 
+  <section id="stage27">
+    <h2>Stage 27 &mdash; a second CNQ engine, and the combination with model Z</h2>
+    <p style="color:var(--muted);margin:-6px 0 14px">Added 2026-12-02. Training years only (data copies cut at 2023-12-29, deleted afterwards). No run on 2024&ndash;2026; the count stays at 31.</p>
+    <div class="card" style="border-left:4px solid var(--accent)">
+      <div class="eyebrow" style="margin-bottom:8px">Result</div>
+      <p style="font-family:var(--serif);font-size:20px;line-height:1.45;margin:0"><strong>No setting passed.</strong> A short-term reversal rule (buy after a sharp 1&ndash;3 day drop in an uptrend) traded too rarely and moved with model Z&rsquo;s months. Added to Z, the best version raised the chance of a passing training year from 0.56 to 0.61, but deepened the worst month from &minus;30% to &minus;38%.</p>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="table-scroll"><table>
+        <thead><tr><th>2021&ndash;2023</th><th class="num">Trades</th><th class="num">Profit / trade</th><th class="num">Win rate</th><th class="num">Months of +5%</th><th class="num">Losing months (worst)</th><th class="num">P(year passes all four)</th></tr></thead>
+        <tbody>
+          <tr><td>Model Z alone (reference)</td><td class="num">56</td><td class="num">+2.13%</td><td class="num">94.6%</td><td class="num">7 / 9 / 10</td><td class="num">2 / 0 / 0 (&minus;30%)</td><td class="num">0.56</td></tr>
+          <tr><td>Reversal rule alone (best of 12)</td><td class="num">17</td><td class="num">+0.89%</td><td class="num">76.5%</td><td class="num">0 / 0 / 1</td><td class="num">2 / 2 / 0 (&minus;8%)</td><td class="num">0.00</td></tr>
+          <tr><td>Z plus the reversal rule (best of 12)</td><td class="num">71</td><td class="num">+1.85%</td><td class="num">90.1%</td><td class="num">7 / 8 / 10</td><td class="num">2 / 1 / 0 (&minus;38%)</td><td class="num"><strong>0.61</strong></td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-bottom:0;font-size:14.5px">The rule fired 0.5 to 1 times a month, at &minus;0.8% to +0.9% a trade, and its monthly results moved with Z&rsquo;s (correlation 0.16&ndash;0.43). Its trades come in the same oil-driven months, so they are not the independent bets goal 4 needs. The best combination failed the training-years margin, the six-stock check, the shifted entry and the luck-adjusted Sharpe test; only one other combination beat Z alone. Full write-up: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/25_Stage27_Second_Engine.md">docs/25</a>.</p>
+    </div>
+  </section>
+
   <section id="roadmap">
     <h2>Status &amp; roadmap</h2>
     <div class="card">
