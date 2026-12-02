@@ -60,15 +60,15 @@ main code{overflow-wrap:anywhere}
 
   <section id="short">
     <div class="statstrip">
-      <div class="primary"><div class="k">Models scored</div><div class="v">28</div><div class="s">from 15 research stages</div></div>
+      <div class="primary"><div class="k">Models scored</div><div class="v">30</div><div class="s">from 15 research stages</div></div>
       <div><div class="k">Best profit / trade</div><div class="v">+1.85%</div><div class="s">model M, inside the 15% loss limit</div></div>
       <div><div class="k">Best win rate</div><div class="v">88.6%</div><div class="s">models J and M</div></div>
-      <div><div class="k">Runs on test years</div><div class="v">22</div><div class="s">each logged, none re-tuned</div></div>
+      <div><div class="k">Runs on test years</div><div class="v">24</div><div class="s">each logged, none re-tuned</div></div>
       <div><div class="k">All four goals</div><div class="v sm">Not yet</div><div class="s">three of four reached by model M</div></div>
     </div>
     <div class="card" style="border-left:4px solid var(--accent);margin-top:16px">
       <div class="eyebrow" style="margin-bottom:8px">In short</div>
-      <p style="font-family:var(--serif);font-size:19px;line-height:1.5;margin:0">Same-day zone trading on CNQ has a real but tiny edge (about 0.02% a trade) that trading costs erase. Holding for days, adding peer oil stocks and selling at a profit target moved the best model to +1.85% a trade with an 88.6% win rate and steady months: level 1 on three of the four goals. The fourth goal, eight months of +5% with no more than two small losing months, has not been reached, and tests on the training years suggest a one-stock strategy cannot meet both halves at once. Stage 15 tried nine more methods from the research list; none passed the test for a run on 2024&ndash;2026.</p>
+      <p style="font-family:var(--serif);font-size:19px;line-height:1.5;margin:0">Same-day zone trading on CNQ has a real but tiny edge (about 0.02% a trade) that trading costs erase. Holding for days, adding peer oil stocks and selling at a profit target moved the best model to +1.85% a trade with an 88.6% win rate and steady months: level 1 on three of the four goals. The fourth goal, eight months of +5% with no more than two small losing months, has not been reached, and tests on the training years suggest a one-stock strategy cannot meet both halves at once. Stage 15 tried nine more methods from the research list; none passed the test for a run on 2024&ndash;2026, and the two closest, run anyway, reached level 1 on profit and win rate but not on steady months.</p>
     </div>
   </section>
 
@@ -87,7 +87,7 @@ main code{overflow-wrap:anywhere}
       <li><div class="when"><b>Stage 14</b>New information</div><div><h3>Does wider market data help?</h3><p>Eighteen more symbols: oil futures curve, Brent, natural gas, refiners, pipelines, the Canadian and US dollar, the stock market, volatility, bonds and gold.</p><p class="out"><span class="tag good">Helps</span> the month-ahead forecast improved (0.114 to 0.166). <span class="tag warn">Not enough</span> model R did not pass the checks, so it was not run.</p></div></li>
       <li><div class="when"><b>Goal 4 checks</b>Nov 24, 2026</div><div><h3>Can goal 4 be reached at all?</h3><p>8,627 designs with many trades a month, then 3,882 designs with and without a sector hedge, all on the training years.</p><p class="out"><span class="tag bad">None</span> big monthly totals and small losing months pull in opposite directions; a hedge halves the swings but also most of the profit.</p></div></li>
 
-      <li><div class="when"><b>Stage 15</b>Dec 2, 2026</div><div><h3>Try the methods on the research list, one by one</h3><p>Conformal prediction, quantile forecasts, meta-labelling, hidden Markov regimes, Hawkes jumps, wavelets, transfer entropy, a Kalman oil beta and model-predictive exits, all on one test bench, training years only.</p><p class="out"><span class="tag warn">Close, not enough</span> wavelets and meta-labelling reached level 1 on three goals; every method still had &minus;30% months. <span class="tag bad">None</span> passed, so none was run.</p></div></li>
+      <li><div class="when"><b>Stage 15</b>Dec 2, 2026</div><div><h3>Try the methods on the research list, one by one</h3><p>Conformal prediction, quantile forecasts, meta-labelling, hidden Markov regimes, Hawkes jumps, wavelets, transfer entropy, a Kalman oil beta and model-predictive exits, all on one test bench, training years only.</p><p class="out"><span class="tag warn">Close, not enough</span> wavelets and meta-labelling reached level 1 on three goals; every method still had &minus;30% months. <span class="tag bad">None</span> passed. The two closest were run once anyway at the owner&rsquo;s request (runs 23 and 24): +1.48% and +1.56% a trade, 81&ndash;83% winners, only 5 steady months in 2024.</p></div></li>
     </ul></div>
   </section>
 
@@ -142,9 +142,9 @@ main code{overflow-wrap:anywhere}
           <tr><td class="num">14</td><td><strong>Trees with 51 new features</strong></td><td>Oil futures curve, Brent&ndash;WTI gap, gas, refiners, currency, market, volatility, credit</td><td>Better month-ahead forecast; model R did not pass the training-years test, so it was not run</td></tr>
           <tr><td class="num">15</td><td><strong>Conformal prediction</strong></td><td>Lower bound on the forecast with a promised coverage; trade only when the bound is above zero</td><td>Promised coverage did not hold (a 70% bound held 22&ndash;66%); not run</td></tr>
           <tr><td class="num">15</td><td><strong>Quantile forecasts</strong></td><td>Forecasts of how far price may rise and fall, used to set each trade&rsquo;s target and stop</td><td>Forecasts no better than past averages; up to +2.49% a trade but few steady months; not run</td></tr>
-          <tr><td class="num">15</td><td><strong>Meta-labelling</strong></td><td>A second model decides whether to take each signal of the forecast</td><td>+2.18%, 89.7% winners, level 1 on three goals; &minus;30% months; not run</td></tr>
+          <tr><td class="num">15</td><td><strong>Meta-labelling</strong></td><td>A second model decides whether to take each signal of the forecast</td><td>Training: +2.18%, level 1 on three goals. Run anyway on 2024&ndash;2026 (model U): +1.56%, 81.2% winners, steady months 5 / 8 / 6</td></tr>
           <tr><td class="num">15</td><td><strong>Hidden Markov regimes</strong></td><td>Rising, falling or choppy states, estimated from past days only, used as a filter or as features</td><td>Flags bad months but removes good ones too; not run</td></tr>
-          <tr><td class="num">15</td><td><strong>Wavelet features</strong></td><td>Trend and swings at six time scales (2 to 64 sessions) for CNQ, oil and the sector</td><td>+2.79%, 92.9% winners, steady months 8 / 10 / 8, 2023 keeps goal 4; two &minus;30% months; not run</td></tr>
+          <tr><td class="num">15</td><td><strong>Wavelet features</strong></td><td>Trend and swings at six time scales (2 to 64 sessions) for CNQ, oil and the sector</td><td>Training: +2.79%, 92.9% winners. Run anyway on 2024&ndash;2026 (model T): +1.48%, 82.8% winners, steady months 5 / 10 / 7</td></tr>
           <tr><td class="num">15</td><td><strong>Kalman oil beta</strong></td><td>How far CNQ lags oil, with a beta that changes day by day</td><td>Best forecast signal of the project (rank correlation 0.40), weak campaigns; not run</td></tr>
           <tr><td class="num">15</td><td><strong>Hawkes jumps, transfer entropy</strong></td><td>Clustering of big daily moves; information flowing from oil and peers to CNQ</td><td>Little clustering and little flow on daily data; no gain; not run</td></tr>
         </tbody>
@@ -172,6 +172,8 @@ main code{overflow-wrap:anywhere}
           <tr><td>L. Peer-Fusion, 5% stop</td><td>Model E with a stop</td><td class="num">39</td><td class="num">+1.05%</td><td class="num">60.5%</td></tr>
           <tr><td><strong>M. One-a-month, 15% stop</strong></td><td>Tree forecast + target exit</td><td class="num">35</td><td class="num"><strong>+1.85%</strong></td><td class="num"><strong>88.6%</strong></td></tr>
           <tr><td>O. One-a-month, two buys</td><td>M&rsquo;s signal, two buys next day</td><td class="num">70</td><td class="num">+0.23%</td><td class="num">78.6%</td></tr>
+          <tr><td>T. Wavelet-feature campaign</td><td>Trees with wavelet features + target exit (Stage 15)</td><td class="num">58</td><td class="num">+1.48%</td><td class="num">82.8%</td></tr>
+          <tr><td>U. Meta-labelled campaign</td><td>Trees + a second model that vets each signal (Stage 15)</td><td class="num">48</td><td class="num">+1.56%</td><td class="num">81.2%</td></tr>
         </tbody>
       </table></div>
       <p style="font-size:13.5px;color:var(--muted);margin:12px 0 0">Reading it: the tree models did best, the transformers did not beat them, and the biggest jump came from new information (peer stocks) and from the exit rule, not from a bigger model. All 28 models are on the <a href="project-03.html#all">scoreboard</a>.</p>
@@ -196,7 +198,7 @@ main code{overflow-wrap:anywhere}
           <tr><td><strong>Model-predictive exits</strong></td><td>Worst month only &minus;3.7%</td><td>The monthly loss floor closed half the trades on ordinary dips; profit fell to +0.3% a trade</td></tr>
         </tbody>
       </table></div>
-      <p style="font-size:13.5px;color:var(--muted);margin:12px 0 0">1,640 settings in all; none passed, so none was run on 2024&ndash;2026 (the count stays at 22). The common failure: a month in which both buys hit the 15% stop loses about 30%, while goal 4 allows no month below &minus;3%. <strong>Waiting:</strong> the pre-trained models (TimesFM, Chronos, Moirai, Lag-Llama, TabPFN) need their weights downloaded from Hugging Face on the owner&rsquo;s computer first. Full write-up: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/14_Stage15_Research_List_Methods.md">docs/14</a>.</p>
+      <p style="font-size:13.5px;color:var(--muted);margin:12px 0 0">1,640 settings in all; none passed. At the owner&rsquo;s request the two closest were run once anyway, recorded as runs made without passing the test: <strong>T (wavelets)</strong> +1.48% a trade, 82.8% winners, steady months 5 / 10 / 7, losing months 3 / 1 / 3; <strong>U (meta-labelling)</strong> +1.56%, 81.2%, steady months 5 / 8 / 6, losing months 2 / 0 / 3. Both are below their training results. U&rsquo;s 2025 (8 months of +5%, no losing month) is the only year of any model that meets goal 4. The common failure: a month in which both buys hit the 15% stop loses about 30%, while goal 4 allows no month below &minus;3%. <strong>Waiting:</strong> the pre-trained models (TimesFM, Chronos, Moirai, Lag-Llama, TabPFN) need their weights downloaded from Hugging Face on the owner&rsquo;s computer first. Full write-up: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/14_Stage15_Research_List_Methods.md">docs/14</a>.</p>
     </div>
   </section>
 
@@ -204,12 +206,12 @@ main code{overflow-wrap:anywhere}
     <h2>Where the four goals stand</h2>
     <p class="sub">Level 1 of each goal, scored on 2024&ndash;2026 inside the 15% loss limit.</p>
     <div class="gl">
-      <div class="card"><div class="k">G &middot; profit per trade</div><div class="v">Reached</div><p>Level 1 (+1%) by M (+1.85%), E (+1.41%) and L (+1.05%).</p></div>
-      <div class="card"><div class="k">WR &middot; win rate</div><div class="v">Level 3</div><p>Above 75% by M (88.6%), P (80.0%) and O (78.6%).</p></div>
+      <div class="card"><div class="k">G &middot; profit per trade</div><div class="v">Reached</div><p>Level 1 (+1%) by M (+1.85%), U (+1.56%), T (+1.48%), E (+1.41%) and L (+1.05%).</p></div>
+      <div class="card"><div class="k">WR &middot; win rate</div><div class="v">Level 3</div><p>Above 75% by M (88.6%), T (82.8%), U (81.2%), P (80.0%) and O (78.6%).</p></div>
       <div class="card"><div class="k">S &middot; steady months</div><div class="v">Reached</div><p>Level 1 by M (10 / 12 / 9 months) and O (9 / 10 / 8).</p></div>
-      <div class="card"><div class="k">GM &middot; monthly profit</div><div class="v">Not yet</div><p>O has 8 / 10 / 8 months of +5%, but 3, 2 and 3 losing months, the worst about &minus;30%.</p></div>
+      <div class="card"><div class="k">GM &middot; monthly profit</div><div class="v">Not yet</div><p>No model has it in every year. U&rsquo;s 2025 is the one year that meets it (8 months of +5%, no losing month); O has 8 / 10 / 8 months of +5% but up to 3 losing months a year.</p></div>
     </div>
-    <div class="card" style="margin-top:12px"><p style="margin:0">Leaders: <strong>M</strong>, O, P, N, E. Model M is level 1 on three goals; its weak spot is goal 4 and a sensitivity to the exact entry time (buying a few hours later, as O does, cut the profit sharply).</p></div>
+    <div class="card" style="margin-top:12px"><p style="margin:0">Leaders: <strong>M</strong>, U, T, O, P. Model M is level 1 on three goals; its weak spot is goal 4 and a sensitivity to the exact entry time (buying a few hours later, as O does, cut the profit sharply).</p></div>
   </section>
 
   <section id="lessons">
@@ -231,7 +233,7 @@ main code{overflow-wrap:anywhere}
     <div class="grid g2">
       <div class="card"><ol class="steps">
         <li><strong>Walk-forward</strong>: trained on 2020&ndash;2023 in folds (validate on 2021, 2022, 2023), with labels purged so no training example sees the future.</li>
-        <li><strong>Frozen, then run once</strong>: each model is saved with a fingerprint and run a single time on 2024&ndash;2026. All 22 runs are logged; none was re-tuned.</li>
+        <li><strong>Frozen, then run once</strong>: each model is saved with a fingerprint and run a single time on 2024&ndash;2026. All 24 runs are logged; none was re-tuned.</li>
         <li><strong>Leak check</strong>: the test years are cut from the data at load. All 108 features came out identical whether the data ended in December 2023 or June 2025.</li>
       </ol></div>
       <div class="card"><ol class="steps">
@@ -245,7 +247,7 @@ main code{overflow-wrap:anywhere}
   <section id="next">
     <h2>What happens next</h2>
     <div class="grid g2">
-      <div class="card"><h3>Forward test</h3><p>Models M, O and L and one combination were frozen on November 23, 2026. Only trades opened after November 20, 2026 are scored, with no change to the models. This is the only clean evidence left, since the test years have been used 22 times.</p></div>
+      <div class="card"><h3>Forward test</h3><p>Models M, O and L and one combination were frozen on November 23, 2026. Only trades opened after November 20, 2026 are scored, with no change to the models. This is the only clean evidence left, since the test years have been used 24 times.</p></div>
       <div class="card"><h3>Still to try</h3><p>The pre-trained time-series models (TimesFM, Chronos, Moirai, Lag-Llama) and TabPFN, once their weights are downloaded; a campaign built around the Kalman lag-to-oil signal; and trading several stocks in one account. Goal 4 as written conflicts with 15% stops, so reaching it may need a change to the goal or the risk rule (the owner&rsquo;s decision).</p></div>
     </div>
     <p style="margin-top:14px;font-size:14px;color:var(--muted)">Full detail: <a href="project-03-research.html">research record</a> &middot; <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/08_ML_and_Method_Development_Lessons.md">ML and method lessons</a> &middot; <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/07_Goals_and_Targets.md">goals and scorecard</a> &middot; <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader">project repository</a>. Price data is kept locally and not published.</p>
@@ -262,7 +264,7 @@ main code{overflow-wrap:anywhere}
 <script src="../charts.js"></script>
 <script>
 (function(){
-var D=[["V7.1",0.02],["Rule OR",0.02],["Donchian",-0.05],["A",-0.70],["B",0.99],["C",0.64],["D",0.52],["E",1.41],["F",0.43],["G",0.81],["H",0.85],["I",0.59],["J",2.24],["K",0.02],["L",1.05],["M",1.85],["N",0.74],["O",0.23],["P",-0.21]];
+var D=[["V7.1",0.02],["Rule OR",0.02],["Donchian",-0.05],["A",-0.70],["B",0.99],["C",0.64],["D",0.52],["E",1.41],["F",0.43],["G",0.81],["H",0.85],["I",0.59],["J",2.24],["K",0.02],["L",1.05],["M",1.85],["N",0.74],["O",0.23],["P",-0.21],["T",1.48],["U",1.56]];
 function pct(v){return (v<0?'−':'')+Math.abs(v).toFixed(2)+'%';}
 function draw(){var h=document.getElementById('allchart');if(!h||!window.barChart)return;
  barChart(h,D.map(function(d){return{label:d[0],value:d[1],tip:d[0]+': '+(d[1]>=0?'+':'')+pct(d[1])+' per trade'}}),{height:260,rotate:window.innerWidth<600,fmt:pct});}
