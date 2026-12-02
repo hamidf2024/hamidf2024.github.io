@@ -886,6 +886,34 @@ main code{overflow-wrap:anywhere}
     </div>
   </section>
 
+  <section id="stage25b">
+    <h2>Stage 25b &mdash; three open tests, then runs 29&ndash;31 on 2024&ndash;2026</h2>
+    <p style="color:var(--muted);margin:-6px 0 14px">Added 2026-12-02. The owner asked to finish three tests before Stage 26 and then to test them on the unseen years. None passed the training-years test; each was run once at the owner&rsquo;s request and logged as such. The test years have now been used 31 times.</p>
+    <div class="card" style="border-left:4px solid var(--accent)">
+      <div class="eyebrow" style="margin-bottom:8px">Result</div>
+      <p style="font-family:var(--serif);font-size:20px;line-height:1.45;margin:0"><strong>The volatility-sized target did not hold up: on 2024&ndash;2026 it made +1.29% a trade, a little below model Z&rsquo;s +1.38%.</strong> Capping open risk made months shallower but kept the profit small. Volatility-sized stakes gave the best chance yet of a passing test year (0.40), but broke the 15% loss limit.</p>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3 style="margin-top:0">On the unseen years (2024 / 2025 / 2026)</h3>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Run</th><th>Model</th><th class="num">Trades</th><th class="num">Profit / trade</th><th class="num">Win rate</th><th class="num">Steady months</th><th class="num">Months of +5%</th><th class="num">Losing months (worst)</th><th class="num">P(year passes all four)</th></tr></thead>
+        <tbody>
+          <tr><td>27</td><td>Z. Regime-age campaign (reference)</td><td class="num">54</td><td class="num">+1.38%</td><td class="num">90.7%</td><td class="num">7 / 8 / 9</td><td class="num">7 / 8 / 9</td><td class="num">1 / 2 / 0 (&minus;31.6%)</td><td class="num">0.35</td></tr>
+          <tr><td>29</td><td><strong>AB. Volatility-sized target</strong></td><td class="num">54</td><td class="num">+1.29%</td><td class="num">90.7%</td><td class="num">7 / 8 / 9</td><td class="num">7 / 6 / 9</td><td class="num">1 / 2 / 0 (&minus;31.6%)</td><td class="num">0.28</td></tr>
+          <tr><td>30</td><td><strong>AC. Capped many-trade engine</strong></td><td class="num">81</td><td class="num">+0.73%</td><td class="num">63.0%</td><td class="num">4 / 4 / 4</td><td class="num">4 / 2 / 4</td><td class="num">2 / 2 / 3 (&minus;12.1%)</td><td class="num">0.00</td></tr>
+          <tr><td>31</td><td><strong>AD. Volatility-sized stakes</strong></td><td class="num">54</td><td class="num">+1.18% per $1,000</td><td class="num">90.7%</td><td class="num">7 / 8 / 9</td><td class="num">7 / 8 / 9</td><td class="num">1 / 2 / 0 (&minus;36%)</td><td class="num"><strong>0.40</strong></td></tr>
+        </tbody>
+      </table></div>
+      <ul style="margin-bottom:0;font-size:14.5px">
+        <li><strong>AB</strong> is model Z with the target set to 1.25 &times; CNQ&rsquo;s 20-day average daily range (about 3.5%). It looked best on the training years (+2.62%), but its neighbours were much weaker (1.125&times;: chance of a passing year 0.39; 1.375&times;: 0.28), it reached level 1 in only 4 of 18 stock-years on the six oil stocks, and it failed the shifted-entry check. On new data it did slightly worse than the fixed +3% target. Ranked 3rd of 37; its 2026 met goal 4.</li>
+        <li><strong>AC</strong> buys on strong days with open stops capped at 10%, a +5% monthly lock, and no trade that could take the month below &minus;10%. The worst months were &minus;3% to &minus;12% (Stage 24&rsquo;s engine had &minus;21% to &minus;33%), but it made +0.73% a trade with 63% winners. Keeps the 5% limit by design; ranked 13th.</li>
+        <li><strong>AD</strong> is AB with each stake scaled to volatility ($1,000 &times; the past year&rsquo;s median range &divide; today&rsquo;s range, 0.5 to 2 times), scored per $1,000 of stake. It had the best chance of a passing test year so far, because 2025 had 8 months of +5%. But calm-month stakes of up to $2,000 made its worst trade &minus;18.9% of $1,000, so it breaks the 15% limit and is scored but not ranked.</li>
+        <li><strong>Fair-test checks:</strong> all three settings were fixed by a rule set in advance and reproduced their training results exactly. All 108 inputs, the 20-day range and the regime filter were identical on 2020&ndash;2023 with or without the test years (no leak). A re-run gave identical results, and a further run is refused by the code.</li>
+      </ul>
+      <p style="margin-bottom:0;font-size:14.5px">Full write-up: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/23_Stage25b_Checks_and_Runs_29_31.md">docs/23</a>.</p>
+    </div>
+  </section>
+
   <section id="roadmap">
     <h2>Status &amp; roadmap</h2>
     <div class="card">
