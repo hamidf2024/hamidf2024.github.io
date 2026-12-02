@@ -55,12 +55,12 @@ main code{overflow-wrap:anywhere}
     <h1>The CNQ research phase on one page</h1>
     <p class="lede">What was tried, what worked, what did not, and where the four goals stand. The project went from hand-drawn chart zones to machine learning, transformers and physics-based models, always trained on 2020&ndash;2023 and tested once on 2024&ndash;2026. The full stage-by-stage detail is in the <a href="project-03-research.html">research record</a>.</p>
     <p style="margin-top:14px"><a class="tag" href="project-03.html" style="text-decoration:none">&larr; Scoreboard</a> <a class="tag" href="project-03-research.html" style="text-decoration:none">Research record &rarr;</a> <span class="tag muted">Aug 19 &ndash; Dec 2, 2026</span> <span class="tag muted">Updated Dec 2, 2026</span></p>
-    <nav class="toc" aria-label="On this page"><a href="#short">In short</a><a href="#stages">Stages</a><a href="#methods">Methods tested</a><a href="#mlstages">Machine learning</a><a href="#ml">ML compared</a><a href="#stage15">Stage 15</a><a href="#goals">Goals today</a><a href="#lessons">What was learned</a><a href="#fair">Fair test</a><a href="#next">Next</a></nav>
+    <nav class="toc" aria-label="On this page"><a href="#short">In short</a><a href="#stages">Stages</a><a href="#methods">Methods tested</a><a href="#mlstages">Machine learning</a><a href="#ml">ML compared</a><a href="#stage15">Stage 15</a><a href="#stage20">Stage 20</a><a href="#goals">Goals today</a><a href="#lessons">What was learned</a><a href="#fair">Fair test</a><a href="#next">Next</a></nav>
   </section>
 
   <section id="short">
     <div class="statstrip">
-      <div class="primary"><div class="k">Models scored</div><div class="v">31</div><div class="s">from 17 research stages</div></div>
+      <div class="primary"><div class="k">Models scored</div><div class="v">31</div><div class="s">from 18 research stages</div></div>
       <div><div class="k">Best profit / trade</div><div class="v">+1.85%</div><div class="s">model M, inside the 15% loss limit</div></div>
       <div><div class="k">Best win rate</div><div class="v">88.6%</div><div class="s">models J and M</div></div>
       <div><div class="k">Runs on test years</div><div class="v">25</div><div class="s">each logged, none re-tuned</div></div>
@@ -68,7 +68,7 @@ main code{overflow-wrap:anywhere}
     </div>
     <div class="card" style="border-left:4px solid var(--accent);margin-top:16px">
       <div class="eyebrow" style="margin-bottom:8px">In short</div>
-      <p style="font-family:var(--serif);font-size:19px;line-height:1.5;margin:0">Same-day zone trading on CNQ has a real but tiny edge (about 0.02% a trade) that trading costs erase. Holding for days, adding peer oil stocks and selling at a profit target moved the best model to +1.85% a trade with an 88.6% win rate and steady months: level 1 on three of the four goals. The fourth goal, eight months of +5% with no more than two losing months (each no worse than &minus;10% since December 2, 2026), has not been reached, and tests on the training years suggest a one-stock strategy cannot meet both halves at once. Stage 15 tried nine more methods from the research list; none passed the test for a run on 2024&ndash;2026, and the two closest, run anyway, reached level 1 on profit and win rate but not on steady months.</p>
+      <p style="font-family:var(--serif);font-size:19px;line-height:1.5;margin:0">Same-day zone trading on CNQ has a real but tiny edge (about 0.02% a trade) that trading costs erase. Holding for days, adding peer oil stocks and selling at a profit target moved the best model to +1.85% a trade with an 88.6% win rate and steady months: level 1 on three of the four goals. The fourth goal, eight months of +5% with no more than two losing months (each no worse than &minus;10% since December 2, 2026), has not been reached, and tests on the training years suggest a one-stock strategy cannot meet both halves at once. Stage 15 tried nine more methods from the research list; none passed the test for a run on 2024&ndash;2026, and the two closest, run anyway, reached level 1 on profit and win rate but not on steady months. Stage 20 tried fourteen more (deep sequence models, reinforcement learning, chart-picture CNNs, symbolic regression, Gaussian processes, bandits, change points, synthetic data, order flow) and tested whether more data helps: it did not, on the data at hand; no method passed.</p>
     </div>
   </section>
 
@@ -91,6 +91,7 @@ main code{overflow-wrap:anywhere}
     <li><div class="when"><b>Stage 16</b>Dec 2, 2026</div><div><h3>A new model from the lessons: CNQ against its sector</h3><p>Model V buys CNQ and sells short the sector fund XLE when CNQ has fallen behind it, so the sector swing that caused the &minus;30% months cancels; 2&ndash;3% targets and stops on the hedged result.</p><p class="out"><span class="tag good">First</span> losing months stayed within &minus;3% in every training year. <span class="tag bad">But</span> it traded in only half the months and failed on the peer stocks. Run anyway (run 25): +0.50% a trade, 61.8% winners, worst month &minus;8.8% instead of &minus;30%, but 3&ndash;4 losing months a year.</p></div></li>
       <li><div class="when"><b>Stage 17</b>Dec 2, 2026</div><div><h3>Three engines and a hedge switch</h3><p>Model W averages three engines built on different information (CNQ against oil, against its sector, and the month-ahead forecast) and hedges with XLE only when the forecast expects a weak sector.</p><p class="out"><span class="tag warn">Helped</span> the ensemble and the switch raised profit per trade. <span class="tag bad">None</span> of 48 settings passed: losing months to &minus;40%; not run.</p></div></li>
       <li><div class="when"><b>Stage 19</b>Dec 2, 2026</div><div><h3>A basket of six oil stocks in one account</h3><p>CNQ, SU, CVE, IMO, XOM and CVX, each on its own signals, scored as one account against the goals.</p><p class="out"><span class="tag bad">Not helpful</span> more trades but not independent ones: losing months got deeper (typical worst &minus;40%) because the stocks stop out together.</p></div></li>
+      <li><div class="when"><b>Stage 20</b>Dec 2, 2026</div><div><h3>Does more data help? And fourteen more methods</h3><p>A learning curve on the existing data, then LSTM, TCN, N-BEATS, N-HiTS, PatchTST and a temporal fusion transformer; a reinforcement-learning agent rewarded on the goals; CNNs on chart pictures (daily and 5-minute); symbolic regression, Gaussian processes, bandits, change-point detection, synthetic data and order-flow estimates.</p><p class="out"><span class="tag bad">More data</span> no steady gain from longer history; adding other stocks&rsquo; rows made CNQ&rsquo;s forecast worse. <span class="tag warn">Closest yet</span> an LSTM and a change-point filter met all four goals in two of three training years. <span class="tag bad">None</span> passed; not run.</p></div></li>
     </ul></div>
   </section>
 
@@ -110,17 +111,22 @@ main code{overflow-wrap:anywhere}
         <li>Peer-Fusion GBM trained on six oil stocks at once (E, L and the campaigns built on it)</li>
         <li>Macro-fusion GBM with 51 market features (Stage 14, model R)</li>
         <li>Ridge (linear) model, ensembles and meta-labelling gates (D, G)</li>
+        <li>Symbolic regression by genetic programming, Gaussian processes, Hedge weights and a Thompson-sampling bandit over signals (Stage 20)</li>
       </ul></div>
       <div class="card mcard"><div class="k">Deep learning</div><h3>Transformers</h3><ul>
         <li>PatchTST-style encoder, self-trained on CNQ&rsquo;s own 5-minute bars by filling in masked patches, then a linear probe (C)</li>
         <li>Cross-asset transformer that reads CNQ, peers and oil together, inside ensemble G</li>
         <li>Pattern recognition from the 11 screenshots was ruled out: far too few images to train any network</li>
+        <li>LSTM, TCN, N-BEATS, N-HiTS, PatchTST and a temporal fusion transformer on 60-day sequences (Stage 20)</li>
+        <li>CNNs on chart pictures drawn from the bars: 20-day daily charts and two-day 5-minute charts (Stage 20)</li>
+        <li>Reinforcement learning (PPO) with a reward built from the four goals (Stage 20)</li>
       </ul></div>
       <div class="card mcard"><div class="k">Maths, physics, engineering</div><h3>Models of how prices move</h3><ul>
         <li>Kalman filter for an equilibrium price; Ornstein&ndash;Uhlenbeck &ldquo;spring&rdquo; (A, F)</li>
         <li>Hurst exponent, permutation entropy, rough-path signatures, realised volatility and jumps</li>
         <li>First-passage exits: sell at a target small next to the monthly swing (I, J, M, O)</li>
         <li>Optimal-entry timing for a dip (P) and beta hedging against XLE and XOP</li>
+        <li>Bayesian online change-point detection, order-flow and liquidity estimates from bars, synthetic data (TimeGAN-style) (Stage 20)</li>
       </ul></div>
     </div>
   </section>
@@ -150,6 +156,11 @@ main code{overflow-wrap:anywhere}
           <tr><td class="num">15</td><td><strong>Wavelet features</strong></td><td>Trend and swings at six time scales (2 to 64 sessions) for CNQ, oil and the sector</td><td>Training: +2.79%, 92.9% winners. Run anyway on 2024&ndash;2026 (model T): +1.48%, 82.8% winners, steady months 5 / 10 / 7</td></tr>
           <tr><td class="num">15</td><td><strong>Kalman oil beta</strong></td><td>How far CNQ lags oil, with a beta that changes day by day</td><td>Best forecast signal of the project (rank correlation 0.40), weak campaigns; not run</td></tr>
           <tr><td class="num">15</td><td><strong>Hawkes jumps, transfer entropy</strong></td><td>Clustering of big daily moves; information flowing from oil and peers to CNQ</td><td>Little clustering and little flow on daily data; no gain; not run</td></tr>
+          <tr><td class="num">20</td><td><strong>LSTM, TCN, N-BEATS, N-HiTS, PatchTST, TFT</strong></td><td>Deep sequence models reading each stock&rsquo;s last 60 days of 20 daily channels</td><td>No forecast steadier than model R; LSTM (5-session) met all four goals in 2 of 3 training years; none passed; not run</td></tr>
+          <tr><td class="num">20</td><td><strong>Reinforcement learning</strong></td><td>A PPO agent choosing buy / hold / sell each day, rewarded on the goals</td><td>67&ndash;71% winners, about +1% a trade, did not avoid losing months; not run</td></tr>
+          <tr><td class="num">20</td><td><strong>CNN on chart pictures</strong></td><td>Learns from black-and-white chart images: 20 daily bars, or two days of 5-minute bars</td><td>5-minute pictures: no forecast (rank correlation about 0); daily: weak (0.12); not run</td></tr>
+          <tr><td class="num">20</td><td><strong>Symbolic regression, Gaussian process</strong></td><td>Evolved readable formulas; a smooth model with its own uncertainty</td><td>Formulas changed every year; GP forecast 0.20 at 20 sessions but no steadier trades; not run</td></tr>
+          <tr><td class="num">20</td><td><strong>Bandits, change points, synthetic data, order flow</strong></td><td>Switching between signals; trading only in settled price regimes; invented extra data; liquidity and imbalance from bars</td><td>Change-point filter met all four goals in 2 of 3 training years; the others added nothing; none passed; not run</td></tr>
         </tbody>
       </table></div>
     </div>
@@ -206,6 +217,34 @@ main code{overflow-wrap:anywhere}
     </div>
   </section>
 
+  <section id="stage20">
+    <h2>Stage 20: does more data help, and fourteen more methods</h2>
+    <p class="sub">December 2, 2026, training years only (data copies ended December 29, 2023). The same bench and test as Stage 15, with goal 4 at its current &minus;10% floor.</p>
+    <div>
+      <div class="card"><h3>More data: not shown to help</h3><p>Model R&rsquo;s forecaster was trained on the last 6, 12, 18 or 24 months or on all history, then asked to forecast the next year.</p><ul style="margin:8px 0 0;padding-left:18px">
+        <li>Longer history gave no steady gain: the 5-session forecast was best with 12 months.</li>
+        <li>The older rows alone still forecast 2023, so they are not just noise.</li>
+        <li>Training on all six oil stocks instead of CNQ alone (six times the rows) <strong>lowered</strong> CNQ&rsquo;s forecast quality: 0.26 against 0.42 in 2023.</li>
+        <li>The uncertainty is wide (two test years), so nothing here is proven. The download of data back to 2016 was dropped.</li></ul></div>
+      <div class="card" style="margin-top:12px"><h3>Fourteen methods: none passed</h3><div class="table-scroll"><table class="mlt">
+        <thead><tr><th>Method</th><th>Rank correlation, 20 sessions</th><th>Training years with all four goals</th></tr></thead>
+        <tbody>
+          <tr><td>Model R (reference)</td><td class="num">0.17</td><td class="num">1</td></tr>
+          <tr><td><strong>LSTM</strong></td><td class="num">0.12</td><td class="num"><strong>2</strong> (5-session target)</td></tr>
+          <tr><td>TCN / N-HiTS / PatchTST / TFT / N-BEATS</td><td class="num">0.11 / 0.10 / 0.06 / 0.04 / 0.03</td><td class="num">1</td></tr>
+          <tr><td>Reinforcement learning</td><td class="num">&minus;0.10</td><td class="num">0</td></tr>
+          <tr><td>CNN, daily / 5-minute pictures</td><td class="num">0.12 / 0.02</td><td class="num">1</td></tr>
+          <tr><td>Gaussian process / symbolic regression</td><td class="num">0.20 / 0.06</td><td class="num">0 / 1</td></tr>
+          <tr><td>Hedge weights / Thompson bandit</td><td class="num">0.19 / 0.24</td><td class="num">1 / 2*</td></tr>
+          <tr><td><strong>Change-point filter</strong> on model R</td><td class="num">&ndash;</td><td class="num"><strong>2</strong></td></tr>
+          <tr><td>Synthetic data (resampled / TimeGAN)</td><td class="num">0.11 / 0.11</td><td class="num">1 / 0</td></tr>
+          <tr><td>Order flow added to model R</td><td class="num">0.18</td><td class="num">1</td></tr>
+        </tbody></table></div>
+        <p style="font-size:13px;color:var(--muted);margin:8px 0 0">* with almost no profit per trade (+0.09%).</p></div>
+    </div>
+    <div class="card" style="margin-top:12px"><p style="margin:0">The two closest designs are new for this project: each met all four goals in two of the three training years. They are <strong>the LSTM</strong> (+2.01% a trade, 93% winners; 2022 failed on one &minus;30% month) and <strong>model R traded only once the price regime is 20 sessions old</strong> (+2.13%, 94.6% winners; 2021 failed). Both were picked as the best of many settings on the same years, and neither passed the test, so neither was run on 2024&ndash;2026. Still waiting on downloads from the owner&rsquo;s computer: the pre-trained models, news sentiment and analyst actions (from headlines), and option-market volatility. Full write-up: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/18_Stage20_Second_Research_List.md">docs/18</a>.</p></div>
+  </section>
+
   <section id="goals">
     <h2>Where the four goals stand</h2>
     <p class="sub">Level 1 of each goal, scored on 2024&ndash;2026 inside the 15% loss limit.</p>
@@ -230,6 +269,7 @@ main code{overflow-wrap:anywhere}
       <li><b>Goal 4 has two halves that conflict.</b><span>Eight months of +5% needs large monthly totals; at most two small losing months (3%, now 10%) needs small swings. Hedging out the sector halves the swings and most of the profit too.</span></li>
       <li><b>Hedge what you are not betting on.</b><span>Model V bet on the gap between CNQ and its sector and hedged the sector: for the first time every training year kept its losing months within &minus;3%. What it lacked was frequency: goal 4 needs a monthly total averaging about +7.6% with a spread under 5.1%, about five times what any tested model reaches.</span></li>
       <li><b>The limit is the number of independent bets.</b><span>By a standard result of portfolio theory, steadiness grows with forecast quality times the square root of the number of independent bets. Goal 4 needs about 170 a year at the best forecast quality found; one stock held for weeks offers 12&ndash;25. That is why every design since Stage 13 has broken goal 4.</span></li>
+      <li><b>More data is not automatically better.</b><span>On the data at hand, longer history gave no steady gain and pooling other stocks diluted CNQ&rsquo;s pattern. Invented (synthetic) data did not help either. Deep networks, reinforcement learning and chart-picture CNNs did not beat a simple tree model.</span></li>
       <li><b>The size of a losing month is the barrier.</b><span>The best Stage 15 settings had only 0&ndash;2 losing months a year, within the rule, but each lost about 30% when both buys were stopped. A hard monthly loss cap fixed the size and removed the profit.</span></li>
     </ol></div>
   </section>
@@ -254,7 +294,7 @@ main code{overflow-wrap:anywhere}
     <h2>What happens next</h2>
     <div class="grid g2">
       <div class="card"><h3>Forward test</h3><p>Models M, O and L and one combination were frozen on November 23, 2026. Only trades opened after November 20, 2026 are scored, with no change to the models. This is the only clean evidence left, since the test years have been used 25 times.</p></div>
-      <div class="card"><h3>Still to try</h3><p>The pre-trained time-series models (TimesFM, Chronos, Moirai, Lag-Llama) and TabPFN, once their weights are downloaded; a campaign built around the Kalman lag-to-oil signal; and trading several stocks in one account. Goal 4 as written conflicts with 15% stops, so reaching it may need a change to the goal or the risk rule (the owner&rsquo;s decision).</p></div>
+      <div class="card"><h3>Still to try</h3><p>The pre-trained time-series models (TimesFM, Chronos, Moirai, Lag-Llama) and TabPFN, news sentiment (FinBERT), analyst actions and option-market volatility, once the owner has run the two download scripts on his computer. Goal 4 as written conflicts with 15% stops, so reaching it may need a change to the goal or the risk rule (the owner&rsquo;s decision).</p></div>
     </div>
     <p style="margin-top:14px;font-size:14px;color:var(--muted)">Full detail: <a href="project-03-research.html">research record</a> &middot; <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/08_ML_and_Method_Development_Lessons.md">ML and method lessons</a> &middot; <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/07_Goals_and_Targets.md">goals and scorecard</a> &middot; <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader">project repository</a>. Price data is kept locally and not published.</p>
   </section>

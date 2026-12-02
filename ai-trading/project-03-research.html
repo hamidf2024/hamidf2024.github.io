@@ -31,7 +31,7 @@ main code{overflow-wrap:anywhere}
     <h1>How each CNQ model was built and tested</h1>
     <p class="lede">The stage-by-stage record behind the <a href="project-03.html">Project 3 scoreboard</a>: the zone rules V1 to V7.1, the root-cause audits, the machine-learning experiments, walk-forward training, the Stage 11 and Stage 12 swing models, and the Stage 13 peer-and-oil models E to Q. Dollar columns assume $1,000 invested per trade.</p>
     <p style="margin-top:14px"><a class="tag" href="project-03.html" style="text-decoration:none">&larr; Scoreboard: all models against the goals</a> <a class="tag" href="project-03-research-phase.html" style="text-decoration:none">Research phase summary &rarr;</a> <span class="tag muted">Started Aug 19, 2026</span> <span class="tag muted">Last updated Dec 2, 2026</span></p>
-    <nav class="toc" aria-label="On this page"><a href="project-03-research-phase.html"><strong>Summary</strong></a><a href="#method">Method</a><a href="#versions">Versions V1&ndash;V7.1</a><a href="#rootcause">Root cause</a><a href="#mlexperiment">ML experiment</a><a href="#fullhistory">Full-history validation</a><a href="#cost">Trading costs</a><a href="#stage10">Walk-forward test</a><a href="#benchmark">Benchmark</a><a href="#goals">Earlier target</a><a href="#stage11">Stage 11</a><a href="#stage12">Stage 12</a><a href="#stage13">Stage 13</a><a href="#stage13b">Models K to Q</a><a href="#stage14">Stage 14</a><a href="#goal4">Goal 4 tightened</a><a href="#stage15">Stage 15</a><a href="#stage16">Stage 16</a><a href="#stage17">Stage 17</a><a href="#stage19">Basket</a><a href="#roadmap">Roadmap</a><a href="#disclosure">Disclosures</a></nav>
+    <nav class="toc" aria-label="On this page"><a href="project-03-research-phase.html"><strong>Summary</strong></a><a href="#method">Method</a><a href="#versions">Versions V1&ndash;V7.1</a><a href="#rootcause">Root cause</a><a href="#mlexperiment">ML experiment</a><a href="#fullhistory">Full-history validation</a><a href="#cost">Trading costs</a><a href="#stage10">Walk-forward test</a><a href="#benchmark">Benchmark</a><a href="#goals">Earlier target</a><a href="#stage11">Stage 11</a><a href="#stage12">Stage 12</a><a href="#stage13">Stage 13</a><a href="#stage13b">Models K to Q</a><a href="#stage14">Stage 14</a><a href="#goal4">Goal 4 tightened</a><a href="#stage15">Stage 15</a><a href="#stage16">Stage 16</a><a href="#stage17">Stage 17</a><a href="#stage19">Basket</a><a href="#stage20">Stage 20</a><a href="#roadmap">Roadmap</a><a href="#disclosure">Disclosures</a></nav>
   </section>
 
   <section id="findings">
@@ -736,6 +736,48 @@ main code{overflow-wrap:anywhere}
         </tbody>
       </table></div>
       <p style="margin-bottom:0;font-size:14.5px">Goal 4 (with losing months down to &minus;10%) needs a ratio of roughly 1.3. More stocks help only when their bets are independent; oil producers share the oil price and the sector, so a basket of them adds trades but not independent outcomes. Full write-up: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/17_Stage19_Basket_Check.md">docs/17_Stage19_Basket_Check.md</a>.</p>
+    </div>
+  </section>
+
+  <section id="stage20">
+    <h2>Stage 20 &mdash; does more data help? And the second research list</h2>
+    <p style="color:var(--muted);margin:-6px 0 14px">Added 2026-12-02. The owner doubted that more data helps (&ldquo;only add more noise&rdquo;) and asked for proof on the data already held, then for fourteen more methods one by one. Training years only (data copies cut at 2023-12-29); the Stage 15 bench and test, with goal 4 at its current &minus;10% floor.</p>
+    <div class="card" style="border-left:4px solid var(--accent)">
+      <div class="eyebrow" style="margin-bottom:8px">Result</div>
+      <p style="font-family:var(--serif);font-size:20px;line-height:1.45;margin:0"><strong>More data could not be shown to help, and none of the fourteen methods passed.</strong> Two came closer than any earlier design: they met all four goals in two of the three training years. Nothing was run on 2024&ndash;2026 (still 25 runs).</p>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3 style="margin-top:0">1. More data (model R&rsquo;s forecaster, rank correlation with CNQ&rsquo;s return)</h3>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Test (forecasting 2023)</th><th class="num">20 sessions</th><th class="num">5 sessions</th></tr></thead>
+        <tbody>
+          <tr><td>Train on the last 6 / 12 / 18 / 24 months / all</td><td class="num">0.03 / 0.14 / 0.19 / 0.19 / 0.26</td><td class="num">0.25 / 0.36 / 0.19 / 0.21 / 0.30</td></tr>
+          <tr><td>Recent 12 months only / older rows only / both</td><td class="num">0.14 / 0.24 / 0.26</td><td class="num">0.36 / 0.29 / 0.30</td></tr>
+          <tr><td>CNQ&rsquo;s rows only / all six stocks pooled</td><td class="num">0.42 / 0.26</td><td class="num">0.38 / 0.30</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-bottom:0;font-size:14.5px">No steady gain from longer history; older rows still carry skill on their own; pooling other stocks diluted CNQ&rsquo;s pattern. Forecasting 2022 showed no pattern at all. The 90% intervals overlap everywhere, so none of this is proven. The download back to 2016 was dropped.</p>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3 style="margin-top:0">2. Fourteen methods</h3>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Method</th><th class="num">Rank corr. (20 sessions)</th><th class="num">Training years, all four goals</th><th>Closest setting</th></tr></thead>
+        <tbody>
+          <tr><td>Model R (reference)</td><td class="num">0.17</td><td class="num">1</td><td>+1.58%, 91.7% winners</td></tr>
+          <tr><td><strong>LSTM</strong></td><td class="num">0.12</td><td class="num"><strong>2</strong></td><td>5-session target: +2.01%, 93.1%, steady months 9 / 9 / 7, worst months +6 / &minus;30 / +1%</td></tr>
+          <tr><td>TCN, N-BEATS, N-HiTS, PatchTST, temporal fusion transformer</td><td class="num">0.03&ndash;0.11</td><td class="num">1</td><td>Up to +2.51% a trade, but a &minus;30% month in two years</td></tr>
+          <tr><td>Reinforcement learning (PPO, goals reward)</td><td class="num">&minus;0.10</td><td class="num">0</td><td>Own trades: about +1%, 67&ndash;71% winners, at most 7 steady months</td></tr>
+          <tr><td>CNN on daily chart pictures</td><td class="num">0.12</td><td class="num">1</td><td>&ndash;</td></tr>
+          <tr><td>CNN on 5-minute chart pictures</td><td class="num">0.02</td><td class="num">1</td><td>No forecast in the pictures</td></tr>
+          <tr><td>Symbolic regression</td><td class="num">0.06</td><td class="num">1</td><td>Formula changed every year</td></tr>
+          <tr><td>Gaussian process</td><td class="num">0.20</td><td class="num">0</td><td>&ndash;</td></tr>
+          <tr><td>Hedge weights / Thompson-sampling bandit</td><td class="num">0.19 / 0.24</td><td class="num">1 / 2</td><td>The bandit&rsquo;s two years came with +0.09% a trade</td></tr>
+          <tr><td><strong>Change-point filter on model R</strong> (regime &ge; 20 sessions)</td><td class="num">&ndash;</td><td class="num"><strong>2</strong></td><td>+2.13%, 94.6%, steady months 7 / 9 / 10, worst months &minus;30 / +6 / +6%</td></tr>
+          <tr><td>Synthetic data (resampled, TimeGAN-style)</td><td class="num">0.11</td><td class="num">1 / 0</td><td>No gain over real data only</td></tr>
+          <tr><td>Order flow and liquidity from bars, added to R</td><td class="num">0.18</td><td class="num">1</td><td>IC 0.166 &rarr; 0.182</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-bottom:0;font-size:14.5px">The failure is the same as before: a month in which the monthly campaign&rsquo;s two buys both hit the 15% stop loses about 30%, far below the &minus;10% floor. The two closest were chosen among many settings and methods on the same years, so their real chance is lower than &ldquo;two of three years&rdquo; suggests. <strong>Waiting on the owner:</strong> the pre-trained models and FinBERT (<code>src/stage15_download_pretrained.py</code>), and news, analyst actions and option-market volatility (<code>src/stage20_download_new_info.py</code>); Claude&rsquo;s sessions cannot reach those sites. Full write-up: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/18_Stage20_Second_Research_List.md">docs/18_Stage20_Second_Research_List.md</a>.</p>
     </div>
   </section>
 
