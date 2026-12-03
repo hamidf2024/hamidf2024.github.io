@@ -97,7 +97,7 @@ main code{overflow-wrap:anywhere}
     <div class="eyebrow">Project 3 &middot; Research phase summary</div>
     <h1>The CNQ research phase on one page</h1>
     <p class="lede">What was tried, what worked, what did not, and where the four goals stand. The research went from the owner&rsquo;s hand-drawn chart zones to machine learning, deep learning, physics-based models, a strict validation layer, a field-by-field loop of new designs and a push with reinforcement learning. Every model was trained on 2020&ndash;2023; 2024&ndash;2026 was kept for one logged test run per model. The full stage-by-stage detail is in the <a href="project-03-research.html">research record</a>.</p>
-    <p style="margin-top:14px"><a class="tag" href="project-03.html" style="text-decoration:none">&larr; Scoreboard</a> <a class="tag" href="project-03-research.html" style="text-decoration:none">Research record &rarr;</a> <span class="tag muted">Aug 19 &ndash; Dec 3, 2026</span> <span class="tag muted">Updated Dec 3, 2026</span></p>
+    <p style="margin-top:14px"><a class="tag" href="project-03.html" style="text-decoration:none">&larr; Scoreboard</a> <a class="tag" href="project-03-research.html" style="text-decoration:none">Research record &rarr;</a> <span class="tag muted">Aug 19 &ndash; Dec 3, 2026</span> <span class="tag muted">Updated Dec 3, 2026 (runs 37&ndash;39)</span></p>
     <nav class="toc2" aria-label="On this page">
       <div><div class="k">1 &middot; Overview</div><a href="#short">In short</a><a href="#phases">The six phases</a></div>
       <div><div class="k">2 &middot; The journey</div><a href="#timeline">Stage by stage</a><a href="#loop">New-model loop (AH&ndash;BJ)</a><a href="#rl">Reinforcement learning (BK&ndash;BX)</a></div>
@@ -112,18 +112,18 @@ main code{overflow-wrap:anywhere}
   <section id="short">
     <h2>In short</h2>
     <div class="statstrip">
-      <div class="primary"><div class="k">Models scored on 2024&ndash;2026</div><div class="v">42</div><div class="s">from 35 stages and the loop; <a href="#methods">95 designs and methods</a> tried in all (32 new)</div></div>
+      <div class="primary"><div class="k">Models scored on 2024&ndash;2026</div><div class="v">45</div><div class="s">from 35 stages, the loop and the RL phase; <a href="#methods">95 designs and methods</a> tried in all (32 new)</div></div>
       <div><div class="k">Best profit / trade</div><div class="v">+1.85%</div><div class="s">model M, inside the 15% loss limit</div></div>
-      <div><div class="k">Best win rate</div><div class="v">90.7%</div><div class="s">model Z, inside the 15% loss limit</div></div>
-      <div><div class="k">Runs on test years</div><div class="v">36</div><div class="s">each logged, none re-tuned</div></div>
+      <div><div class="k">Best win rate</div><div class="v">91.7%</div><div class="s">model BM (reinforcement learning), inside the 15% loss limit</div></div>
+      <div><div class="k">Runs on test years</div><div class="v">39</div><div class="s">each logged, none re-tuned</div></div>
       <div><div class="k">All four goals</div><div class="v sm">Not yet</div><div class="s">three of four by models M and AQ; goal 4 one year at a time only</div></div>
     </div>
     <div class="card callout" style="margin-top:16px">
       <div class="eyebrow" style="margin-bottom:8px">The answer so far</div>
-      <p style="font-family:var(--serif);font-size:19px;line-height:1.5;margin:0">Same-day zone trading on CNQ has a real but tiny edge (about 0.02% a trade) that trading costs erase. Holding for days, adding peer oil stocks and selling at a profit target lifted the best model (M) to +1.85% a trade with 88.6% winners and steady months: level 1 on three of the four goals. The CNQ + refiners basket (AQ) later reached the same three. The fourth goal (eight months of +5% a year, at most two losing months, each no worse than &minus;10%) has been met only one year at a time: U&rsquo;s 2025, and the 2026 of Z, AB, AE and AG.</p>
+      <p style="font-family:var(--serif);font-size:19px;line-height:1.5;margin:0">Same-day zone trading on CNQ has a real but tiny edge (about 0.02% a trade) that trading costs erase. Holding for days, adding peer oil stocks and selling at a profit target lifted the best model (M) to +1.85% a trade with 88.6% winners and steady months: level 1 on three of the four goals. The CNQ + refiners basket (AQ) later reached the same three. The fourth goal (eight months of +5% a year, at most two losing months, each no worse than &minus;10%) has been met only one year at a time: U&rsquo;s 2025, and the 2026 of Z, AB, AE, AG, BM and BW. The reinforcement-learning model BM, tested on the unseen years at the owner&rsquo;s request, now ranks first overall: +1.72% a trade, 91.7% winners, and the best chance of a passing test year so far (0.40).</p>
       <div class="m2" style="margin-top:14px">
         <div><b>Why goal 4 is so hard.</b> <span style="color:var(--muted);font-size:14.5px">One stock gives about two good trades a month, and they move together with oil. A month needs several winners to reach +5%, yet one 15% stop alone breaks the &minus;10% floor. Every way of holding the floor so far either traded less or sold dips that would have recovered (models AI, AS, AT, BA, BC), and 18 reinforcement-learning methods found the same trade-off: by the second session after a signal, the one crash month looked like the dips that recovered.</span></div>
-        <div><b>How sure we can be.</b> <span style="color:var(--muted);font-size:14.5px">After about 20,000 configurations (plus 512 in the new-model loop), no result can yet be told apart from luck (Stage 22). The test years have been used 36 times, so they can no longer confirm anything new. Twelve frozen models are in a pre-registered forward test from November 23, 2026: the only clean evidence left.</span></div>
+        <div><b>How sure we can be.</b> <span style="color:var(--muted);font-size:14.5px">After about 20,000 configurations (plus 512 in the new-model loop), no result can yet be told apart from luck (Stage 22). The test years have been used 39 times, so they can no longer confirm anything new. Twelve frozen models are in a pre-registered forward test from November 23, 2026: the only clean evidence left.</span></div>
       </div>
     </div>
   </section>
@@ -137,7 +137,7 @@ main code{overflow-wrap:anywhere}
       <div class="card"><div class="n">Phase 3 &middot; Stages 15&ndash;21</div><h3>Sweep of methods for goal 4</h3><p>Conformal, wavelets, meta-labels, hedges, ensembles, deep learning, RL, change points.</p><p class="out"><span class="tag warn">Closest</span> Z: 90.7% winners, 2026 meets goal 4. None passed.</p><a class="more" href="#ph3">Stages &darr;</a></div>
       <div class="card"><div class="n">Phase 4 &middot; Stages 22&ndash;35</div><h3>Validation and the literature plan</h3><p>Luck-adjusted tests, forward test, then every remaining idea from a literature review.</p><p class="out"><span class="tag bad">Luck can explain it</span> no model passed; 12 frozen for the forward test.</p><a class="more" href="#ph4">Stages &darr;</a></div>
       <div class="card"><div class="n">Phase 5 &middot; Stages 36&ndash;66</div><h3>New-model loop, wider scope</h3><p>31 designs AH&ndash;BJ, field by field; CNQ plus refiners or non-oil funds; runs 35 and 36.</p><p class="out"><span class="tag warn">Floor or profit</span> AW reached 0.82 on training years; the floor always cost the +5% months.</p><a class="more" href="#loop">Models &darr;</a></div>
-      <div class="card"><div class="n">Phase 6 &middot; Stages 67&ndash;73</div><h3>Reinforcement learning</h3><p>Bandits, optimal stopping, constrained, distributional and safe RL; two literature reviews; models BK&ndash;BX.</p><p class="out"><span class="tag warn">Best RL</span> BM 0.62 beat Z (0.56), but no learner protected July 2021 without losing the +5% months.</p><a class="more" href="#rl">Models &darr;</a></div>
+      <div class="card"><div class="n">Phase 6 &middot; Stages 67&ndash;73</div><h3>Reinforcement learning</h3><p>Bandits, optimal stopping, constrained, distributional and safe RL; two literature reviews; models BK&ndash;BX.</p><p class="out"><span class="tag good">Best on test years</span> BM: +1.72%, 91.7% winners, rank 1 of 45 (runs 37&ndash;39). <span class="tag warn">But</span> May 2024 still broke the floor.</p><a class="more" href="#rl">Models &darr;</a></div>
     </div>
   </section>
 
@@ -267,6 +267,7 @@ main code{overflow-wrap:anywhere}
         <tr><td>BV<span class="st">Stage 73</span><span class="og known">Known</span></td><td>RL: conformal</td><td>CONFORMAL-DIAL: an aggressiveness dial from one stake up to the ladder, moved by conformal decision theory</td><td><strong>Every month within &minus;10%</strong> in all 8 settings; the dial stayed near one stake: 0&ndash;4 months of +5% (0.013)</td></tr>
         <tr><td>BW<span class="st">Stage 73</span><span class="og known">Known</span></td><td>RL: outcome-conditioned</td><td>ESPER-CLONE: choose the stake mode from cluster-average outcomes of similar past signals, then clone the choice</td><td><strong>0.60</strong>, close to BM; chose the same mode in July 2021 as in its winning months (&minus;20%)</td></tr>
         <tr><td>BX<span class="st">Stage 73</span><span class="og known">Known</span></td><td>RL: in-context</td><td>DPT-YEAR: a policy meta-trained on simulated years that reads the year so far and picks the month&rsquo;s profile</td><td>Skipped almost all of 2021 (1 month of +5%), matched Z in 2022&ndash;23 (0.47)</td></tr>
+        <tr class="run"><td>Runs 37&ndash;39<span class="st">Stage 74</span></td><td>Test years</td><td>The three best RL models by training chance of a passing year (BM 0.62, BW 0.60, BT2 0.59) run once each on 2024&ndash;2026 at the owner&rsquo;s request (gate not passed); the online learners kept learning only from finished trades</td><td><strong>BM (run 37): 72 trades, +1.72%, 91.7% winners, months of +5% 7 / 8 / 9, 2026 meets goal 4; rank 1 of 45</strong>, chance of a passing test year 0.40 (best yet), but May 2024 &minus;34.6% and January 2025 &minus;27%. BW (run 38): +1.28%, 86.4%, 2026 meets goal 4; rank 6. BT2 (run 39): +0.51%, 83.3%; rank 17 (<a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/69_Runs_37_39_Top_RL_Models_on_2024_2026.md">docs/69</a>)</td></tr>
       </tbody>
     </table></div>
     <p style="font-size:13.5px;color:var(--muted);margin:12px 0 0">Write-ups: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/60_Model_BK_Contextual_Bandit_Second_Stake.md">docs/60</a> (BK) to <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/63_Model_BN_Goal_Probability_RL.md">docs/63</a> (BN), <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/65_Dip_Audit_of_Model_Z_Signals.md">docs/65</a> (audit), <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/66_Report_Designs_BO_to_BS.md">docs/66</a> (BO&ndash;BS) and <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/68_Latest_RL_Designs_BT_to_BX.md">docs/68</a> (BT&ndash;BX).</p></div>
@@ -275,6 +276,7 @@ main code{overflow-wrap:anywhere}
         <li>The best learner (BM, constrained RL) beat model Z on the training years: a chance of a passing year of 0.62 against 0.56. It picked the dip ladder by itself.</li>
         <li>No learner can learn the floor before its first breach: July 2021 was the first slide in the data, so every one lost there.</li>
         <li>By session 2, July 2021 looked like the dips that recovered (the audit). Every design that protected it also sold winning dips or played one stake.</li>
+        <li><strong>On the unseen years</strong> (runs 37&ndash;39), BM held up best: +1.72% a trade, 91.7% winners, first on the scoreboard, and its 2026 met goal 4. It still broke the floor in May 2024, the sector slide it had never seen.</li>
         <li>The trade-off held in every RL design from BM on: floor-holders (BU, BV, guarded BO&ndash;BS) lost the +5% months; +5% keepers (BM, BT2, BW, BX) lost July 2021.</li>
       </ul></div>
       <div class="card"><h3 style="margin:0 0 6px">What that leaves</h3><ul style="margin:0;padding-left:18px;font-size:14.5px">
@@ -448,9 +450,12 @@ main code{overflow-wrap:anywhere}
           <tr><td>AG. Downside-swing filter</td><td>Model Z, buys skipped after large downside swings (Stage 32)</td><td class="num">40</td><td class="num">+0.76%</td><td class="num">87.5%</td></tr>
           <tr><td><strong>AQ. CNQ + refiners basket</strong></td><td>Model Z on CNQ plus one buy a month in VLO, MPC and PSX (run 35)</td><td class="num">153</td><td class="num">+1.17%</td><td class="num">88.9%</td></tr>
           <tr><td>AW. Fragility switch</td><td>Absorption ratio chooses AQ (calm) or the two-slot AT engine (fragile) (run 36)</td><td class="num">118</td><td class="num">+0.85%</td><td class="num">86.3%</td></tr>
+          <tr><td><strong>BM. Constrained RL stake choice</strong></td><td>RL learner picks the month&rsquo;s stakes on model Z&rsquo;s signal; bonus for +5% months, learned price on breaches (run 37)</td><td class="num">72</td><td class="num">+1.72%</td><td class="num"><strong>91.7%</strong></td></tr>
+          <tr><td>BW. Outcome-conditioned RL (ESPER)</td><td>Stake mode from cluster-average outcomes of past signals, 10% stops (run 38)</td><td class="num">59</td><td class="num">+1.28%</td><td class="num">86.4%</td></tr>
+          <tr><td>BT2. Scorecard evolution strategy</td><td>CMA-ES rule refitted each January on simulated years (run 39)</td><td class="num">54</td><td class="num">+0.51%</td><td class="num">83.3%</td></tr>
         </tbody>
       </table></div>
-      <p style="font-size:13.5px;color:var(--muted);margin:12px 0 0">Reading it: the tree models did best, the transformers did not beat them, and the biggest jumps came from new information (peer stocks) and from the exit rule, not from a bigger model. All 42 models are on the <a href="project-03.html#all">scoreboard</a>.</p>
+      <p style="font-size:13.5px;color:var(--muted);margin:12px 0 0">Reading it: the tree models did best, the transformers did not beat them, and the biggest jumps came from new information (peer stocks) and from the exit rule, not from a bigger model. All 45 models are on the <a href="project-03.html#all">scoreboard</a>.</p>
     </div>
 
     <details class="more"><summary>Machine learning, stage by stage <span>every ML method in the order it was built</span></summary><div class="inner">
@@ -525,12 +530,12 @@ main code{overflow-wrap:anywhere}
     <h2>The four goals today</h2>
     <p class="sub">Level 1 of each goal, scored on 2024&ndash;2026 inside the 15% loss limit.</p>
     <div class="gl">
-      <div class="card"><div class="k">G &middot; profit per trade</div><div class="v">Reached</div><p>Level 1 (+1%) by M (+1.85%), U (+1.56%), T (+1.48%), E (+1.41%), Z (+1.38%), AB (+1.29%), AQ (+1.17%) and L (+1.05%).</p></div>
-      <div class="card"><div class="k">WR &middot; win rate</div><div class="v">Level 3</div><p>Above 75% by Z and AB (90.7%), AQ (88.9%), AE (88.7%), M (88.6%), AG (87.5%), AW (86.3%), AF (86.0%), Y (85.0%), T, U, AA, P and O.</p></div>
-      <div class="card"><div class="k">S &middot; steady months</div><div class="v">Reached</div><p>Level 1 by M (10 / 12 / 9 months), AQ (8 / 9 / 10), AE (10 / 8 / 9), AW (8 / 9 / 9), O and Y. Z and AB missed it by one month in 2024.</p></div>
-      <div class="card"><div class="k">GM &middot; monthly profit</div><div class="v">Not yet</div><p>No model in every year. Five single years meet it: U&rsquo;s 2025 and the 2026 of Z, AB, AE and AG. AQ had 7 / 9 / 10 months of +5% but 4 / 3 / 1 losing months, with a month below &minus;10% in every year.</p></div>
+      <div class="card"><div class="k">G &middot; profit per trade</div><div class="v">Reached</div><p>Level 1 (+1%) by M (+1.85%), BM (+1.72%), U (+1.56%), T (+1.48%), E (+1.41%), Z (+1.38%), AB (+1.29%), BW (+1.28%), AQ (+1.17%) and L (+1.05%).</p></div>
+      <div class="card"><div class="k">WR &middot; win rate</div><div class="v">Level 3</div><p>Above 75% by BM (91.7%), Z and AB (90.7%), AQ (88.9%), AE (88.7%), M (88.6%), AG (87.5%), BW (86.4%), AW (86.3%), AF (86.0%), Y (85.0%), BT2 (83.3%), T, U, AA, P and O.</p></div>
+      <div class="card"><div class="k">S &middot; steady months</div><div class="v">Reached</div><p>Level 1 by M (10 / 12 / 9 months), AQ (8 / 9 / 10), AE (10 / 8 / 9), AW (8 / 9 / 9), O and Y. Z, AB and BM missed it by one month in 2024.</p></div>
+      <div class="card"><div class="k">GM &middot; monthly profit</div><div class="v">Not yet</div><p>No model in every year. Seven single years meet it: U&rsquo;s 2025 and the 2026 of Z, AB, AE, AG, BM and BW. AQ had 7 / 9 / 10 months of +5% but 4 / 3 / 1 losing months, with a month below &minus;10% in every year.</p></div>
     </div>
-    <div class="card" style="margin-top:12px"><p style="margin:0">Leaders: <strong>M</strong>, Z, AB, AE, U, AQ, T, AW. <strong>M and AQ</strong> are level 1 on three goals. M&rsquo;s weak spot is a sensitivity to the exact entry time (buying a few hours later, as O does, cut the profit sharply); AQ&rsquo;s is that the refiners are stopped on the same days as CNQ. <strong>On the training years</strong>, only model Z&rsquo;s family met all four goals in both 2022 and 2023, and every one failed 2021 with a &minus;30% month; the settings were chosen on those years, so this is not independent evidence.</p></div>
+    <div class="card" style="margin-top:12px"><p style="margin:0">Leaders (scoreboard rank): <strong>BM</strong>, M, Z, AB, AE, BW, U, AQ. <strong>M and AQ</strong> are level 1 on three goals. M&rsquo;s weak spot is a sensitivity to the exact entry time (buying a few hours later, as O does, cut the profit sharply); AQ&rsquo;s is that the refiners are stopped on the same days as CNQ. <strong>On the training years</strong>, only model Z&rsquo;s family met all four goals in both 2022 and 2023, and every one failed 2021 with a &minus;30% month; the settings were chosen on those years, so this is not independent evidence.</p></div>
   </section>
 
   <section id="sure">
@@ -591,8 +596,8 @@ main code{overflow-wrap:anywhere}
         <li data-n="26"><b>Choosing and scoring on the same years overstates.</b><span>Model A looked best in validation and lost on the test years; model P won 96% of training trades and 80% of test trades, below its 83% break-even.</span></li>
         <li data-n="27"><b>After 20,000 tries, luck explains the best results.</b><span>Allowing for the number of configurations tried, no model&rsquo;s test-year Sharpe ratio stands out from the best of random strategies.</span></li>
         <li data-n="28"><b>A training peak with weak neighbours is fitted noise.</b><span>The volatility-sized target beat the fixed +3% on the training years, but its neighbours were much weaker; on the test years it did slightly worse.</span></li>
-        <li data-n="29"><b>Runs made without passing the gate fell short of training.</b><span>Almost every owner-requested run was well below its training result: AB +2.62% became +1.29%, AQ +2.24% became +1.17%, and AW&rsquo;s training chance of 0.82 became four unflagged bad months.</span></li>
-        <li data-n="30"><b>Only fresh data can confirm a model now.</b><span>The test years have been used 36 times. The pre-registered forward test is the only clean evidence left.</span></li>
+        <li data-n="29"><b>Runs made without passing the gate fell short of training.</b><span>Almost every owner-requested run was well below its training result: AB +2.62% became +1.29%, AQ +2.24% became +1.17%, AW&rsquo;s training chance of 0.82 became four unflagged bad months, and BM&rsquo;s +2.70% became +1.72% (still the best test-year chance of a passing year, 0.40).</span></li>
+        <li data-n="30"><b>Only fresh data can confirm a model now.</b><span>The test years have been used 39 times. The pre-registered forward test is the only clean evidence left.</span></li>
         <li data-n="31"><b>A simulator must start where the strategy trades.</b><span>Simulated months that began on random days, with crash events counted twice, gave every rule a 0% chance of a passing year (BT). A guard trained on a crash-rich simulator fired in most months (BO).</span></li>
       </ol></div>
     </div>
@@ -603,7 +608,7 @@ main code{overflow-wrap:anywhere}
     <div class="grid g2">
       <div class="card"><ol class="steps">
         <li><strong>Walk-forward</strong>: trained on 2020&ndash;2023 in folds (validate on 2021, 2022, 2023), with labels purged so no training example sees the future.</li>
-        <li><strong>Frozen, then run once</strong>: each model is saved with a fingerprint and run a single time on 2024&ndash;2026. All 36 runs are logged; none was re-tuned.</li>
+        <li><strong>Frozen, then run once</strong>: each model is saved with a fingerprint and run a single time on 2024&ndash;2026. All 39 runs are logged; none was re-tuned.</li>
         <li><strong>Leak check</strong>: the test years are cut from the data at load. Features came out identical whether the data ended in December 2023 or later, checked again before each frozen run.</li>
         <li><strong>Count every try</strong>: a ledger of about 20,000 configurations, plus every new-model family, feeds the luck-adjusted Sharpe ratio and Gate F.</li>
       </ol></div>
@@ -620,14 +625,14 @@ main code{overflow-wrap:anywhere}
     <h2>What happens next</h2>
     <div class="grid g2">
       <div class="card"><h3>1 &middot; Forward test (pre-registered)</h3><p>Twelve frozen models (M, L, O, T, U, V, Y, Z, AA, AB, AC and AD) were pre-registered on December 2, 2026, with fingerprints. Each month the owner refreshes the data and runs <code>python3 src/stage23_forward.py score</code>. Only trades opened on or after November 23, 2026 count, with no change to the models, and at least 12 months are needed before any result counts.</p></div>
-      <div class="card"><h3>2 &middot; Research loop</h3><p>The loop continues on the training years only, one pre-registered design at a time. Models BD and BE added trades from non-oil funds: independent, but too small. Phase 6 then tested 18 reinforcement-learning methods; the best (BM) beat Z on the training years but none protected the crash month without losing the +5% months, so RL on this sector&rsquo;s signals is done. The next step needs trades that move as much as CNQ without depending on oil: single stocks from an unrelated sector, which needs new data from the owner, or a better CNQ signal. No test-year run unless a design passes every gate, or the owner asks for one; such runs are logged as made without passing.</p></div>
+      <div class="card"><h3>2 &middot; Research loop</h3><p>The loop continues on the training years only, one pre-registered design at a time. Models BD and BE added trades from non-oil funds: independent, but too small. Phase 6 then tested 18 reinforcement-learning methods; the best (BM) beat Z on the training years but none protected the crash month without losing the +5% months, so RL on this sector&rsquo;s signals is done. At the owner&rsquo;s request the three best RL models were then run once on 2024&ndash;2026 (runs 37&ndash;39): BM ranked first of 45, but still broke the floor in May 2024. BM could join the forward test by a pre-registration addendum. The next step needs trades that move as much as CNQ without depending on oil: single stocks from an unrelated sector, which needs new data from the owner, or a better CNQ signal. No test-year run unless a design passes every gate, or the owner asks for one; such runs are logged as made without passing.</p></div>
       <div class="card"><h3>3 &middot; Owner decisions</h3><ul style="margin:6px 0 0;padding-left:18px;font-size:14.5px">
         <li>Scope: which stocks or sectors beyond CNQ (<a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/28_Stage34_Scope_Decision.md">docs/28</a>)</li>
         <li>Goal 4 for a one-sector strategy, given the conflict between the floor and the +5% months</li>
         <li>Downloads for Stage 29 (pre-trained models) and Stage 31 (news scores)</li>
       </ul></div>
       <div class="card"><h3>4 &middot; Where the detail is</h3><ul style="margin:6px 0 0;padding-left:18px;font-size:14.5px">
-        <li><a href="project-03.html">Scoreboard</a> (all 42 models) and <a href="project-03-research.html">research record</a></li>
+        <li><a href="project-03.html">Scoreboard</a> (all 45 models) and <a href="project-03-research.html">research record</a></li>
         <li><a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/08_ML_and_Method_Development_Lessons.md">ML and method lessons</a> &middot; <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/07_Goals_and_Targets.md">goals and scorecard</a></li>
         <li><a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/20_Algo_Methods_Gap_Analysis_and_Plan.md">Methods gap analysis</a> and <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/46_Field_by_Field_Paper_Review_and_Queue.md">field-by-field paper review</a></li>
         <li><a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader">Project repository</a></li>
@@ -662,7 +667,7 @@ main code{overflow-wrap:anywhere}
 <script src="../charts.js"></script>
 <script>
 (function(){
-var D=[["V7.1",0.02],["Rule OR",0.02],["Donchian",-0.05],["A",-0.70],["B",0.99],["C",0.64],["D",0.52],["E",1.41],["F",0.43],["G",0.81],["H",0.85],["I",0.59],["J",2.24],["K",0.02],["L",1.05],["M",1.85],["N",0.74],["O",0.23],["P",-0.21],["T",1.48],["U",1.56],["V",0.50],["Y",0.80],["Z",1.38],["AA",0.78],["AB",1.29],["AC",0.73],["AD",1.18],["AE",1.00],["AF",0.53],["AG",0.76],["AQ",1.17],["AW",0.85]];
+var D=[["V7.1",0.02],["Rule OR",0.02],["Donchian",-0.05],["A",-0.70],["B",0.99],["C",0.64],["D",0.52],["E",1.41],["F",0.43],["G",0.81],["H",0.85],["I",0.59],["J",2.24],["K",0.02],["L",1.05],["M",1.85],["N",0.74],["O",0.23],["P",-0.21],["T",1.48],["U",1.56],["V",0.50],["Y",0.80],["Z",1.38],["AA",0.78],["AB",1.29],["AC",0.73],["AD",1.18],["AE",1.00],["AF",0.53],["AG",0.76],["AQ",1.17],["AW",0.85],["BM",1.72],["BW",1.28],["BT2",0.51]];
 function pct(v){return (v<0?'−':'')+Math.abs(v).toFixed(2)+'%';}
 function draw(){var h=document.getElementById('allchart');if(!h||!window.barChart)return;
  barChart(h,D.map(function(d){return{label:d[0],value:d[1],tip:d[0]+': '+(d[1]>=0?'+':'')+pct(d[1])+' per trade'}}),{height:260,rotate:true,fmt:pct});}
