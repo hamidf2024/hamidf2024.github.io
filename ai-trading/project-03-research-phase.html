@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CNQ Research Phase — Hamid Faghidi</title>
-<meta name="description" content="Project 3 research phase on one page, organised in five phases: every stage and model, the methods tested by field, the results on 2024–2026, where the four goals stand, what was learned and what comes next.">
+<meta name="description" content="Project 3 research phase on one page, organised in six phases: every stage and model, the methods tested by field with each tagged as a known method or a new design, the results on 2024–2026, where the four goals stand, what was learned and what comes next.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
@@ -16,7 +16,7 @@
 .toc2>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card,transparent)}
 .toc2 .k{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:4px}
 .toc2 a{display:block;font-size:14px;margin:3px 0;text-decoration:none}
-.phases{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .phases .card{padding:14px;display:flex;flex-direction:column}
 .phases .n{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .phases h3{margin:4px 0 6px;font-size:15.5px;line-height:1.3}
@@ -54,6 +54,21 @@
 .mlt{min-width:720px}.mlt td{vertical-align:top}.mlt td:nth-child(2){min-width:170px}.mlt td:nth-child(4){min-width:200px}
 .loopt{min-width:760px}.loopt td{vertical-align:top;font-size:14px}.loopt td:first-child{font-weight:700;white-space:nowrap}.loopt td:nth-child(2){min-width:120px;color:var(--muted);font-size:13px}.loopt td:nth-child(3){min-width:230px}
 .loopt tr.run td{background:var(--accent-soft)}
+.og{display:inline-block;font-size:11.5px;font-weight:600;line-height:1.5;padding:1px 8px;border-radius:999px;white-space:nowrap;vertical-align:1px}
+.og.new{background:var(--accent-soft);color:var(--accent)}
+.og.known{background:var(--line);color:var(--muted)}
+.ogkey{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr);gap:12px;margin-bottom:12px}
+.ogkey .card{padding:14px}.ogkey p{font-size:13.5px;margin:6px 0 0;color:var(--muted)}
+.ogcount{display:flex;gap:14px;align-items:center;justify-content:space-around;text-align:center}
+.ogcount b{display:block;font-family:var(--serif);font-size:26px}.ogcount span{font-size:12.5px;color:var(--muted)}
+.ogf{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.ogf button{font:inherit;font-size:13.5px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.ogf button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.mtab{min-width:760px}.mtab td{vertical-align:top;font-size:14px}
+.mtab td.mm{font-weight:700;white-space:nowrap}.mtab td.mm span{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.mtab td.bs{color:var(--muted);font-size:13px;min-width:170px}
+.mtab tr.fh td{background:var(--accent-soft);padding-top:10px}.mtab tr.fh span{color:var(--muted);font-size:13px;font-weight:400;margin-left:6px}
+.loopt td:first-child .st{display:block;font-weight:400;font-size:12px;color:var(--muted);margin:1px 0 3px}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 details.more{border:1px solid var(--line);border-radius:12px;margin-top:12px;background:var(--card,transparent)}
 details.more>summary{cursor:pointer;padding:12px 16px;font-weight:600;list-style:none;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
@@ -66,7 +81,7 @@ details.more>.inner{padding:0 16px 16px}
 main code{overflow-wrap:anywhere}
 @media (max-width:1000px){.phases{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:800px){.gl{grid-template-columns:repeat(2,minmax(0,1fr))}.toc2{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:700px){.m2{grid-template-columns:1fr}}
+@media (max-width:700px){.m2{grid-template-columns:1fr}.ogkey{grid-template-columns:1fr}}
 @media (max-width:600px){.stages li{grid-template-columns:1fr;gap:4px}.gl{grid-template-columns:1fr}.phases{grid-template-columns:1fr}.toc2{grid-template-columns:1fr}}
 </style>
 </head>
@@ -81,12 +96,12 @@ main code{overflow-wrap:anywhere}
   <section class="hero" style="padding-top:28px">
     <div class="eyebrow">Project 3 &middot; Research phase summary</div>
     <h1>The CNQ research phase on one page</h1>
-    <p class="lede">What was tried, what worked, what did not, and where the four goals stand. The research went from the owner&rsquo;s hand-drawn chart zones to machine learning, deep learning, physics-based models, a strict validation layer and a field-by-field loop of new designs. Every model was trained on 2020&ndash;2023; 2024&ndash;2026 was kept for one logged test run per model. The full stage-by-stage detail is in the <a href="project-03-research.html">research record</a>.</p>
+    <p class="lede">What was tried, what worked, what did not, and where the four goals stand. The research went from the owner&rsquo;s hand-drawn chart zones to machine learning, deep learning, physics-based models, a strict validation layer, a field-by-field loop of new designs and a push with reinforcement learning. Every model was trained on 2020&ndash;2023; 2024&ndash;2026 was kept for one logged test run per model. The full stage-by-stage detail is in the <a href="project-03-research.html">research record</a>.</p>
     <p style="margin-top:14px"><a class="tag" href="project-03.html" style="text-decoration:none">&larr; Scoreboard</a> <a class="tag" href="project-03-research.html" style="text-decoration:none">Research record &rarr;</a> <span class="tag muted">Aug 19 &ndash; Dec 3, 2026</span> <span class="tag muted">Updated Dec 3, 2026</span></p>
     <nav class="toc2" aria-label="On this page">
-      <div><div class="k">1 &middot; Overview</div><a href="#short">In short</a><a href="#phases">The five phases</a></div>
-      <div><div class="k">2 &middot; The journey</div><a href="#timeline">Stage by stage</a><a href="#loop">New-model loop (AH&ndash;BX)</a></div>
-      <div><div class="k">3 &middot; The evidence</div><a href="#methods">Methods by field</a><a href="#results">Results on 2024&ndash;2026</a><a href="#goals">The four goals today</a><a href="#sure">How sure can we be?</a></div>
+      <div><div class="k">1 &middot; Overview</div><a href="#short">In short</a><a href="#phases">The six phases</a></div>
+      <div><div class="k">2 &middot; The journey</div><a href="#timeline">Stage by stage</a><a href="#loop">New-model loop (AH&ndash;BJ)</a><a href="#rl">Reinforcement learning (BK&ndash;BX)</a></div>
+      <div><div class="k">3 &middot; The evidence</div><a href="#methods">Methods by field (known or new)</a><a href="#results">Results on 2024&ndash;2026</a><a href="#goals">The four goals today</a><a href="#sure">How sure can we be?</a></div>
       <div><div class="k">4 &middot; Takeaways</div><a href="#lessons">What was learned</a><a href="#fair">How the test was kept fair</a><a href="#next">What happens next</a></div>
     </nav>
   </section>
@@ -97,7 +112,7 @@ main code{overflow-wrap:anywhere}
   <section id="short">
     <h2>In short</h2>
     <div class="statstrip">
-      <div class="primary"><div class="k">Models scored on 2024&ndash;2026</div><div class="v">42</div><div class="s">from 35 stages and the new-model loop</div></div>
+      <div class="primary"><div class="k">Models scored on 2024&ndash;2026</div><div class="v">42</div><div class="s">from 35 stages and the loop; <a href="#methods">95 designs and methods</a> tried in all (32 new)</div></div>
       <div><div class="k">Best profit / trade</div><div class="v">+1.85%</div><div class="s">model M, inside the 15% loss limit</div></div>
       <div><div class="k">Best win rate</div><div class="v">90.7%</div><div class="s">model Z, inside the 15% loss limit</div></div>
       <div><div class="k">Runs on test years</div><div class="v">36</div><div class="s">each logged, none re-tuned</div></div>
@@ -107,21 +122,22 @@ main code{overflow-wrap:anywhere}
       <div class="eyebrow" style="margin-bottom:8px">The answer so far</div>
       <p style="font-family:var(--serif);font-size:19px;line-height:1.5;margin:0">Same-day zone trading on CNQ has a real but tiny edge (about 0.02% a trade) that trading costs erase. Holding for days, adding peer oil stocks and selling at a profit target lifted the best model (M) to +1.85% a trade with 88.6% winners and steady months: level 1 on three of the four goals. The CNQ + refiners basket (AQ) later reached the same three. The fourth goal (eight months of +5% a year, at most two losing months, each no worse than &minus;10%) has been met only one year at a time: U&rsquo;s 2025, and the 2026 of Z, AB, AE and AG.</p>
       <div class="m2" style="margin-top:14px">
-        <div><b>Why goal 4 is so hard.</b> <span style="color:var(--muted);font-size:14.5px">One stock gives about two good trades a month, and they move together with oil. A month needs several winners to reach +5%, yet one 15% stop alone breaks the &minus;10% floor. Every way of holding the floor so far either traded less or sold dips that would have recovered (models AI, AS, AT, BA, BC).</span></div>
-        <div><b>How sure we can be.</b> <span style="color:var(--muted);font-size:14.5px">After about 20,000 configurations, no result can yet be told apart from luck (Stage 22). The test years have been used 36 times, so they can no longer confirm anything new. Twelve frozen models are in a pre-registered forward test from November 23, 2026: the only clean evidence left.</span></div>
+        <div><b>Why goal 4 is so hard.</b> <span style="color:var(--muted);font-size:14.5px">One stock gives about two good trades a month, and they move together with oil. A month needs several winners to reach +5%, yet one 15% stop alone breaks the &minus;10% floor. Every way of holding the floor so far either traded less or sold dips that would have recovered (models AI, AS, AT, BA, BC), and 18 reinforcement-learning methods found the same trade-off: by the second session after a signal, the one crash month looked like the dips that recovered.</span></div>
+        <div><b>How sure we can be.</b> <span style="color:var(--muted);font-size:14.5px">After about 20,000 configurations (plus 512 in the new-model loop), no result can yet be told apart from luck (Stage 22). The test years have been used 36 times, so they can no longer confirm anything new. Twelve frozen models are in a pre-registered forward test from November 23, 2026: the only clean evidence left.</span></div>
       </div>
     </div>
   </section>
 
   <section id="phases">
-    <h2>The research in five phases</h2>
+    <h2>The research in six phases</h2>
     <p class="sub">Each phase asked one big question; its answer set up the next phase. Each card links to its stages.</p>
     <div class="phases">
       <div class="card"><div class="n">Phase 1 &middot; Stages 1&ndash;11</div><h3>Day-trading the chart zones</h3><p>Turn the owner&rsquo;s 5-minute zones into rules, test them on 6.3 years, then walk-forward.</p><p class="out"><span class="tag bad">Too small</span> +0.02% a trade; a same-day trade cannot average 1% on CNQ.</p><a class="more" href="#ph1">Stages &darr;</a></div>
       <div class="card"><div class="n">Phase 2 &middot; Stages 12&ndash;14</div><h3>Multi-day models, peers and oil</h3><p>Physics features, trees, transformers; five peer oil stocks, oil and market data.</p><p class="out"><span class="tag good">First over 1%</span> E +1.41%; M +1.85%, level 1 on three goals.</p><a class="more" href="#ph2">Stages &darr;</a></div>
       <div class="card"><div class="n">Phase 3 &middot; Stages 15&ndash;21</div><h3>Sweep of methods for goal 4</h3><p>Conformal, wavelets, meta-labels, hedges, ensembles, deep learning, RL, change points.</p><p class="out"><span class="tag warn">Closest</span> Z: 90.7% winners, 2026 meets goal 4. None passed.</p><a class="more" href="#ph3">Stages &darr;</a></div>
       <div class="card"><div class="n">Phase 4 &middot; Stages 22&ndash;35</div><h3>Validation and the literature plan</h3><p>Luck-adjusted tests, forward test, then every remaining idea from a literature review.</p><p class="out"><span class="tag bad">Luck can explain it</span> no model passed; 12 frozen for the forward test.</p><a class="more" href="#ph4">Stages &darr;</a></div>
-      <div class="card"><div class="n">Phase 5 &middot; Models AH&ndash;BX</div><h3>New-model loop, wider scope</h3><p>43 new designs field by field; CNQ plus refiners or non-oil funds.</p><p class="out"><span class="tag warn">Floor or profit</span> AW reached 0.82 on training years; the floor always cost the +5% months.</p><a class="more" href="#loop">Models &darr;</a></div>
+      <div class="card"><div class="n">Phase 5 &middot; Stages 36&ndash;66</div><h3>New-model loop, wider scope</h3><p>31 designs AH&ndash;BJ, field by field; CNQ plus refiners or non-oil funds; runs 35 and 36.</p><p class="out"><span class="tag warn">Floor or profit</span> AW reached 0.82 on training years; the floor always cost the +5% months.</p><a class="more" href="#loop">Models &darr;</a></div>
+      <div class="card"><div class="n">Phase 6 &middot; Stages 67&ndash;73</div><h3>Reinforcement learning</h3><p>Bandits, optimal stopping, constrained, distributional and safe RL; two literature reviews; models BK&ndash;BX.</p><p class="out"><span class="tag warn">Best RL</span> BM 0.62 beat Z (0.56), but no learner protected July 2021 without losing the +5% months.</p><a class="more" href="#rl">Models &darr;</a></div>
     </div>
   </section>
 
@@ -175,52 +191,45 @@ main code{overflow-wrap:anywhere}
   </section>
 
   <section id="loop">
-    <h2>Phase 5 &middot; The new-model loop (models AH&ndash;BX)</h2>
-    <p class="sub">December 2&ndash;3, 2026. The owner asked for new, original designs until the goals are reached, field by field from the research literature, and widened the scope: &ldquo;several stocks, but CNQ base&rdquo; (data already on hand: refiners VLO, MPC, PSX; pipelines ENB, TRP; and non-energy funds). Every design was fixed before any result, run on 2020&ndash;2023 only, and gated. The figure in brackets is the chance of a passing training year; model Z&rsquo;s is 0.56 on the same months.</p>
+    <h2>Phase 5 &middot; The new-model loop (models AH&ndash;BJ)</h2>
+    <p class="sub">December 2&ndash;3, 2026, Stages 36&ndash;66. The owner asked for new, original designs until the goals are reached, field by field from the research literature, and widened the scope: &ldquo;several stocks, but CNQ base&rdquo; (data already on hand: refiners VLO, MPC, PSX; pipelines ENB, TRP; and non-energy funds). Every design was fixed before any result, run on 2020&ndash;2023 only, and gated. The figure in brackets is the chance of a passing training year; model Z&rsquo;s is 0.56 on the same months. Each model is tagged <span class="og new">New</span> (designed here) or <span class="og known">Known</span> (a published method); see <a href="#methods">Methods by field</a>.</p>
     <div class="card"><div class="table-scroll"><table class="loopt">
       <thead><tr><th>Model</th><th>Field</th><th>Idea</th><th>Result</th></tr></thead>
       <tbody>
-        <tr><td>AH</td><td>Strategy design</td><td>Model Z plus a short campaign when the forecast is in its bottom ranks</td><td>Shorts lost &minus;0.2% to &minus;0.9% a trade (0.23)</td></tr>
-        <tr><td>AI</td><td>Money management</td><td>One trade at a time; each stop = 10% + the month&rsquo;s banked profit (a monthly loss budget)</td><td><strong>Every month within &minus;10%</strong> in 20 of 24 settings, 95.6% winners; but 1.4 trades a month</td></tr>
-        <tr><td>AJ</td><td>Money management</td><td>AI with shorter trades and a wider entry</td><td>About 2 trades a month; months of +5% 8 / 6 / 3 (0.21)</td></tr>
-        <tr><td>AK</td><td>Market making</td><td>Budgeted price grid: small lots below a reference price, sold on the rebound</td><td>0.0&ndash;0.5% a trade; 3&ndash;7 losing months a year</td></tr>
-        <tr><td>AL</td><td>Signal fusion</td><td>The loss-budget engine fed by model R and CNQ&rsquo;s lag behind oil (Kalman filter)</td><td>Oil-lag entries made only +0.2&ndash;0.8% a trade (0.04)</td></tr>
-        <tr><td>AM</td><td>Risk</td><td>Model Z&rsquo;s two buys under one stop shared by both, set at the month&rsquo;s loss budget</td><td>Win rate fell to 66&ndash;86%: 16 of Z&rsquo;s 53 winners first dipped more than 5% (0.16)</td></tr>
-        <tr><td>AN</td><td>Sequencing</td><td>A winners-only chain: buy again only after a win</td><td>First buys won 18 of 18; buys right after a win lost &minus;1.13% (0.14)</td></tr>
-        <tr><td>AO</td><td>Sequencing</td><td>AN, but wait for a 2&ndash;3% pullback before buying again</td><td>Second buys +0.57% a trade; months of +5% 5 / 7 / 2 (0.12)</td></tr>
-        <tr><td>AP</td><td>Signal timing</td><td>Buy whenever the forecast newly turns strong</td><td>The edge is the month&rsquo;s first strong day, not freshness; at most one month of +5% a year</td></tr>
-        <tr><td>AQ</td><td>Breadth</td><td>CNQ model Z plus the same campaign on refiners (or pipelines), each with its own forecast</td><td><strong>+2.24% a trade, 94.4% winners, months of +5% 8 / 11 / 9 (0.67)</strong>; fails on July 2021, when four energy buys were stopped on one day (&minus;57%)</td></tr>
-        <tr class="run"><td>Run 35</td><td>Test years</td><td>AQ run once on 2024&ndash;2026 at the owner&rsquo;s request (gate not passed)</td><td>153 trades, +1.17%, 88.9% winners, months of +5% 7 / 9 / 10, but 4 / 3 / 1 losing months; <strong>level 1 on G, WR and S</strong>; rank 6 of 42</td></tr>
-        <tr><td>AR</td><td>Breadth</td><td>CNQ plus non-energy funds (GLD, TLT, SPY, HYG)</td><td>The funds moved apart from CNQ, but the forecasts had no skill on them (0.37)</td></tr>
-        <tr><td>AS</td><td>Risk engine</td><td>One trade at a time across CNQ and the refiners, with the loss budget</td><td>Floor held; 1.7 trades a month, months of +5% 7 / 9 / 5 (0.30)</td></tr>
-        <tr><td>AT</td><td>Risk engine</td><td>Owner&rsquo;s &ldquo;middle design&rdquo;: a second trade only once the first is at breakeven</td><td>Floor held in 12 of 16 settings; 1.9 trades a month, months of +5% 6 / 9 / 6 (0.32)</td></tr>
-        <tr><td>AU</td><td>Transformers</td><td>Cross-asset attention transformer (stocks as tokens) trained on the trade label</td><td>Forecast skill near zero (0.33)</td></tr>
-        <tr><td>AV</td><td>Online learning / RL</td><td>Each month, learn which engine to run (Z, AQ, AT or AS) from finished months, by exponential weights</td><td>Settled on AQ and inherited July 2021 (up to 0.67)</td></tr>
-        <tr><td>AW</td><td>Physics (random matrices)</td><td>Market-fragility switch: absorption ratio of 26 symbols, read before each month; AQ when calm, AT when fragile</td><td><strong>Every month within &minus;10%, months of +5% 7 / 10 / 9, +2.31% a trade (0.82)</strong>, deflated Sharpe 0.88; failed for no spare month in 2021 and an unstable choice (overfitting probability 0.70)</td></tr>
-        <tr class="run"><td>Run 36</td><td>Test years</td><td>AW run once on 2024&ndash;2026 at the owner&rsquo;s request (gate not passed)</td><td>118 trades, +0.85%, months of +5% 6 / 9 / 8; the flagged months stayed within &minus;10%, but four bad months were not flagged (worst &minus;45%); rank 8 of 42</td></tr>
-        <tr><td>AX</td><td>Risk (CVaR, conformal)</td><td>Monte-Carlo joint-tail gate: skip a buy if the simulated chance of a month below &minus;10% is too high</td><td>Could not tell good buys from bad: skipped +2.10%, kept +2.29% (0.64)</td></tr>
-        <tr><td>AY</td><td>Regime models</td><td>Statistical jump model on the basket&rsquo;s downside statistics; skip buys in its &ldquo;bear&rdquo; state</td><td>Did not flag July 2021; the buys it skipped were the better ones (0.67)</td></tr>
-        <tr><td>AZ</td><td>Control</td><td>Number of open trades falls from three to one as recent volatility rises</td><td>July 2021 came out of a calm period; skipped buys were better (0.29)</td></tr>
-        <tr><td>BA</td><td>Crash risk</td><td>The same cap, driven by negative skew and downside volatility</td><td>One setting held the floor in all three years, but with 54 trades: one month of +5% in 2023 (0.30)</td></tr>
-        <tr><td>BB</td><td>Crash risk</td><td>Keep every buy; use a 10% or 5% stop when skew is high</td><td>Cut good trades: high-skew buys fell from +1.8&ndash;3.0% to &minus;0.4&ndash;1.8% (0.41)</td></tr>
-        <tr><td>BC</td><td>Portfolio insurance</td><td>Close all of a month&rsquo;s open trades when its running total reaches the floor (CPPI-style)</td><td>Floor held at &minus;8% and &minus;6%, but the switch fired in 11&ndash;19 of 34 months and sold recoverable dips (0.08)</td></tr>
-        <tr><td>BD</td><td>Cross-asset trend</td><td>Time-series momentum sleeve: SPY, GLD and TLT bought on their own trend, next to the CNQ engine</td><td>Independent of CNQ (monthly correlation &minus;0.07 to &minus;0.33), but the fund trades made &minus;3.6% to +1.3% and all lost in 2022 (0.27)</td></tr>
-        <tr><td>BE</td><td>Fear premium</td><td>Buy SPY after a spike in VIXY (the &ldquo;fear gauge&rdquo;), next to the CNQ engine</td><td>Uncorrelated with CNQ, but +0.2&ndash;0.6% a trade at best and negative when bought a day later (0.46)</td></tr>
-        <tr><td>BF</td><td>Microstructure</td><td>Model Z&rsquo;s second stake bought by a limit order 1.5% or 3% below the first, instead of next morning</td><td>Dips were mostly noise: limit buys 3% down made +2.41% a trade against about +1.78% for Z&rsquo;s next-morning buy, but filled in only 21 of 28 months (0.53)</td></tr>
-        <tr><td>BG</td><td>Execution</td><td>BF&rsquo;s dip limit plus a buy-stop above the first buy, whichever fills first</td><td>Buys on strength made only +0.7&ndash;1.2% and crowded out the dip buys (0.39)</td></tr>
-        <tr><td>BH</td><td>Scaling in</td><td>Model Z plus extra stakes on dips 2&ndash;6% below the signal (a dip ladder)</td><td><strong>+2.31% a trade, 95.3% winners</strong> (6%-deep stakes +3.29%, none stopped), the first stable family (overfitting probability 0.04); but the same +5% months as Z (0.56) and a worse July 2021 (&minus;39%)</td></tr>
-        <tr><td>BI</td><td>Jump detection</td><td>Sell everything on a day the sector or CNQ jumps down (Lee&ndash;Mykland test with bipower volatility)</td><td>July 2021 was a four-day slide (&minus;13%), not a jump, so it was never flagged; the few trades sold would have recovered (0.56 at best, equal to Z)</td></tr>
-        <tr><td>BJ</td><td>Risk budgeting</td><td>One price stop 10% below the signal for both stakes; the second stake only on a 5% dip, so total risk stays near the floor</td><td><strong>+2.59% a trade, 94.9% winners, every month within &minus;10%</strong>; the best chance yet of a year passing G, WR and S (0.94); but the dip came in only 11 of 28 months, so months of +5% were 2 / 2 / 5 (0.01)</td></tr>
-        <tr><td>BK</td><td>RL: contextual bandits</td><td>LinUCB and UCB1 learn, signal by signal from past results only, which second stake to buy: none, next morning, a 3% dip, or a 3%/6% ladder</td><td>UCB1 on CNQ: <strong>96.4&ndash;96.6% winners, +2.5% a trade</strong>, July 2021 &minus;24%; but its learning year 2021 had only 4 months of +5% (0.52)</td></tr>
-        <tr><td>BL</td><td>RL: optimal stopping</td><td>Exits learned by approximate dynamic programming on past trades (Longstaff&ndash;Schwartz style), risk-neutral or risk-averse</td><td>Learned to hold; risk-averse policies sold recoverable dips (+0.4&ndash;0.7% a trade); July 2021 untouched (0.54 at best)</td></tr>
-        <tr><td>BM</td><td>RL: constrained (RCPO)</td><td>A learner chooses the stake set each month with a bonus for +5% months and a learned price on months below &minus;10%</td><td><strong>Beat model Z: chance of a passing year 0.62</strong>, +2.70% a trade, 97.5% winners; chose the dip ladder by itself. July 2021 &minus;24%: the floor cannot be learned before its first breach</td></tr>
-        <tr><td>BN</td><td>RL: distributional</td><td>Chooses the stake set that maximises P(+5% month) &minus; P(month below &minus;10%), from each action&rsquo;s learned distribution</td><td>Never tried the dip actions (no optimism); held one stake until the first loss: July 2021 &minus;15%, 98.0% winners (0.57)</td></tr>
-        <tr class="run"><td>Audit</td><td>RL research review</td><td>After a deep review of RL research (docs/64): could the first two sessions after a signal tell July 2021 from the dips that recovered?</td><td><strong>No.</strong> The sector&rsquo;s two-day fall was &minus;2.0 standard deviations in July 2021 and &minus;1.9 in a winning month; all peers were down in five winning signals too. On this sector no early-warning RL design can honestly beat about 0.62</td></tr>
-        <tr><td>BO&ndash;BS</td><td>RL review designs</td><td>The review&rsquo;s five designs on a stress simulator: slide guard, belief-gated second stake, Saute year planner, adversarial certification, optimistic-goal / pessimistic-floor bandit</td><td>None passed. A rule-only guard brought July 2021 to &minus;10% but sold winning dips (a &minus;13.9% month in 2022); a learned critic fired in most months; certification kept BM</td></tr>
-        <tr><td>BT&ndash;BX</td><td>Latest-RL designs</td><td>Five designs from a review of 2019&ndash;2026 RL (docs/67): CMA-ES on the yearly goal score (BT, re-run as BT2 on a corrected signal-day simulator), randomized-prior ensemble gate (BU), conformal aggressiveness dial (BV), ESPER-style outcome-conditioned cloning (BW), decision-pretrained year policy (BX)</td><td>None passed. Floor-holders (BU, BV) played one stake and lost the +5% months (0&ndash;0.01); +5% keepers BT2, BW and BX reached 0.59, 0.60 and 0.47 but lost &minus;20% in July 2021. BM (0.62) stays closest</td></tr>
+        <tr><td>AH<span class="st">Stage 36</span><span class="og known">Known</span></td><td>Strategy design</td><td>Model Z plus a short campaign when the forecast is in its bottom ranks</td><td>Shorts lost &minus;0.2% to &minus;0.9% a trade (0.23)</td></tr>
+        <tr><td>AI<span class="st">Stage 37</span><span class="og new">New</span></td><td>Money management</td><td>One trade at a time; each stop = 10% + the month&rsquo;s banked profit (a monthly loss budget)</td><td><strong>Every month within &minus;10%</strong> in 20 of 24 settings, 95.6% winners; but 1.4 trades a month</td></tr>
+        <tr><td>AJ<span class="st">Stage 38</span><span class="og new">New</span></td><td>Money management</td><td>AI with shorter trades and a wider entry</td><td>About 2 trades a month; months of +5% 8 / 6 / 3 (0.21)</td></tr>
+        <tr><td>AK<span class="st">Stage 39</span><span class="og known">Known</span></td><td>Market making</td><td>Budgeted price grid: small lots below a reference price, sold on the rebound</td><td>0.0&ndash;0.5% a trade; 3&ndash;7 losing months a year</td></tr>
+        <tr><td>AL<span class="st">Stage 40</span><span class="og new">New</span></td><td>Signal fusion</td><td>The loss-budget engine fed by model R and CNQ&rsquo;s lag behind oil (Kalman filter)</td><td>Oil-lag entries made only +0.2&ndash;0.8% a trade (0.04)</td></tr>
+        <tr><td>AM<span class="st">Stage 41</span><span class="og new">New</span></td><td>Risk</td><td>Model Z&rsquo;s two buys under one stop shared by both, set at the month&rsquo;s loss budget</td><td>Win rate fell to 66&ndash;86%: 16 of Z&rsquo;s 53 winners first dipped more than 5% (0.16)</td></tr>
+        <tr><td>AN<span class="st">Stage 42</span><span class="og new">New</span></td><td>Sequencing</td><td>A winners-only chain: buy again only after a win</td><td>First buys won 18 of 18; buys right after a win lost &minus;1.13% (0.14)</td></tr>
+        <tr><td>AO<span class="st">Stage 43</span><span class="og new">New</span></td><td>Sequencing</td><td>AN, but wait for a 2&ndash;3% pullback before buying again</td><td>Second buys +0.57% a trade; months of +5% 5 / 7 / 2 (0.12)</td></tr>
+        <tr><td>AP<span class="st">Stage 44</span><span class="og known">Known</span></td><td>Signal timing</td><td>Buy whenever the forecast newly turns strong</td><td>The edge is the month&rsquo;s first strong day, not freshness; at most one month of +5% a year</td></tr>
+        <tr><td>AQ<span class="st">Stage 45</span><span class="og new">New</span></td><td>Breadth</td><td>CNQ model Z plus the same campaign on refiners (or pipelines), each with its own forecast</td><td><strong>+2.24% a trade, 94.4% winners, months of +5% 8 / 11 / 9 (0.67)</strong>; fails on July 2021, when four energy buys were stopped on one day (&minus;57%)</td></tr>
+        <tr class="run"><td>Run 35<span class="st">Stage 46</span></td><td>Test years</td><td>AQ run once on 2024&ndash;2026 at the owner&rsquo;s request (gate not passed)</td><td>153 trades, +1.17%, 88.9% winners, months of +5% 7 / 9 / 10, but 4 / 3 / 1 losing months; <strong>level 1 on G, WR and S</strong>; rank 6 of 42</td></tr>
+        <tr><td>AR<span class="st">Stage 47</span><span class="og new">New</span></td><td>Breadth</td><td>CNQ plus non-energy funds (GLD, TLT, SPY, HYG)</td><td>The funds moved apart from CNQ, but the forecasts had no skill on them (0.37)</td></tr>
+        <tr><td>AS<span class="st">Stage 48</span><span class="og new">New</span></td><td>Risk engine</td><td>One trade at a time across CNQ and the refiners, with the loss budget</td><td>Floor held; 1.7 trades a month, months of +5% 7 / 9 / 5 (0.30)</td></tr>
+        <tr><td>AT<span class="st">Stage 49</span><span class="og new">New</span></td><td>Risk engine</td><td>Owner&rsquo;s &ldquo;middle design&rdquo;: a second trade only once the first is at breakeven</td><td>Floor held in 12 of 16 settings; 1.9 trades a month, months of +5% 6 / 9 / 6 (0.32)</td></tr>
+        <tr><td>AU<span class="st">Stage 50</span><span class="og known">Known</span></td><td>Transformers</td><td>Cross-asset attention transformer (stocks as tokens) trained on the trade label</td><td>Forecast skill near zero (0.33)</td></tr>
+        <tr><td>AV<span class="st">Stage 51</span><span class="og known">Known</span></td><td>Online learning / RL</td><td>Each month, learn which engine to run (Z, AQ, AT or AS) from finished months, by exponential weights</td><td>Settled on AQ and inherited July 2021 (up to 0.67)</td></tr>
+        <tr><td>AW<span class="st">Stage 52</span><span class="og new">New</span></td><td>Physics (random matrices)</td><td>Market-fragility switch: absorption ratio of 26 symbols, read before each month; AQ when calm, AT when fragile</td><td><strong>Every month within &minus;10%, months of +5% 7 / 10 / 9, +2.31% a trade (0.82)</strong>, deflated Sharpe 0.88; failed for no spare month in 2021 and an unstable choice (overfitting probability 0.70)</td></tr>
+        <tr class="run"><td>Run 36<span class="st">Stage 53</span></td><td>Test years</td><td>AW run once on 2024&ndash;2026 at the owner&rsquo;s request (gate not passed)</td><td>118 trades, +0.85%, months of +5% 6 / 9 / 8; the flagged months stayed within &minus;10%, but four bad months were not flagged (worst &minus;45%); rank 8 of 42</td></tr>
+        <tr><td>AX<span class="st">Stage 54</span><span class="og new">New</span></td><td>Risk (CVaR, conformal)</td><td>Monte-Carlo joint-tail gate: skip a buy if the simulated chance of a month below &minus;10% is too high</td><td>Could not tell good buys from bad: skipped +2.10%, kept +2.29% (0.64)</td></tr>
+        <tr><td>AY<span class="st">Stage 55</span><span class="og known">Known</span></td><td>Regime models</td><td>Statistical jump model on the basket&rsquo;s downside statistics; skip buys in its &ldquo;bear&rdquo; state</td><td>Did not flag July 2021; the buys it skipped were the better ones (0.67)</td></tr>
+        <tr><td>AZ<span class="st">Stage 56</span><span class="og known">Known</span></td><td>Control</td><td>Number of open trades falls from three to one as recent volatility rises</td><td>July 2021 came out of a calm period; skipped buys were better (0.29)</td></tr>
+        <tr><td>BA<span class="st">Stage 57</span><span class="og known">Known</span></td><td>Crash risk</td><td>The same cap, driven by negative skew and downside volatility</td><td>One setting held the floor in all three years, but with 54 trades: one month of +5% in 2023 (0.30)</td></tr>
+        <tr><td>BB<span class="st">Stage 58</span><span class="og new">New</span></td><td>Crash risk</td><td>Keep every buy; use a 10% or 5% stop when skew is high</td><td>Cut good trades: high-skew buys fell from +1.8&ndash;3.0% to &minus;0.4&ndash;1.8% (0.41)</td></tr>
+        <tr><td>BC<span class="st">Stage 59</span><span class="og known">Known</span></td><td>Portfolio insurance</td><td>Close all of a month&rsquo;s open trades when its running total reaches the floor (CPPI-style)</td><td>Floor held at &minus;8% and &minus;6%, but the switch fired in 11&ndash;19 of 34 months and sold recoverable dips (0.08)</td></tr>
+        <tr><td>BD<span class="st">Stage 60</span><span class="og known">Known</span></td><td>Cross-asset trend</td><td>Time-series momentum sleeve: SPY, GLD and TLT bought on their own trend, next to the CNQ engine</td><td>Independent of CNQ (monthly correlation &minus;0.07 to &minus;0.33), but the fund trades made &minus;3.6% to +1.3% and all lost in 2022 (0.27)</td></tr>
+        <tr><td>BE<span class="st">Stage 61</span><span class="og known">Known</span></td><td>Fear premium</td><td>Buy SPY after a spike in VIXY (the &ldquo;fear gauge&rdquo;), next to the CNQ engine</td><td>Uncorrelated with CNQ, but +0.2&ndash;0.6% a trade at best and negative when bought a day later (0.46)</td></tr>
+        <tr><td>BF<span class="st">Stage 62</span><span class="og known">Known</span></td><td>Microstructure</td><td>Model Z&rsquo;s second stake bought by a limit order 1.5% or 3% below the first, instead of next morning</td><td>Dips were mostly noise: limit buys 3% down made +2.41% a trade against about +1.78% for Z&rsquo;s next-morning buy, but filled in only 21 of 28 months (0.53)</td></tr>
+        <tr><td>BG<span class="st">Stage 63</span><span class="og known">Known</span></td><td>Execution</td><td>BF&rsquo;s dip limit plus a buy-stop above the first buy, whichever fills first</td><td>Buys on strength made only +0.7&ndash;1.2% and crowded out the dip buys (0.39)</td></tr>
+        <tr><td>BH<span class="st">Stage 64</span><span class="og known">Known</span></td><td>Scaling in</td><td>Model Z plus extra stakes on dips 2&ndash;6% below the signal (a dip ladder)</td><td><strong>+2.31% a trade, 95.3% winners</strong> (6%-deep stakes +3.29%, none stopped), the first stable family (overfitting probability 0.04); but the same +5% months as Z (0.56) and a worse July 2021 (&minus;39%)</td></tr>
+        <tr><td>BI<span class="st">Stage 65</span><span class="og known">Known</span></td><td>Jump detection</td><td>Sell everything on a day the sector or CNQ jumps down (Lee&ndash;Mykland test with bipower volatility)</td><td>July 2021 was a four-day slide (&minus;13%), not a jump, so it was never flagged; the few trades sold would have recovered (0.56 at best, equal to Z)</td></tr>
+        <tr><td>BJ<span class="st">Stage 66</span><span class="og new">New</span></td><td>Risk budgeting</td><td>One price stop 10% below the signal for both stakes; the second stake only on a 5% dip, so total risk stays near the floor</td><td><strong>+2.59% a trade, 94.9% winners, every month within &minus;10%</strong>; the best chance yet of a year passing G, WR and S (0.94); but the dip came in only 11 of 28 months, so months of +5% were 2 / 2 / 5 (0.01)</td></tr>
       </tbody>
     </table></div>
-    <p style="font-size:13.5px;color:var(--muted);margin:12px 0 0">Write-ups: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/31_Models_AH_AK_New_Designs.md">docs/31</a> (AH&ndash;AK) to <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/68_Latest_RL_Designs_BT_to_BX.md">docs/68</a> (BT&ndash;BX); the field-by-field paper review behind AX&ndash;BN is <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/46_Field_by_Field_Paper_Review_and_Queue.md">docs/46</a>. Row-by-row detail is in the <a href="project-03-research.html">research record</a>.</p></div>
+    <p style="font-size:13.5px;color:var(--muted);margin:12px 0 0">Write-ups: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/31_Models_AH_AK_New_Designs.md">docs/31</a> (AH&ndash;AK) to <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/59_Model_BJ_Common_Stop_with_Dip_Stake.md">docs/59</a> (BJ); the field-by-field paper review behind AX&ndash;BN is <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/46_Field_by_Field_Paper_Review_and_Queue.md">docs/46</a>. Row-by-row detail is in the <a href="project-03-research.html">research record</a>.</p></div>
     <div class="m2" style="margin-top:12px">
       <div class="card"><h3 style="margin:0 0 6px">What the loop found</h3><ul style="margin:0;padding-left:18px;font-size:14.5px">
         <li>Refiners add good trades (AQ), but they crash with CNQ on the same days.</li>
@@ -228,6 +237,45 @@ main code{overflow-wrap:anywhere}
         <li>Model Z&rsquo;s dips after a signal are noise: stakes bought on them are the best trades (BF, BH). The whole remaining gap is one kind of month: a sector slide over a few days right after a signal (July 2021). It is not a jump (BI), and a 10% price stop with a dip stake holds the floor but leaves too few +5% months (BJ).</li>
         <li>No warning signal came before the crash months: volatility, skew, regimes and joint-tail risk all looked calm before July 2021.</li>
         <li>The &minus;10% floor can always be engineered (AI, AS, AT, BA, BC), but only by trading less or by selling dips the strategy needs.</li>
+      </ul></div>
+      <div class="card"><h3 style="margin:0 0 6px">Why the next phase turned to RL</h3><ul style="margin:0;padding-left:18px;font-size:14.5px">
+        <li>The open question had become a sequence of decisions, not a forecast: how many stakes to add, when, and when to leave, given the month so far and the year so far.</li>
+        <li>Reinforcement learning is the field built for that kind of question, so the owner asked for RL methods, then for two deep reviews of the RL literature.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section id="rl">
+    <h2>Phase 6 &middot; Reinforcement learning (models BK&ndash;BX)</h2>
+    <p class="sub">December 3, 2026, Stages 67&ndash;73. Eighteen RL and online-learning methods in all (four earlier: PPO, Hedge and Thompson in Stage 20, and AV). Two reviews of the RL literature (<a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/64_RL_Research_Review_and_New_Designs.md">docs/64</a>, <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/67_Latest_RL_Models_Review_and_Designs_BT_BX.md">docs/67</a>) proposed ten designs, built as BO&ndash;BX. All stops of BT&ndash;BX were 10% or less, and every model used in a month was fitted only on what was known before it.</p>
+    <div class="card"><div class="table-scroll"><table class="loopt">
+      <thead><tr><th>Model</th><th>Field</th><th>Idea</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>BK<span class="st">Stage 67</span><span class="og known">Known</span></td><td>RL: contextual bandits</td><td>LinUCB and UCB1 learn, signal by signal from past results only, which second stake to buy: none, next morning, a 3% dip, or a 3%/6% ladder</td><td>UCB1 on CNQ: <strong>96.4&ndash;96.6% winners, +2.5% a trade</strong>, July 2021 &minus;24%; but its learning year 2021 had only 4 months of +5% (0.52)</td></tr>
+        <tr><td>BL<span class="st">Stage 68</span><span class="og known">Known</span></td><td>RL: optimal stopping</td><td>Exits learned by approximate dynamic programming on past trades (Longstaff&ndash;Schwartz style), risk-neutral or risk-averse</td><td>Learned to hold; risk-averse policies sold recoverable dips (+0.4&ndash;0.7% a trade); July 2021 untouched (0.54 at best)</td></tr>
+        <tr><td>BM<span class="st">Stage 69</span><span class="og known">Known</span></td><td>RL: constrained (RCPO)</td><td>A learner chooses the stake set each month with a bonus for +5% months and a learned price on months below &minus;10%</td><td><strong>Beat model Z: chance of a passing year 0.62</strong>, +2.70% a trade, 97.5% winners; chose the dip ladder by itself. July 2021 &minus;24%: the floor cannot be learned before its first breach</td></tr>
+        <tr><td>BN<span class="st">Stage 70</span><span class="og new">New</span></td><td>RL: distributional</td><td>Chooses the stake set that maximises P(+5% month) &minus; P(month below &minus;10%), from each action&rsquo;s learned distribution</td><td>Never tried the dip actions (no optimism); held one stake until the first loss: July 2021 &minus;15%, 98.0% winners (0.57)</td></tr>
+        <tr class="run"><td>Audit<span class="st">Stage 71</span></td><td>RL research review</td><td>After a deep review of RL research (docs/64): could the first two sessions after a signal tell July 2021 from the dips that recovered?</td><td><strong>No.</strong> The sector&rsquo;s two-day fall was &minus;2.0 standard deviations in July 2021 and &minus;1.9 in a winning month; all peers were down in five winning signals too. On this sector no early-warning RL design can honestly beat about 0.62</td></tr>
+        <tr><td>BO<span class="st">Stage 72</span><span class="og new">New</span></td><td>RL: shielding</td><td>SLIDE-GUARD: exit both stakes when the sector confirms a slide; optionally a learned safety critic (Recovery-RL style), on a stress simulator</td><td>A rule-only guard brought July 2021 to &minus;10.0% but sold recoverable dips (a &minus;13.9% month in 2022; 0.20). The learned critic fired in most months (+0.2&ndash;0.8% a trade)</td></tr>
+        <tr><td>BP<span class="st">Stage 72</span><span class="og new">New</span></td><td>RL: belief</td><td>BELIEF-ADD: buy the second stake only while the belief that a slide has started is low</td><td>Kept the critic guard on and inherited its false alarms: +0.1&ndash;0.2% a trade (0.00)</td></tr>
+        <tr><td>BQ<span class="st">Stage 72</span><span class="og known">Known</span></td><td>RL: budgeted planning</td><td>SAUTE-YEAR: exact year planner over months left, +5% months needed and losing months allowed, with a shield</td><td>The shield blocked every two-stake profile, so it always played one stake: 0 / 0 / 3 months of +5% (0.00)</td></tr>
+        <tr><td>BR<span class="st">Stage 72</span><span class="og new">New</span></td><td>RL: robust</td><td>ADVERSARY-CERT: every simulated month gets a slide; certify a candidate only if it holds the floor and does not lose months against the ladder</td><td>Certified none (&ldquo;No Solution Found&rdquo;): the guards that held July 2021 lost 4&ndash;23 months against BM; BM stays</td></tr>
+        <tr><td>BS<span class="st">Stage 72</span><span class="og new">New</span></td><td>RL: bandit</td><td>OPT-GOAL / PESS-FLOOR: optimistic about +5% months, pessimistic about the floor (the fixed BN)</td><td>Inherited the guard: +0.3% a trade, almost no months of +5% (0.00)</td></tr>
+        <tr><td>BT<span class="st">Stage 73</span><span class="og known">Known</span></td><td>RL: evolution strategies</td><td>SCORECARD-ES: CMA-ES searches a stake-and-stop rule that maximises the simulated chance of a passing year</td><td>The simulator as specified gave every rule a pass chance of 0 (random-day starts, slides counted twice), so the search had nothing to climb (0.08)</td></tr>
+        <tr><td>BT2<span class="st">Stage 73b</span><span class="og known">Known</span></td><td>RL: evolution strategies</td><td>BT re-run once on a corrected simulator that starts each month on a real signal day</td><td><strong>0.59</strong>, above Z; but 2021 had no earlier signals to learn from, so July 2021 stayed at &minus;20%</td></tr>
+        <tr><td>BU<span class="st">Stage 73</span><span class="og known">Known</span></td><td>RL: ensembles</td><td>PRIOR-ENSEMBLE: 30 bootstrapped tree models with random priors add the second stake only when even the pessimistic estimate is positive</td><td><strong>Every month within &minus;10%</strong> in all 8 settings, but it seldom added stake 2: 0&ndash;4 months of +5% a year (0.0005)</td></tr>
+        <tr><td>BV<span class="st">Stage 73</span><span class="og known">Known</span></td><td>RL: conformal</td><td>CONFORMAL-DIAL: an aggressiveness dial from one stake up to the ladder, moved by conformal decision theory</td><td><strong>Every month within &minus;10%</strong> in all 8 settings; the dial stayed near one stake: 0&ndash;4 months of +5% (0.013)</td></tr>
+        <tr><td>BW<span class="st">Stage 73</span><span class="og known">Known</span></td><td>RL: outcome-conditioned</td><td>ESPER-CLONE: choose the stake mode from cluster-average outcomes of similar past signals, then clone the choice</td><td><strong>0.60</strong>, close to BM; chose the same mode in July 2021 as in its winning months (&minus;20%)</td></tr>
+        <tr><td>BX<span class="st">Stage 73</span><span class="og known">Known</span></td><td>RL: in-context</td><td>DPT-YEAR: a policy meta-trained on simulated years that reads the year so far and picks the month&rsquo;s profile</td><td>Skipped almost all of 2021 (1 month of +5%), matched Z in 2022&ndash;23 (0.47)</td></tr>
+      </tbody>
+    </table></div>
+    <p style="font-size:13.5px;color:var(--muted);margin:12px 0 0">Write-ups: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/60_Model_BK_Contextual_Bandit_Second_Stake.md">docs/60</a> (BK) to <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/63_Model_BN_Goal_Probability_RL.md">docs/63</a> (BN), <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/65_Dip_Audit_of_Model_Z_Signals.md">docs/65</a> (audit), <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/66_Report_Designs_BO_to_BS.md">docs/66</a> (BO&ndash;BS) and <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/68_Latest_RL_Designs_BT_to_BX.md">docs/68</a> (BT&ndash;BX).</p></div>
+    <div class="m2" style="margin-top:12px">
+      <div class="card"><h3 style="margin:0 0 6px">What RL found</h3><ul style="margin:0;padding-left:18px;font-size:14.5px">
+        <li>The best learner (BM, constrained RL) beat model Z on the training years: a chance of a passing year of 0.62 against 0.56. It picked the dip ladder by itself.</li>
+        <li>No learner can learn the floor before its first breach: July 2021 was the first slide in the data, so every one lost there.</li>
+        <li>By session 2, July 2021 looked like the dips that recovered (the audit). Every design that protected it also sold winning dips or played one stake.</li>
+        <li>The trade-off held in every RL design from BM on: floor-holders (BU, BV, guarded BO&ndash;BS) lost the +5% months; +5% keepers (BM, BT2, BW, BX) lost July 2021.</li>
       </ul></div>
       <div class="card"><h3 style="margin:0 0 6px">What that leaves</h3><ul style="margin:0;padding-left:18px;font-size:14.5px">
         <li>Good trades that do not depend on oil and move as much as CNQ: single stocks in another sector, with signals that have real skill there (needs new data).</li>
@@ -242,60 +290,129 @@ main code{overflow-wrap:anywhere}
 
   <section id="methods">
     <h2>Methods tested, by field</h2>
-    <p class="sub">Grouped by the kind of idea, with the stage or model where each was tried. Every method was trained on 2020&ndash;2023 only.</p>
-    <div class="m2">
-      <div class="card mcard"><div class="k">Rules and classic systems</div><h3>Hand-built and textbook strategies</h3><ul>
-        <li>Zone-bounce day-trading rules V1&ndash;V7.1: opening range, prior-day levels, candle confirmation (Stages 1&ndash;10)</li>
-        <li>Donchian channel breakout (&ldquo;Turtle&rdquo;), long-only and long + short; percent-of-price stops and targets (Stage 11)</li>
-        <li>Dip-timed campaign (P), trend-following short side (Q), two-sided campaign (AH)</li>
-        <li>Oil-event engine around the weekly EIA report; short-term reversal (RSI(2)) as a second engine (Stages 26, 27)</li>
-        <li>Winners-only chains, pullback re-buys, fresh-signal entries, limit-order entries, dip ladders (AN, AO, AP, BF, BG, BH)</li>
-        <li>Oil-market, credit, fear and tail-risk filters; defined-risk option spreads, model-priced (Stages 30, 32, 33)</li>
-      </ul></div>
-      <div class="card mcard"><div class="k">Machine learning</div><h3>Gradient-boosted trees and linear models</h3><ul>
-        <li>Gradient-boosted classifier on zone touches (Stage 8, Rule OR / AND model)</li>
-        <li>Field-Fusion GBM over 33 physics and signal features (B); Peer-Fusion GBM on six oil stocks (E, L and the campaigns built on it)</li>
-        <li>Macro-fusion GBM with 51 market features (Stage 14, model R), with each added stock&rsquo;s own forecast (AQ, AR)</li>
-        <li>Ridge model, ensembles, meta-labelling, conformal and quantile forecasts (D, G, Stage 15)</li>
-        <li>Symbolic regression, Gaussian processes, Hedge weights, Thompson-sampling bandit (Stage 20)</li>
-        <li>Triple-barrier labels with uniqueness weights, and a drift switch (Stage 28)</li>
-      </ul></div>
-      <div class="card mcard"><div class="k">Deep learning and reinforcement learning</div><h3>Transformers, sequence models, agents</h3><ul>
-        <li>PatchTST-style encoder self-trained on CNQ&rsquo;s 5-minute bars, then a linear probe (C)</li>
-        <li>Cross-asset transformers: inside ensemble G, and stocks-as-tokens on the trade label (AU)</li>
-        <li>LSTM, TCN, N-BEATS, N-HiTS, PatchTST and a temporal fusion transformer on 60-day sequences (Stage 20)</li>
-        <li>CNNs on chart pictures: 20-day daily and two-day 5-minute charts (Stage 20)</li>
-        <li>Reinforcement learning: PPO rewarded on the four goals, Hedge and Thompson bandits (Stage 20); engine choice by exponential weights (AV); LinUCB and UCB1 contextual bandits for the second stake (BK); optimal-stopping exits by approximate dynamic programming (BL); constrained RL with a learned price on floor breaches (BM); distributional goal-probability RL (BN); slide guard, belief-gated stake, Saute year planner, adversarial certification and optimistic-goal bandit (BO&ndash;BS); CMA-ES on the yearly score, randomized-prior ensemble, conformal dial, ESPER cloning and a decision-pretrained year policy (BT&ndash;BX)</li>
-        <li>Pattern recognition from the 11 screenshots was ruled out: far too few images to train a network</li>
-      </ul></div>
-      <div class="card mcard"><div class="k">Maths, physics, engineering</div><h3>Models of how prices move</h3><ul>
-        <li>Kalman filter for an equilibrium price; Ornstein&ndash;Uhlenbeck &ldquo;spring&rdquo; (A, F); Kalman oil beta (Stage 15, AL)</li>
-        <li>Hurst exponent, permutation entropy, rough-path signatures, wavelets, Hawkes jumps, transfer entropy</li>
-        <li>First-passage exits: sell at a target small next to the monthly swing (I, J, M, O)</li>
-        <li>Bayesian online change points (Z), hidden Markov regimes, statistical jump model (AY)</li>
-        <li>Absorption ratio of the correlation matrix, from random-matrix physics (AW)</li>
-        <li>Volatility-sized targets, stops and stakes (Stage 25); extreme-value (generalised Pareto) stops (Stage 32)</li>
-      </ul></div>
-      <div class="card mcard"><div class="k">Risk and portfolio engineering</div><h3>Controlling the month, not the trade</h3><ul>
-        <li>Monthly +5% profit lock, scale-out, capped open risk (Stages 24, 25b)</li>
-        <li>Sector hedge with a Kalman beta (V), hedge switch (W), basket of six oil stocks (Stage 19)</li>
-        <li>Monthly loss budget, one or two slots, price grid, pooled stop (AI, AJ, AK, AM, AS, AT)</li>
-        <li>Monte-Carlo joint-tail gate from CVaR and conformal risk control (AX)</li>
-        <li>Open-trade caps scaled by volatility or negative skew; skew-dependent stops (AZ, BA, BB)</li>
-        <li>Month-level portfolio insurance, CPPI-style kill switch (BC)</li>
-        <li>Jump-test crash exit (BI); one price stop shared by two stakes, the second on a dip (BJ)</li>
-        <li>Independent sleeves: cross-asset trend in SPY, GLD, TLT (BD); buying the fear spike in SPY (BE)</li>
-      </ul></div>
-      <div class="card mcard"><div class="k">Validation</div><h3>Checks that keep the results honest</h3><ul>
-        <li>Walk-forward training with purged labels; one frozen run per model on the test years</li>
-        <li>No-skill line: buy on every day with the same exit</li>
-        <li>Peer-stock check, shifted-entry check, leave-one-stock-out check</li>
-        <li>Deflated Sharpe ratio, probability of backtest overfitting, White&rsquo;s reality check (Stage 22)</li>
-        <li>Block bootstrap of the chance of a passing year; Gate F (Stage 22)</li>
-        <li>Leak checks: features identical with the test years cut and not cut</li>
-      </ul></div>
+    <p class="sub">Every model and method, grouped by the kind of idea, with the stage where it was tried and where it came from. Each was trained on 2020&ndash;2023 only. Results are in the stage list and the loop tables above.</p>
+    <div class="ogkey">
+      <div class="card"><span class="og known">Known method</span><p>A published method or common trading practice, used largely as published. The source is named; what this project added is the setting and the goals it was scored on.</p></div>
+      <div class="card"><span class="og new">New design</span><p>Designed in this project, usually by combining or changing known parts. No published version was found in the project&rsquo;s literature reviews (docs/20, 46, 64, 67). That is not a guarantee nobody has tried it.</p></div>
+      <div class="card ogcount"><div><b>32</b><span>new designs</span></div><div><b>63</b><span>known methods</span></div><div><b>95</b><span>entries in all</span></div></div>
     </div>
+    <div class="ogf" role="group" aria-label="Show"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="n" aria-pressed="false">New designs</button><button type="button" data-f="k" aria-pressed="false">Known methods</button></div>
+    <div class="card"><div class="table-scroll"><table class="mtab">
+      <thead><tr><th>Model &middot; stage</th><th>What it is</th><th>Origin</th><th>Built on</th></tr></thead>
+      <tbody>
+        <tr class="fh"><td colspan="4"><b>Hand rules and classic systems</b> <span>Rule-based entries and exits, written by hand or taken from trading practice &middot; 2 new, 7 known</span></td></tr>
+        <tr data-og="n"><td class="mm">V1&ndash;V7.1<span>St 1&ndash;10</span></td><td>Zone-bounce day-trading rules from the owner&rsquo;s chart zones: opening range, prior-day levels, candle confirmation</td><td><span class="og new">New design</span></td><td class="bs">the owner&rsquo;s own zones; support/resistance is a classic idea</td></tr>
+        <tr data-og="n"><td class="mm">V7.1 %<span>St 11</span></td><td>V7.1 with stops and targets as a percent of price</td><td><span class="og new">New design</span></td><td class="bs">variant of V7.1</td></tr>
+        <tr data-og="k"><td class="mm">Donchian<span>St 11</span></td><td>Channel breakout swing system, long-only and long + short</td><td><span class="og known">Known method</span></td><td class="bs">Donchian channels; &ldquo;Turtle&rdquo; rules</td></tr>
+        <tr data-og="k"><td class="mm">P<span>St 13</span></td><td>Dip-timed campaign: first day 5% below the 10-day high</td><td><span class="og known">Known method</span></td><td class="bs">buy-the-dip after a pullback</td></tr>
+        <tr data-og="k"><td class="mm">Q<span>St 13</span></td><td>Long when the trend is up, short when it is down</td><td><span class="og known">Known method</span></td><td class="bs">trend following</td></tr>
+        <tr data-og="k"><td class="mm">&mdash;<span>St 26</span></td><td>Oil-event engine around the weekly EIA inventory report</td><td><span class="og known">Known method</span></td><td class="bs">event-driven trading on inventory surprises</td></tr>
+        <tr data-og="k"><td class="mm">&mdash;<span>St 27</span></td><td>Short-term reversal as a second engine</td><td><span class="og known">Known method</span></td><td class="bs">Connors RSI(2)</td></tr>
+        <tr data-og="k"><td class="mm">AH<span>St 36</span></td><td>Model Z plus a short campaign when the forecast ranks low</td><td><span class="og known">Known method</span></td><td class="bs">long/short on forecast ranks</td></tr>
+        <tr data-og="k"><td class="mm">AP<span>St 44</span></td><td>Buy whenever the forecast newly turns strong</td><td><span class="og known">Known method</span></td><td class="bs">signal-crossing entries</td></tr>
+        <tr class="fh"><td colspan="4"><b>Machine learning</b> <span>Gradient-boosted trees, linear models, ensembles and labelling methods &middot; 2 new, 10 known</span></td></tr>
+        <tr data-og="k"><td class="mm">Rule OR / AND<span>St 8&ndash;10</span></td><td>Gradient-boosted classifier on zone touches, combined with the rule</td><td><span class="og known">Known method</span></td><td class="bs">ML filter on a trading rule</td></tr>
+        <tr data-og="n"><td class="mm">B<span>St 12</span></td><td>Field-Fusion GBM over 33 features from physics, signal processing and statistics</td><td><span class="og new">New design</span></td><td class="bs">own cross-field feature set; GBM is known</td></tr>
+        <tr data-og="n"><td class="mm">D<span>St 12</span></td><td>Fusion gate: the physics rule (A) vetoed by the tree model</td><td><span class="og new">New design</span></td><td class="bs">own combination</td></tr>
+        <tr data-og="k"><td class="mm">E<span>St 13</span></td><td>Peer-Fusion GBM trained on six oil stocks together</td><td><span class="og known">Known method</span></td><td class="bs">pooled panel GBM (Gu, Kelly &amp; Xiu 2020)</td></tr>
+        <tr data-og="k"><td class="mm">G<span>St 13</span></td><td>Ensemble of trees, ridge and a cross-asset transformer, ranks averaged</td><td><span class="og known">Known method</span></td><td class="bs">rank-averaged ensemble</td></tr>
+        <tr data-og="k"><td class="mm">H, L<span>St 13</span></td><td>Model E with a target and stop (H) or a 5% stop (L)</td><td><span class="og known">Known method</span></td><td class="bs">fixed bracket exits</td></tr>
+        <tr data-og="k"><td class="mm">R<span>St 14</span></td><td>Macro-fusion GBM with 51 market features (oil curve, Brent, gas, refiners, currency, credit, volatility)</td><td><span class="og known">Known method</span></td><td class="bs">GBM on macro features</td></tr>
+        <tr data-og="k"><td class="mm">T<span>St 15</span></td><td>Campaign on a forecast with wavelet features</td><td><span class="og known">Known method</span></td><td class="bs">wavelet multi-scale features</td></tr>
+        <tr data-og="k"><td class="mm">U<span>St 15</span></td><td>Meta-labelling: a second model vets each signal</td><td><span class="og known">Known method</span></td><td class="bs">meta-labelling (L&oacute;pez de Prado 2018)</td></tr>
+        <tr data-og="k"><td class="mm">&mdash;<span>St 15</span></td><td>Conformal prediction filter; quantile forecasts for targets and stops</td><td><span class="og known">Known method</span></td><td class="bs">split conformal; quantile regression</td></tr>
+        <tr data-og="k"><td class="mm">&mdash;<span>St 20</span></td><td>Symbolic regression, Gaussian processes</td><td><span class="og known">Known method</span></td><td class="bs">genetic programming; GP regression</td></tr>
+        <tr data-og="k"><td class="mm">AE<span>St 28</span></td><td>Triple-barrier labels with uniqueness weights, and a drift switch</td><td><span class="og known">Known method</span></td><td class="bs">L&oacute;pez de Prado 2018</td></tr>
+        <tr class="fh"><td colspan="4"><b>Deep learning</b> <span>Sequence models, transformers and image models &middot; 0 new, 7 known</span></td></tr>
+        <tr data-og="k"><td class="mm">C<span>St 12</span></td><td>PatchTST-style encoder self-trained on 5-minute bars, then a linear probe</td><td><span class="og known">Known method</span></td><td class="bs">PatchTST (Nie et al. 2023)</td></tr>
+        <tr data-og="k"><td class="mm">in G<span>St 13</span></td><td>Small cross-asset transformer reading six stocks, oil and the sector</td><td><span class="og known">Known method</span></td><td class="bs">cross-asset attention</td></tr>
+        <tr data-og="k"><td class="mm">Y<span>St 20</span></td><td>LSTM forecast driving a monthly campaign</td><td><span class="og known">Known method</span></td><td class="bs">LSTM (Hochreiter &amp; Schmidhuber 1997)</td></tr>
+        <tr data-og="k"><td class="mm">&mdash;<span>St 20</span></td><td>TCN, N-BEATS, N-HiTS, PatchTST, temporal fusion transformer</td><td><span class="og known">Known method</span></td><td class="bs">published architectures</td></tr>
+        <tr data-og="k"><td class="mm">&mdash;<span>St 20</span></td><td>CNNs on 20-day and two-day chart pictures</td><td><span class="og known">Known method</span></td><td class="bs">Jiang, Kelly &amp; Xiu 2023</td></tr>
+        <tr data-og="k"><td class="mm">&mdash;<span>St 20</span></td><td>Synthetic training data: block resampling and TimeGAN</td><td><span class="og known">Known method</span></td><td class="bs">TimeGAN (Yoon et al. 2019)</td></tr>
+        <tr data-og="k"><td class="mm">AU<span>St 50</span></td><td>Stocks-as-tokens transformer trained on &ldquo;+3% before &minus;10%&rdquo;</td><td><span class="og known">Known method</span></td><td class="bs">cross-sectional attention</td></tr>
+        <tr class="fh"><td colspan="4"><b>Reinforcement learning and online learning</b> <span>Agents and bandits that learn which stakes, exits or engines to use; 18 methods &middot; 5 new, 12 known</span></td></tr>
+        <tr data-og="k"><td class="mm">&mdash;<span>St 20</span></td><td>PPO agent rewarded on the four goals</td><td><span class="og known">Known method</span></td><td class="bs">PPO (Schulman et al. 2017)</td></tr>
+        <tr data-og="k"><td class="mm">&mdash;<span>St 20</span></td><td>Hedge weights and a Thompson-sampling bandit over signals</td><td><span class="og known">Known method</span></td><td class="bs">Freund &amp; Schapire; Thompson sampling</td></tr>
+        <tr data-og="k"><td class="mm">AV<span>St 51</span></td><td>Each month, choose the engine (Z, AQ, AT, AS) by exponential weights</td><td><span class="og known">Known method</span></td><td class="bs">Hedge / exponential weights</td></tr>
+        <tr data-og="k"><td class="mm">BK<span>St 67</span></td><td>LinUCB and UCB1 choose the second stake, signal by signal</td><td><span class="og known">Known method</span></td><td class="bs">Li et al. 2010; Auer et al. 2002</td></tr>
+        <tr data-og="k"><td class="mm">BL<span>St 68</span></td><td>Exits learned by approximate dynamic programming on past trades</td><td><span class="og known">Known method</span></td><td class="bs">Longstaff &amp; Schwartz 2001</td></tr>
+        <tr data-og="k"><td class="mm">BM<span>St 69</span></td><td>Constrained RL: bonus for +5% months, learned price on months below &minus;10%</td><td><span class="og known">Known method</span></td><td class="bs">RCPO (Tessler et al. 2019)</td></tr>
+        <tr data-og="n"><td class="mm">BN<span>St 70</span></td><td>Goal-probability RL: Dirichlet beliefs over month outcomes, maximise P(+5%) &minus; P(breach)</td><td><span class="og new">New design</span></td><td class="bs">distributional bandit built for the yearly goal</td></tr>
+        <tr data-og="n"><td class="mm">BO<span>St 72</span></td><td>SLIDE-GUARD: exit both stakes on a sector-confirmed slide, with a learned safety critic</td><td><span class="og new">New design</span></td><td class="bs">after Recovery RL (Thananjeyan et al. 2021)</td></tr>
+        <tr data-og="n"><td class="mm">BP<span>St 72</span></td><td>BELIEF-ADD: time the second stake by the belief that a slide has started</td><td><span class="og new">New design</span></td><td class="bs">after Bayes-adaptive RL / PEARL</td></tr>
+        <tr data-og="k"><td class="mm">BQ<span>St 72</span></td><td>SAUTE-YEAR: year planner with budget states and a hard shield</td><td><span class="og known">Known method</span></td><td class="bs">Saute RL (Sootla et al. 2022) with exact DP</td></tr>
+        <tr data-og="n"><td class="mm">BR<span>St 72</span></td><td>ADVERSARY-CERT: adversarial stress test, certify or keep the incumbent</td><td><span class="og new">New design</span></td><td class="bs">robust adversarial RL + Seldonian-style fallback</td></tr>
+        <tr data-og="n"><td class="mm">BS<span>St 72</span></td><td>OPT-GOAL / PESS-FLOOR: optimistic on +5% months, pessimistic on the floor</td><td><span class="og new">New design</span></td><td class="bs">satisficing bandit built for goal 4</td></tr>
+        <tr data-og="k"><td class="mm">BT, BT2<span>St 73</span></td><td>SCORECARD-ES: CMA-ES optimising the yearly goal score in a simulator</td><td><span class="og known">Known method</span></td><td class="bs">CMA-ES (Hansen); OpenAI ES</td></tr>
+        <tr data-og="k"><td class="mm">BU<span>St 73</span></td><td>PRIOR-ENSEMBLE: 30 bootstrapped trees with random priors gate the second stake</td><td><span class="og known">Known method</span></td><td class="bs">randomized priors (Osband et al. 2018); REDQ</td></tr>
+        <tr data-og="k"><td class="mm">BV<span>St 73</span></td><td>CONFORMAL-DIAL: aggressiveness dial moved by conformal decision theory</td><td><span class="og known">Known method</span></td><td class="bs">Lekeufack et al. 2023; conformal risk control</td></tr>
+        <tr data-og="k"><td class="mm">BW<span>St 73</span></td><td>ESPER-CLONE: stake mode cloned from cluster-average outcomes</td><td><span class="og known">Known method</span></td><td class="bs">ESPER (Paster et al. 2022)</td></tr>
+        <tr data-og="k"><td class="mm">BX<span>St 73</span></td><td>DPT-YEAR: in-context year policy meta-trained on simulated years</td><td><span class="og known">Known method</span></td><td class="bs">Decision-Pretrained Transformer (Lee et al. 2023)</td></tr>
+        <tr class="fh"><td colspan="4"><b>Maths, physics and signal processing</b> <span>Models of how prices move, regimes and jumps &middot; 2 new, 7 known</span></td></tr>
+        <tr data-og="k"><td class="mm">A<span>St 12</span></td><td>Spring-release rule: Kalman equilibrium price with Ornstein&ndash;Uhlenbeck reversion</td><td><span class="og known">Known method</span></td><td class="bs">OU mean reversion</td></tr>
+        <tr data-og="k"><td class="mm">F<span>St 13</span></td><td>Peer-and-oil spring: buy or sell when CNQ strays from peers and oil</td><td><span class="og known">Known method</span></td><td class="bs">residual stat-arb (Avellaneda &amp; Lee 2010)</td></tr>
+        <tr data-og="k"><td class="mm">&mdash;<span>St 12</span></td><td>Hurst exponent, permutation entropy, rough-path signatures as features</td><td><span class="og known">Known method</span></td><td class="bs">published estimators</td></tr>
+        <tr data-og="k"><td class="mm">&mdash;<span>St 15</span></td><td>Hidden Markov regimes, Hawkes jumps, transfer entropy, Kalman oil beta, model-predictive exits</td><td><span class="og known">Known method</span></td><td class="bs">published methods</td></tr>
+        <tr data-og="n"><td class="mm">Z<span>St 20</span></td><td>Regime-age campaign: trade model R only when a change-point detector says the regime is settled</td><td><span class="og new">New design</span></td><td class="bs">BOCPD (Adams &amp; MacKay 2007) used as a filter</td></tr>
+        <tr data-og="n"><td class="mm">AW<span>St 52</span></td><td>Fragility switch: absorption ratio of 26 symbols chooses AQ (calm) or AT (fragile)</td><td><span class="og new">New design</span></td><td class="bs">absorption ratio (Kritzman et al. 2011)</td></tr>
+        <tr data-og="k"><td class="mm">AY<span>St 55</span></td><td>Statistical jump model; skip buys in its &ldquo;bear&rdquo; state</td><td><span class="og known">Known method</span></td><td class="bs">Nystrup et al.; Shu &amp; Mulvey 2024</td></tr>
+        <tr data-og="k"><td class="mm">BI<span>St 65</span></td><td>Sell on a jump day of the sector or CNQ</td><td><span class="og known">Known method</span></td><td class="bs">Lee &amp; Mykland 2008 jump test</td></tr>
+        <tr data-og="k"><td class="mm">&mdash;<span>St 32</span></td><td>Extreme-value (generalised Pareto) stops; downside semivariance filter (AG)</td><td><span class="og known">Known method</span></td><td class="bs">EVT; semivariance</td></tr>
+        <tr class="fh"><td colspan="4"><b>Campaign and exit design</b> <span>When to buy within the month and how to sell &middot; 8 new, 5 known</span></td></tr>
+        <tr data-og="n"><td class="mm">I<span>St 13</span></td><td>First-passage campaign: forecast above its median, 2% target, no stop</td><td><span class="og new">New design</span></td><td class="bs">own design</td></tr>
+        <tr data-og="n"><td class="mm">J<span>St 13</span></td><td>One trade a month on the first strong forecast day, +4% target</td><td><span class="og new">New design</span></td><td class="bs">own design</td></tr>
+        <tr data-og="n"><td class="mm">K, M<span>St 13</span></td><td>J with a 5% stop (K) or a 15% stop (M)</td><td><span class="og new">New design</span></td><td class="bs">variants of J</td></tr>
+        <tr data-og="n"><td class="mm">N<span>St 13</span></td><td>Two trades a month, one per half-month</td><td><span class="og new">New design</span></td><td class="bs">own design</td></tr>
+        <tr data-og="n"><td class="mm">O<span>St 13</span></td><td>One signal, two buys at different times</td><td><span class="og new">New design</span></td><td class="bs">own design</td></tr>
+        <tr data-og="n"><td class="mm">X<span>St 18</span></td><td>One trade a month sized to make +5% alone</td><td><span class="og new">New design</span></td><td class="bs">own probe</td></tr>
+        <tr data-og="n"><td class="mm">AA<span>St 21</span></td><td>Guarded pyramid: three forecasts, regime filter, second buy only once the first wins</td><td><span class="og new">New design</span></td><td class="bs">own design</td></tr>
+        <tr data-og="k"><td class="mm">AB<span>St 25</span></td><td>Targets and stops sized to the 20-day range; break-even and decaying targets</td><td><span class="og known">Known method</span></td><td class="bs">ATR-sized exits</td></tr>
+        <tr data-og="k"><td class="mm">AD<span>St 25</span></td><td>Stakes scaled to volatility</td><td><span class="og known">Known method</span></td><td class="bs">volatility targeting</td></tr>
+        <tr data-og="n"><td class="mm">AN, AO<span>St 42&ndash;43</span></td><td>Buy again only after a win, or after a win and a 2&ndash;3% pullback</td><td><span class="og new">New design</span></td><td class="bs">own sequencing rules</td></tr>
+        <tr data-og="k"><td class="mm">BF<span>St 62</span></td><td>Second stake by a limit order below the first</td><td><span class="og known">Known method</span></td><td class="bs">limit-order entry</td></tr>
+        <tr data-og="k"><td class="mm">BG<span>St 63</span></td><td>Dip limit or buy-stop above, whichever fills first</td><td><span class="og known">Known method</span></td><td class="bs">one-cancels-other bracket</td></tr>
+        <tr data-og="k"><td class="mm">BH<span>St 64</span></td><td>Dip ladder: extra stakes 3% and 6% below the signal</td><td><span class="og known">Known method</span></td><td class="bs">scaling in</td></tr>
+        <tr class="fh"><td colspan="4"><b>Risk and money management</b> <span>Controlling the month, not just the trade &middot; 8 new, 8 known</span></td></tr>
+        <tr data-og="k"><td class="mm">V<span>St 16</span></td><td>CNQ against its sector: long CNQ, short a Kalman-beta amount of XLE</td><td><span class="og known">Known method</span></td><td class="bs">beta-hedged pair</td></tr>
+        <tr data-og="n"><td class="mm">W<span>St 17</span></td><td>Three engines with a hedge switch</td><td><span class="og new">New design</span></td><td class="bs">own design</td></tr>
+        <tr data-og="k"><td class="mm">&mdash;<span>St 24</span></td><td>+5% monthly profit lock and partial profit taking</td><td><span class="og known">Known method</span></td><td class="bs">profit lock; scale-out</td></tr>
+        <tr data-og="n"><td class="mm">AC<span>St 25b</span></td><td>Many-trade engine with open risk capped</td><td><span class="og new">New design</span></td><td class="bs">own design</td></tr>
+        <tr data-og="n"><td class="mm">AI, AJ<span>St 37&ndash;38</span></td><td>One trade at a time; each stop = 10% plus the month&rsquo;s banked profit</td><td><span class="og new">New design</span></td><td class="bs">own monthly loss budget</td></tr>
+        <tr data-og="k"><td class="mm">AK<span>St 39</span></td><td>Budgeted price grid</td><td><span class="og known">Known method</span></td><td class="bs">grid trading</td></tr>
+        <tr data-og="n"><td class="mm">AM<span>St 41</span></td><td>Two buys under one shared stop at the month&rsquo;s budget</td><td><span class="og new">New design</span></td><td class="bs">own design</td></tr>
+        <tr data-og="n"><td class="mm">AS, AT<span>St 48&ndash;49</span></td><td>One or two trade slots across stocks; AT is the owner&rsquo;s &ldquo;middle design&rdquo;</td><td><span class="og new">New design</span></td><td class="bs">own designs</td></tr>
+        <tr data-og="n"><td class="mm">AX<span>St 54</span></td><td>Monte-Carlo joint-tail gate on each buy</td><td><span class="og new">New design</span></td><td class="bs">from CVaR and conformal risk control</td></tr>
+        <tr data-og="k"><td class="mm">AZ<span>St 56</span></td><td>Open-trade cap scaled by volatility</td><td><span class="og known">Known method</span></td><td class="bs">volatility-managed exposure (Moreira &amp; Muir 2017)</td></tr>
+        <tr data-og="k"><td class="mm">BA<span>St 57</span></td><td>Open-trade cap scaled by negative skew and downside volatility</td><td><span class="og known">Known method</span></td><td class="bs">crash-risk exposure</td></tr>
+        <tr data-og="n"><td class="mm">BB<span>St 58</span></td><td>Keep every buy; smaller stop when skew is high</td><td><span class="og new">New design</span></td><td class="bs">own design</td></tr>
+        <tr data-og="k"><td class="mm">BC<span>St 59</span></td><td>Month kill switch on the running total</td><td><span class="og known">Known method</span></td><td class="bs">CPPI (Black &amp; Jones 1987)</td></tr>
+        <tr data-og="n"><td class="mm">BJ<span>St 66</span></td><td>One price stop for both stakes; second stake only on a dip</td><td><span class="og new">New design</span></td><td class="bs">own risk-budget design</td></tr>
+        <tr data-og="k"><td class="mm">AF<span>St 30</span></td><td>Oil-volatility, curve, credit and fear filters</td><td><span class="og known">Known method</span></td><td class="bs">published filters</td></tr>
+        <tr data-og="k"><td class="mm">&mdash;<span>St 33</span></td><td>Defined-risk option spreads (model-priced)</td><td><span class="og known">Known method</span></td><td class="bs">bull call spreads</td></tr>
+        <tr class="fh"><td colspan="4"><b>Breadth and independent sleeves</b> <span>More trades from other symbols &middot; 3 new, 3 known</span></td></tr>
+        <tr data-og="k"><td class="mm">&mdash;<span>St 19</span></td><td>Basket of six oil stocks in one account</td><td><span class="og known">Known method</span></td><td class="bs">diversification</td></tr>
+        <tr data-og="n"><td class="mm">AL<span>St 40</span></td><td>Loss-budget engine fed by model R and CNQ&rsquo;s lag behind oil</td><td><span class="og new">New design</span></td><td class="bs">own design</td></tr>
+        <tr data-og="n"><td class="mm">AQ<span>St 45</span></td><td>CNQ model Z plus the same campaign on refiners, each with its own forecast</td><td><span class="og new">New design</span></td><td class="bs">own design</td></tr>
+        <tr data-og="n"><td class="mm">AR<span>St 47</span></td><td>CNQ plus non-energy funds with their own forecasts</td><td><span class="og new">New design</span></td><td class="bs">own design</td></tr>
+        <tr data-og="k"><td class="mm">BD<span>St 60</span></td><td>Time-series momentum sleeve in SPY, GLD and TLT</td><td><span class="og known">Known method</span></td><td class="bs">Moskowitz, Ooi &amp; Pedersen 2012</td></tr>
+        <tr data-og="k"><td class="mm">BE<span>St 61</span></td><td>Buy SPY after a fear spike</td><td><span class="og known">Known method</span></td><td class="bs">VIX-spike buying</td></tr>
+        <tr class="fh"><td colspan="4"><b>Validation</b> <span>Checks that keep the results honest &middot; 2 new, 4 known</span></td></tr>
+        <tr data-og="k"><td class="mm">&mdash;<span>all</span></td><td>Walk-forward training with purged labels; one frozen, logged run per model</td><td><span class="og known">Known method</span></td><td class="bs">purged walk-forward</td></tr>
+        <tr data-og="k"><td class="mm">&mdash;<span>all</span></td><td>No-skill line: buy every day with the same exit</td><td><span class="og known">Known method</span></td><td class="bs">benchmark comparison</td></tr>
+        <tr data-og="k"><td class="mm">&mdash;<span>all</span></td><td>Peer-stock, shifted-entry and leave-one-stock-out checks; leak checks</td><td><span class="og known">Known method</span></td><td class="bs">robustness checks</td></tr>
+        <tr data-og="k"><td class="mm">&mdash;<span>St 22</span></td><td>Deflated Sharpe ratio, probability of backtest overfitting, White&rsquo;s reality check</td><td><span class="og known">Known method</span></td><td class="bs">Bailey &amp; L&oacute;pez de Prado; White 2000</td></tr>
+        <tr data-og="n"><td class="mm">&mdash;<span>St 22</span></td><td>Block-bootstrap chance that a year passes all four goals; Gate F</td><td><span class="og new">New design</span></td><td class="bs">built for this project&rsquo;s goals</td></tr>
+        <tr data-og="n"><td class="mm">&mdash;<span>St 71</span></td><td>Dip audit: could sessions 1&ndash;2 tell July 2021 from the dips that recovered?</td><td><span class="og new">New design</span></td><td class="bs">own audit</td></tr>
+      </tbody>
+    </table></div>
+    <p style="font-size:13.5px;color:var(--muted);margin:12px 0 0">&ldquo;&mdash;&rdquo; marks methods tested inside a stage without their own model letter. Pattern recognition from the 11 screenshots was ruled out: far too few images to train a network.</p></div>
   </section>
+
+  <script>
+  (function(){var bs=document.querySelectorAll('.ogf button');function f(v){document.querySelectorAll('.mtab tbody tr[data-og]').forEach(function(r){r.style.display=(v==='all'||r.getAttribute('data-og')===v)?'':'none'});bs.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-f')===v?'true':'false')});}
+  bs.forEach(function(b){b.addEventListener('click',function(){f(b.getAttribute('data-f'))})});})();
+  </script>
 
   <section id="results">
     <h2>Results on 2024&ndash;2026</h2>
@@ -437,7 +554,7 @@ main code{overflow-wrap:anywhere}
 
   <section id="lessons">
     <h2>What was learned</h2>
-    <p class="sub">Twenty-seven lessons in four groups. Each one cost at least one stage or model to learn.</p>
+    <p class="sub">Thirty-one lessons in four groups. Each one cost at least one stage or model to learn.</p>
     <div class="m2">
       <div class="card lgroup"><h3>The stock and the market</h3><ol class="lessons">
         <li data-n="1"><b>The holding period sets the ceiling.</b><span>CNQ moves about 2% a day, so a same-day trade cannot average 1%. Every model that reached 1% held for days.</span></li>
@@ -446,33 +563,37 @@ main code{overflow-wrap:anywhere}
         <li data-n="4"><b>A scheduled event is priced within minutes.</b><span>The oil market&rsquo;s reaction to the weekly EIA report did not predict CNQ over the next days any better than a day with no report. Always compare with a placebo day.</span></li>
         <li data-n="5"><b>Warning signs did not come first.</b><span>Forty filters from the oil market, credit, fear and CNQ&rsquo;s own tail behaviour all kept model Z&rsquo;s worst month.</span></li>
         <li data-n="6"><b>The crash came out of calm.</b><span>Before July 2021, volatility, skew, regime models and joint-tail risk all read calm (models AY, AZ, BA, BB). A filter that waits for stress reacts after the loss.</span></li>
+        <li data-n="7"><b>The crash month was not separable early.</b><span>Two sessions after the signal, July 2021&rsquo;s sector fall (&minus;2.0 standard deviations) looked like a winning month&rsquo;s (&minus;1.9); peers were all down in five winning signals too (the dip audit).</span></li>
       </ol></div>
       <div class="card lgroup"><h3>Models and data</h3><ol class="lessons">
-        <li data-n="7"><b>New information beat new model types.</b><span>Training on six oil stocks gave the first model over 1%; market data improved the month-ahead forecast. Transformers did not beat simple trees.</span></li>
-        <li data-n="8"><b>More data is not automatically better.</b><span>Longer history gave no steady gain and pooling other stocks diluted CNQ&rsquo;s pattern. Synthetic data, deep networks, reinforcement learning and chart-picture CNNs did not beat a tree model.</span></li>
-        <li data-n="9"><b>A second engine on the same stock is not independent.</b><span>A reversal rule&rsquo;s trades came in the same oil-driven months as model Z&rsquo;s: more trades, not more independent bets.</span></li>
-        <li data-n="10"><b>Breadth helps only if it is not the same bet.</b><span>Refiners added good trades (AQ) but were stopped on the same days as CNQ; non-energy funds moved apart from CNQ, but the oil-built forecasts had no skill on them (AR).</span></li>
-        <li data-n="11"><b>Regime models built for buy-and-hold point the wrong way here.</b><span>A jump model&rsquo;s &ldquo;bear&rdquo; days were this strategy&rsquo;s best entries (AY): it buys strength after a dip has settled.</span></li>
-        <li data-n="12"><b>Compare on the same months.</b><span>A forecast trained on the trade&rsquo;s own outcome looked better until it was compared with model R&rsquo;s on the same months; then the gain vanished.</span></li>
+        <li data-n="8"><b>New information beat new model types.</b><span>Training on six oil stocks gave the first model over 1%; market data improved the month-ahead forecast. Transformers did not beat simple trees.</span></li>
+        <li data-n="9"><b>More data is not automatically better.</b><span>Longer history gave no steady gain and pooling other stocks diluted CNQ&rsquo;s pattern. Synthetic data, deep networks, reinforcement learning and chart-picture CNNs did not beat a tree model.</span></li>
+        <li data-n="10"><b>A second engine on the same stock is not independent.</b><span>A reversal rule&rsquo;s trades came in the same oil-driven months as model Z&rsquo;s: more trades, not more independent bets.</span></li>
+        <li data-n="11"><b>Breadth helps only if it is not the same bet.</b><span>Refiners added good trades (AQ) but were stopped on the same days as CNQ; non-energy funds moved apart from CNQ, but the oil-built forecasts had no skill on them (AR).</span></li>
+        <li data-n="12"><b>Regime models built for buy-and-hold point the wrong way here.</b><span>A jump model&rsquo;s &ldquo;bear&rdquo; days were this strategy&rsquo;s best entries (AY): it buys strength after a dip has settled.</span></li>
+        <li data-n="13"><b>Compare on the same months.</b><span>A forecast trained on the trade&rsquo;s own outcome looked better until it was compared with model R&rsquo;s on the same months; then the gain vanished.</span></li>
+        <li data-n="14"><b>A learner cannot learn a floor before its first breach.</b><span>The best RL model (BM) beat model Z on the training years, but July 2021 was the first slide in the data, so it lost there like every other learner.</span></li>
       </ol></div>
       <div class="card lgroup"><h3>Exits, risk and goal 4</h3><ol class="lessons">
-        <li data-n="13"><b>The exit drives win rate and steady months.</b><span>Selling at a target small next to the monthly swing gives high win rates. The price is the stop: rare large losses.</span></li>
-        <li data-n="14"><b>Goal 4 has two halves that conflict.</b><span>Eight months of +5% needs large monthly totals; at most two losing months, none below &minus;10%, needs small swings.</span></li>
-        <li data-n="15"><b>The size of a losing month is the barrier.</b><span>The best settings had few losing months, but each lost about 30% when two buys were stopped. One 15% stop alone breaks the &minus;10% floor.</span></li>
-        <li data-n="16"><b>The limit is the number of independent bets.</b><span>Steadiness grows with forecast quality times the square root of the number of independent bets. Goal 4 needs about 170 a year at the best quality found; one stock offers 12&ndash;25.</span></li>
-        <li data-n="17"><b>Hedge what you are not betting on.</b><span>Model V hedged the sector and kept every training month within &minus;3%, but traded in only half the months.</span></li>
-        <li data-n="18"><b>The floor can be engineered; the +5% months cannot, on one sector.</b><span>Loss budgets, slots and caps held every month within &minus;10% (AI, AS, AT, BA), but only by trading less.</span></li>
-        <li data-n="19"><b>A floor enforced during the month sells the dips that pay.</b><span>A kill switch at &minus;8% held the floor in all years but fired in 11 of 34 months; most of those dips would have recovered to +3% (BC).</span></li>
-        <li data-n="20"><b>The exit cannot fix the crash months.</b><span>Stops tight enough to protect the floor are hit by ordinary swings; moving the stop to entry turns winners into flat trades; a smaller stop in risky periods cut the winners first (BB).</span></li>
-        <li data-n="21"><b>Month rules cannot rescue weak trades.</b><span>A +5% profit lock helped only an engine with many trades a month, whose trades earned a quarter of a monthly campaign&rsquo;s profit.</span></li>
-        <li data-n="22"><b>A loss floor built into the trade moves the problem.</b><span>Model AA kept every training month within &minus;10%, but smaller stops are hit more often, so losing months replaced the &minus;30% months.</span></li>
+        <li data-n="15"><b>The exit drives win rate and steady months.</b><span>Selling at a target small next to the monthly swing gives high win rates. The price is the stop: rare large losses.</span></li>
+        <li data-n="16"><b>Goal 4 has two halves that conflict.</b><span>Eight months of +5% needs large monthly totals; at most two losing months, none below &minus;10%, needs small swings.</span></li>
+        <li data-n="17"><b>The size of a losing month is the barrier.</b><span>The best settings had few losing months, but each lost about 30% when two buys were stopped. One 15% stop alone breaks the &minus;10% floor.</span></li>
+        <li data-n="18"><b>The limit is the number of independent bets.</b><span>Steadiness grows with forecast quality times the square root of the number of independent bets. Goal 4 needs about 170 a year at the best quality found; one stock offers 12&ndash;25.</span></li>
+        <li data-n="19"><b>Hedge what you are not betting on.</b><span>Model V hedged the sector and kept every training month within &minus;3%, but traded in only half the months.</span></li>
+        <li data-n="20"><b>The floor can be engineered; the +5% months cannot, on one sector.</b><span>Loss budgets, slots and caps held every month within &minus;10% (AI, AS, AT, BA), but only by trading less.</span></li>
+        <li data-n="21"><b>A floor enforced during the month sells the dips that pay.</b><span>A kill switch at &minus;8% held the floor in all years but fired in 11 of 34 months; most of those dips would have recovered to +3% (BC).</span></li>
+        <li data-n="22"><b>The exit cannot fix the crash months.</b><span>Stops tight enough to protect the floor are hit by ordinary swings; moving the stop to entry turns winners into flat trades; a smaller stop in risky periods cut the winners first (BB).</span></li>
+        <li data-n="23"><b>Month rules cannot rescue weak trades.</b><span>A +5% profit lock helped only an engine with many trades a month, whose trades earned a quarter of a monthly campaign&rsquo;s profit.</span></li>
+        <li data-n="24"><b>A loss floor built into the trade moves the problem.</b><span>Model AA kept every training month within &minus;10%, but smaller stops are hit more often, so losing months replaced the &minus;30% months.</span></li>
+        <li data-n="25"><b>Ten designs from two RL reviews hit the same wall.</b><span>Ensembles, conformal dials and safety critics held the floor by playing one stake; cloning, evolution strategies and in-context planners kept the +5% months and lost July 2021 (BO&ndash;BX).</span></li>
       </ol></div>
       <div class="card lgroup"><h3>Testing</h3><ol class="lessons">
-        <li data-n="23"><b>Choosing and scoring on the same years overstates.</b><span>Model A looked best in validation and lost on the test years; model P won 96% of training trades and 80% of test trades, below its 83% break-even.</span></li>
-        <li data-n="24"><b>After 20,000 tries, luck explains the best results.</b><span>Allowing for the number of configurations tried, no model&rsquo;s test-year Sharpe ratio stands out from the best of random strategies.</span></li>
-        <li data-n="25"><b>A training peak with weak neighbours is fitted noise.</b><span>The volatility-sized target beat the fixed +3% on the training years, but its neighbours were much weaker; on the test years it did slightly worse.</span></li>
-        <li data-n="26"><b>Runs made without passing the gate fell short of training.</b><span>Almost every owner-requested run was well below its training result: AB +2.62% became +1.29%, AQ +2.24% became +1.17%, and AW&rsquo;s training chance of 0.82 became four unflagged bad months.</span></li>
-        <li data-n="27"><b>Only fresh data can confirm a model now.</b><span>The test years have been used 36 times. The pre-registered forward test is the only clean evidence left.</span></li>
+        <li data-n="26"><b>Choosing and scoring on the same years overstates.</b><span>Model A looked best in validation and lost on the test years; model P won 96% of training trades and 80% of test trades, below its 83% break-even.</span></li>
+        <li data-n="27"><b>After 20,000 tries, luck explains the best results.</b><span>Allowing for the number of configurations tried, no model&rsquo;s test-year Sharpe ratio stands out from the best of random strategies.</span></li>
+        <li data-n="28"><b>A training peak with weak neighbours is fitted noise.</b><span>The volatility-sized target beat the fixed +3% on the training years, but its neighbours were much weaker; on the test years it did slightly worse.</span></li>
+        <li data-n="29"><b>Runs made without passing the gate fell short of training.</b><span>Almost every owner-requested run was well below its training result: AB +2.62% became +1.29%, AQ +2.24% became +1.17%, and AW&rsquo;s training chance of 0.82 became four unflagged bad months.</span></li>
+        <li data-n="30"><b>Only fresh data can confirm a model now.</b><span>The test years have been used 36 times. The pre-registered forward test is the only clean evidence left.</span></li>
+        <li data-n="31"><b>A simulator must start where the strategy trades.</b><span>Simulated months that began on random days, with crash events counted twice, gave every rule a 0% chance of a passing year (BT). A guard trained on a crash-rich simulator fired in most months (BO).</span></li>
       </ol></div>
     </div>
   </section>
@@ -499,7 +620,7 @@ main code{overflow-wrap:anywhere}
     <h2>What happens next</h2>
     <div class="grid g2">
       <div class="card"><h3>1 &middot; Forward test (pre-registered)</h3><p>Twelve frozen models (M, L, O, T, U, V, Y, Z, AA, AB, AC and AD) were pre-registered on December 2, 2026, with fingerprints. Each month the owner refreshes the data and runs <code>python3 src/stage23_forward.py score</code>. Only trades opened on or after November 23, 2026 count, with no change to the models, and at least 12 months are needed before any result counts.</p></div>
-      <div class="card"><h3>2 &middot; Research loop</h3><p>The loop continues on the training years only, one pre-registered design at a time. Models BD and BE added trades from non-oil funds: independent, but too small. The next step needs trades that move as much as CNQ without depending on oil: single stocks from an unrelated sector, which needs new data from the owner, or a better CNQ signal. No test-year run unless a design passes every gate, or the owner asks for one; such runs are logged as made without passing.</p></div>
+      <div class="card"><h3>2 &middot; Research loop</h3><p>The loop continues on the training years only, one pre-registered design at a time. Models BD and BE added trades from non-oil funds: independent, but too small. Phase 6 then tested 18 reinforcement-learning methods; the best (BM) beat Z on the training years but none protected the crash month without losing the +5% months, so RL on this sector&rsquo;s signals is done. The next step needs trades that move as much as CNQ without depending on oil: single stocks from an unrelated sector, which needs new data from the owner, or a better CNQ signal. No test-year run unless a design passes every gate, or the owner asks for one; such runs are logged as made without passing.</p></div>
       <div class="card"><h3>3 &middot; Owner decisions</h3><ul style="margin:6px 0 0;padding-left:18px;font-size:14.5px">
         <li>Scope: which stocks or sectors beyond CNQ (<a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/28_Stage34_Scope_Decision.md">docs/28</a>)</li>
         <li>Goal 4 for a one-sector strategy, given the conflict between the floor and the +5% months</li>
