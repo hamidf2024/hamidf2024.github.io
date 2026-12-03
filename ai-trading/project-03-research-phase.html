@@ -85,7 +85,7 @@ main code{overflow-wrap:anywhere}
     <p style="margin-top:14px"><a class="tag" href="project-03.html" style="text-decoration:none">&larr; Scoreboard</a> <a class="tag" href="project-03-research.html" style="text-decoration:none">Research record &rarr;</a> <span class="tag muted">Aug 19 &ndash; Dec 3, 2026</span> <span class="tag muted">Updated Dec 3, 2026</span></p>
     <nav class="toc2" aria-label="On this page">
       <div><div class="k">1 &middot; Overview</div><a href="#short">In short</a><a href="#phases">The five phases</a></div>
-      <div><div class="k">2 &middot; The journey</div><a href="#timeline">Stage by stage</a><a href="#loop">New-model loop (AH&ndash;BF)</a></div>
+      <div><div class="k">2 &middot; The journey</div><a href="#timeline">Stage by stage</a><a href="#loop">New-model loop (AH&ndash;BH)</a></div>
       <div><div class="k">3 &middot; The evidence</div><a href="#methods">Methods by field</a><a href="#results">Results on 2024&ndash;2026</a><a href="#goals">The four goals today</a><a href="#sure">How sure can we be?</a></div>
       <div><div class="k">4 &middot; Takeaways</div><a href="#lessons">What was learned</a><a href="#fair">How the test was kept fair</a><a href="#next">What happens next</a></div>
     </nav>
@@ -121,7 +121,7 @@ main code{overflow-wrap:anywhere}
       <div class="card"><div class="n">Phase 2 &middot; Stages 12&ndash;14</div><h3>Multi-day models, peers and oil</h3><p>Physics features, trees, transformers; five peer oil stocks, oil and market data.</p><p class="out"><span class="tag good">First over 1%</span> E +1.41%; M +1.85%, level 1 on three goals.</p><a class="more" href="#ph2">Stages &darr;</a></div>
       <div class="card"><div class="n">Phase 3 &middot; Stages 15&ndash;21</div><h3>Sweep of methods for goal 4</h3><p>Conformal, wavelets, meta-labels, hedges, ensembles, deep learning, RL, change points.</p><p class="out"><span class="tag warn">Closest</span> Z: 90.7% winners, 2026 meets goal 4. None passed.</p><a class="more" href="#ph3">Stages &darr;</a></div>
       <div class="card"><div class="n">Phase 4 &middot; Stages 22&ndash;35</div><h3>Validation and the literature plan</h3><p>Luck-adjusted tests, forward test, then every remaining idea from a literature review.</p><p class="out"><span class="tag bad">Luck can explain it</span> no model passed; 12 frozen for the forward test.</p><a class="more" href="#ph4">Stages &darr;</a></div>
-      <div class="card"><div class="n">Phase 5 &middot; Models AH&ndash;BF</div><h3>New-model loop, wider scope</h3><p>25 new designs field by field; CNQ plus refiners or non-oil funds.</p><p class="out"><span class="tag warn">Floor or profit</span> AW reached 0.82 on training years; the floor always cost the +5% months.</p><a class="more" href="#loop">Models &darr;</a></div>
+      <div class="card"><div class="n">Phase 5 &middot; Models AH&ndash;BH</div><h3>New-model loop, wider scope</h3><p>27 new designs field by field; CNQ plus refiners or non-oil funds.</p><p class="out"><span class="tag warn">Floor or profit</span> AW reached 0.82 on training years; the floor always cost the +5% months.</p><a class="more" href="#loop">Models &darr;</a></div>
     </div>
   </section>
 
@@ -175,7 +175,7 @@ main code{overflow-wrap:anywhere}
   </section>
 
   <section id="loop">
-    <h2>Phase 5 &middot; The new-model loop (models AH&ndash;BF)</h2>
+    <h2>Phase 5 &middot; The new-model loop (models AH&ndash;BH)</h2>
     <p class="sub">December 2&ndash;3, 2026. The owner asked for new, original designs until the goals are reached, field by field from the research literature, and widened the scope: &ldquo;several stocks, but CNQ base&rdquo; (data already on hand: refiners VLO, MPC, PSX; pipelines ENB, TRP; and non-energy funds). Every design was fixed before any result, run on 2020&ndash;2023 only, and gated. The figure in brackets is the chance of a passing training year; model Z&rsquo;s is 0.56 on the same months.</p>
     <div class="card"><div class="table-scroll"><table class="loopt">
       <thead><tr><th>Model</th><th>Field</th><th>Idea</th><th>Result</th></tr></thead>
@@ -207,13 +207,16 @@ main code{overflow-wrap:anywhere}
         <tr><td>BD</td><td>Cross-asset trend</td><td>Time-series momentum sleeve: SPY, GLD and TLT bought on their own trend, next to the CNQ engine</td><td>Independent of CNQ (monthly correlation &minus;0.07 to &minus;0.33), but the fund trades made &minus;3.6% to +1.3% and all lost in 2022 (0.27)</td></tr>
         <tr><td>BE</td><td>Fear premium</td><td>Buy SPY after a spike in VIXY (the &ldquo;fear gauge&rdquo;), next to the CNQ engine</td><td>Uncorrelated with CNQ, but +0.2&ndash;0.6% a trade at best and negative when bought a day later (0.46)</td></tr>
         <tr><td>BF</td><td>Microstructure</td><td>Model Z&rsquo;s second stake bought by a limit order 1.5% or 3% below the first, instead of next morning</td><td>Dips were mostly noise: limit buys 3% down made +2.41% a trade against about +1.78% for Z&rsquo;s next-morning buy, but filled in only 21 of 28 months (0.53)</td></tr>
+        <tr><td>BG</td><td>Execution</td><td>BF&rsquo;s dip limit plus a buy-stop above the first buy, whichever fills first</td><td>Buys on strength made only +0.7&ndash;1.2% and crowded out the dip buys (0.39)</td></tr>
+        <tr><td>BH</td><td>Scaling in</td><td>Model Z plus extra stakes on dips 2&ndash;6% below the signal (a dip ladder)</td><td><strong>+2.31% a trade, 95.3% winners</strong> (6%-deep stakes +3.29%, none stopped), the first stable family (overfitting probability 0.04); but the same +5% months as Z (0.56) and a worse July 2021 (&minus;39%)</td></tr>
       </tbody>
     </table></div>
-    <p style="font-size:13.5px;color:var(--muted);margin:12px 0 0">Write-ups: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/31_Models_AH_AK_New_Designs.md">docs/31</a> (AH&ndash;AK) to <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/55_Model_BF_Limit_Order_Entry.md">docs/55</a> (BF); the field-by-field paper review behind AX&ndash;BF is <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/46_Field_by_Field_Paper_Review_and_Queue.md">docs/46</a>. Row-by-row detail is in the <a href="project-03-research.html">research record</a>.</p></div>
+    <p style="font-size:13.5px;color:var(--muted);margin:12px 0 0">Write-ups: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/31_Models_AH_AK_New_Designs.md">docs/31</a> (AH&ndash;AK) to <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/57_Model_BH_Dip_Ladder.md">docs/57</a> (BH); the field-by-field paper review behind AX&ndash;BH is <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/46_Field_by_Field_Paper_Review_and_Queue.md">docs/46</a>. Row-by-row detail is in the <a href="project-03-research.html">research record</a>.</p></div>
     <div class="m2" style="margin-top:12px">
       <div class="card"><h3 style="margin:0 0 6px">What the loop found</h3><ul style="margin:0;padding-left:18px;font-size:14.5px">
         <li>Refiners add good trades (AQ), but they crash with CNQ on the same days.</li>
         <li>Non-oil funds (AR, BD, BE) are independent of CNQ, but their trades made well under 1%: independence without an edge does not help.</li>
+        <li>Model Z&rsquo;s dips after a signal are noise: stakes bought on them are the best trades (BF, BH). The whole remaining gap is one kind of month, a sudden sector crash right after a signal.</li>
         <li>No warning signal came before the crash months: volatility, skew, regimes and joint-tail risk all looked calm before July 2021.</li>
         <li>The &minus;10% floor can always be engineered (AI, AS, AT, BA, BC), but only by trading less or by selling dips the strategy needs.</li>
       </ul></div>
@@ -237,7 +240,7 @@ main code{overflow-wrap:anywhere}
         <li>Donchian channel breakout (&ldquo;Turtle&rdquo;), long-only and long + short; percent-of-price stops and targets (Stage 11)</li>
         <li>Dip-timed campaign (P), trend-following short side (Q), two-sided campaign (AH)</li>
         <li>Oil-event engine around the weekly EIA report; short-term reversal (RSI(2)) as a second engine (Stages 26, 27)</li>
-        <li>Winners-only chains, pullback re-buys, fresh-signal entries, limit-order entries (AN, AO, AP, BF)</li>
+        <li>Winners-only chains, pullback re-buys, fresh-signal entries, limit-order entries, dip ladders (AN, AO, AP, BF, BG, BH)</li>
         <li>Oil-market, credit, fear and tail-risk filters; defined-risk option spreads, model-priced (Stages 30, 32, 33)</li>
       </ul></div>
       <div class="card mcard"><div class="k">Machine learning</div><h3>Gradient-boosted trees and linear models</h3><ul>
