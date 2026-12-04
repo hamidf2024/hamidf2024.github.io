@@ -97,7 +97,7 @@ main code{overflow-wrap:anywhere}
     <div class="eyebrow">Project 3 &middot; Research phase summary</div>
     <h1>The CNQ research phase on one page</h1>
     <p class="lede">What was tried, what worked, what did not, and where the four goals stand. The research went from the owner&rsquo;s hand-drawn chart zones to machine learning, deep learning, physics-based models, a strict validation layer, a field-by-field loop of new designs, a push with reinforcement learning and seven new deep-learning designs. Every model was trained on 2020&ndash;2023; 2024&ndash;2026 was kept for one logged test run per model. The full stage-by-stage detail is in the <a href="project-03-research.html">research record</a>.</p>
-    <p style="margin-top:14px"><a class="tag" href="project-03.html" style="text-decoration:none">&larr; Scoreboard</a> <a class="tag" href="project-03-research.html" style="text-decoration:none">Research record &rarr;</a> <span class="tag muted">Aug 19 &ndash; Dec 3, 2026</span> <span class="tag muted">Updated Dec 3, 2026 (Stage 78)</span></p>
+    <p style="margin-top:14px"><a class="tag" href="project-03.html" style="text-decoration:none">&larr; Scoreboard</a> <a class="tag" href="project-03-research.html" style="text-decoration:none">Research record &rarr;</a> <span class="tag muted">Aug 19 &ndash; Dec 3, 2026</span> <span class="tag muted">Updated Dec 4, 2026 (runs 44&ndash;45)</span></p>
     <nav class="toc2" aria-label="On this page">
       <div><div class="k">1 &middot; Overview</div><a href="#short">In short</a><a href="#phases">The eight phases</a></div>
       <div><div class="k">2 &middot; The journey</div><a href="#timeline">Stage by stage</a><a href="#loop">New-model loop (AH&ndash;BJ)</a><a href="#rl">Reinforcement learning (BK&ndash;BX)</a><a href="#dl">Deep learning (CA&ndash;CG)</a><a href="#math">Mathematical methods (DA&ndash;DG)</a></div>
@@ -112,10 +112,10 @@ main code{overflow-wrap:anywhere}
   <section id="short">
     <h2>In short</h2>
     <div class="statstrip">
-      <div class="primary"><div class="k">Models scored on 2024&ndash;2026</div><div class="v">49</div><div class="s">from 35 stages, the loop, the RL and deep-learning phases; <a href="#methods">109 designs and methods</a> tried in all (46 new)</div></div>
+      <div class="primary"><div class="k">Models scored on 2024&ndash;2026</div><div class="v">51</div><div class="s">from 35 stages, the loop, the RL, deep-learning and mathematics phases; <a href="#methods">109 designs and methods</a> tried in all (46 new)</div></div>
       <div><div class="k">Best profit / trade</div><div class="v">+1.85%</div><div class="s">model M, inside the 15% loss limit</div></div>
       <div><div class="k">Best win rate</div><div class="v">91.7%</div><div class="s">model BM (reinforcement learning), inside the 15% loss limit</div></div>
-      <div><div class="k">Runs on test years</div><div class="v">43</div><div class="s">each logged, none re-tuned</div></div>
+      <div><div class="k">Runs on test years</div><div class="v">45</div><div class="s">each logged, none re-tuned</div></div>
       <div><div class="k">All four goals</div><div class="v sm">Not yet</div><div class="s">three of four by models M and AQ; goal 4 one year at a time only</div></div>
     </div>
     <div class="card callout" style="margin-top:16px">
@@ -123,7 +123,7 @@ main code{overflow-wrap:anywhere}
       <p style="font-family:var(--serif);font-size:19px;line-height:1.5;margin:0">Same-day zone trading on CNQ has a real but tiny edge (about 0.02% a trade) that trading costs erase. Holding for days, adding peer oil stocks and selling at a profit target lifted the best model (M) to +1.85% a trade with 88.6% winners and steady months: level 1 on three of the four goals. The CNQ + refiners basket (AQ) later reached the same three. The fourth goal (eight months of +5% a year, at most two losing months, each no worse than &minus;10%) has been met only one year at a time: U&rsquo;s 2025, and the 2026 of Z, AB, AE, AG, BM and BW. The reinforcement-learning model BM, tested on the unseen years at the owner&rsquo;s request, now ranks first overall: +1.72% a trade, 91.7% winners, and the best chance of a passing test year so far (0.40).</p>
       <div class="m2" style="margin-top:14px">
         <div><b>Why goal 4 is so hard.</b> <span style="color:var(--muted);font-size:14.5px">One stock gives about two good trades a month, and they move together with oil. A month needs several winners to reach +5%, yet one 15% stop alone breaks the &minus;10% floor. Every way of holding the floor so far either traded less or sold dips that would have recovered (models AI, AS, AT, BA, BC), and 18 reinforcement-learning methods, seven deep-learning designs and seven mathematical designs found the same trade-off: by the second session after a signal, the one crash month looked like the dips that recovered.</span></div>
-        <div><b>How sure we can be.</b> <span style="color:var(--muted);font-size:14.5px">After about 20,000 configurations (plus 644 in the new-model loop), no result can yet be told apart from luck (Stage 22). The test years have been used 43 times, so they can no longer confirm anything new. Twelve frozen models are in a pre-registered forward test from November 23, 2026: the only clean evidence left.</span></div>
+        <div><b>How sure we can be.</b> <span style="color:var(--muted);font-size:14.5px">After about 20,000 configurations (plus 644 in the new-model loop), no result can yet be told apart from luck (Stage 22). The test years have been used 45 times, so they can no longer confirm anything new. Twelve frozen models are in a pre-registered forward test from November 23, 2026: the only clean evidence left.</span></div>
       </div>
     </div>
   </section>
@@ -139,7 +139,7 @@ main code{overflow-wrap:anywhere}
       <div class="card"><div class="n">Phase 5 &middot; Stages 36&ndash;66</div><h3>New-model loop, wider scope</h3><p>31 designs AH&ndash;BJ, field by field; CNQ plus refiners or non-oil funds; runs 35 and 36.</p><p class="out"><span class="tag warn">Floor or profit</span> AW reached 0.82 on training years; the floor always cost the +5% months.</p><a class="more" href="#loop">Models &darr;</a></div>
       <div class="card"><div class="n">Phase 6 &middot; Stages 67&ndash;73</div><h3>Reinforcement learning</h3><p>Bandits, optimal stopping, constrained, distributional and safe RL; two literature reviews; models BK&ndash;BX.</p><p class="out"><span class="tag good">Best on test years</span> BM: +1.72%, 91.7% winners, rank 1 of 45 (runs 37&ndash;39). <span class="tag warn">But</span> May 2024 still broke the floor.</p><a class="more" href="#rl">Models &darr;</a></div>
       <div class="card"><div class="n">Phase 7 &middot; Stage 75</div><h3>Deep learning, seven new designs</h3><p>A deep review, then 7 designs CA&ndash;CG trained on dense pseudo-entries, counterfactuals or simulated markets.</p><p class="out"><span class="tag warn">Floor or profit</span> CB held the floor every year with 6/7/8 +5% months; none passed. A simulation-trained net put P(slides separable early) at about 0.1. On the unseen years (runs 40&ndash;43) the detectors never fired.</p><a class="more" href="#dl">Models &darr;</a></div>
-      <div class="card"><div class="n">Phase 8 &middot; Stage 78</div><h3>Mathematical methods, seven new designs</h3><p>A review of 216 verified papers, then 7 designs DA&ndash;DG from stochastic control, path signatures, network geometry, first-passage theory, Hawkes processes and robust optimisation; run on the owner&rsquo;s Mac (CPU + GPU).</p><p class="out"><span class="tag good">Closest yet</span> DC (path signature) held the floor every year with a 0.68 chance of a passing year, above model Z with 10% stops (0.65). <span class="tag warn">But</span> it failed 2022 and the robustness gates; none passed.</p><a class="more" href="#math">Models &darr;</a></div>
+      <div class="card"><div class="n">Phase 8 &middot; Stage 78</div><h3>Mathematical methods, seven new designs</h3><p>A review of 216 verified papers, then 7 designs DA&ndash;DG from stochastic control, path signatures, network geometry, first-passage theory, Hawkes processes and robust optimisation; run on the owner&rsquo;s Mac (CPU + GPU).</p><p class="out"><span class="tag good">Closest yet</span> DC (path signature) held the floor every year with a 0.68 chance of a passing year, above model Z with 10% stops (0.65). <span class="tag warn">But</span> it failed 2022 and the robustness gates; none passed. On the unseen years (runs 44&ndash;45) neither caught the 2024&ndash;2025 slides.</p><a class="more" href="#math">Models &darr;</a></div>
     </div>
   </section>
 
@@ -331,6 +331,7 @@ main code{overflow-wrap:anywhere}
         <tr><td>DE<span class="st">Stage 78</span><span class="og new">New</span></td><td>FAIR-WIN-RATE</td><td>The forecast&rsquo;s calibrated win chance must beat the no-skill chance of +3% before the stop from a regime-switching model (GPU Monte Carlo) to earn the second stake (hybrid)</td><td>Average 0.77 against a no-skill 0.75: the edge is thin, so it mostly bought one stake. Floor held, few +5% months (0.07)</td></tr>
         <tr><td>DF<span class="st">Stage 78</span><span class="og new">New</span></td><td>CO-EXCEEDANCE HAWKES</td><td>Self-exciting model of moments when many energy names fall together, with oil as a driver; a high slide hazard delays or cancels stake 2 (hybrid)</td><td>Sector co-falls do cluster (excitation 0.39&ndash;0.57), but July 2021 was below the alarm. Best 0.63</td></tr>
         <tr><td>DG<span class="st">Stage 78</span><span class="og new">New</span></td><td>ROBUST SATISFICING</td><td>Per signal, the least fragile stake structure for the month target, with an exact bound on months below &minus;10% (hybrid)</td><td>Chose one stake or the 2.6% target, never two stakes: floor held, no +5% months (0.00)</td></tr>
+              <tr class="run"><td>Runs 44&ndash;45<span class="st">Stage 79</span></td><td>Test years</td><td>The two best designs by training chance of a passing year (DC 0.68, DF 0.63), each run once on 2024&ndash;2026 (gate not passed); refits every half year on schedule</td><td><strong>DC did not flag the May 2024, July 2024 or January 2025 slides</strong> and sold out of the August 2024 signal on the August 5 sell-off, which recovered: 54 trades, +1.09%, 83.3% winners, 5 / 8 / 9 months of +5%, 2026 meets goal 4 (rank 13 of 51). <strong>DF never acted</strong>: its trades equal model Z with 10% stops (+1.37%, 87.0%, rank 8). The path-shape signal of the training years was one event (<a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/75_Runs_44_45_Mathematical_Designs_on_2024_2026.md">docs/75</a>)</td></tr>
       </tbody>
     </table></div>
     <p style="font-size:13.5px;color:var(--muted);margin:12px 0 0">Write-up: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/74_Stage78_Mathematical_Designs_Results.md">docs/74</a>. GPU results matched CPU double precision exactly for the barrier exits and to 2&times;10<sup>&minus;7</sup> for the signatures; DC re-ran identically.</p></div>
@@ -341,7 +342,7 @@ main code{overflow-wrap:anywhere}
         <li>The forecast&rsquo;s edge per signal is thin next to what the +3% / &minus;10% barriers give for free (0.77 against 0.75).</li>
       </ul></div>
       <div class="card"><h3 style="margin:0 0 6px">What that leaves</h3><ul style="margin:0;padding-left:18px;font-size:14.5px">
-        <li>No design passed, so 2024&ndash;2026 was not used. DC could get one logged run if the owner asks; first, robustness checks on the training years (a larger calibration set, a kernel version, a pooled library).</li>
+        <li>No design passed its training test. At the owner&rsquo;s request DC and DF were then run once on 2024&ndash;2026 (runs 44&ndash;45, logged as not passed): neither caught the 2024&ndash;2025 slides.</li><li>The same three routes remain: data from unrelated sectors, the owner&rsquo;s view on goal 4, or the forward test.</li>
       </ul></div>
     </div>
   </section>
@@ -528,9 +529,11 @@ main code{overflow-wrap:anywhere}
           <tr><td>BT2. Scorecard evolution strategy</td><td>CMA-ES rule refitted each January on simulated years (run 39)</td><td class="num">54</td><td class="num">+0.51%</td><td class="num">83.3%</td></tr>
           <tr><td>CG / CB / CB-DSAD (deep learning)</td><td>Slide detectors that never fired on the test years: trades equal model Z with 10% stops (runs 40, 41, 43)</td><td class="num">54</td><td class="num">+1.37%</td><td class="num">87.0%</td></tr>
           <tr><td>CC. Soft-scorecard policy</td><td>Policy trained through a smooth yearly scorecard; chose the dip ladder (run 42)</td><td class="num">70</td><td class="num">+1.38%</td><td class="num">87.1%</td></tr>
+          <tr><td>DC. Signature typicality (mathematics)</td><td>Path signature of 8 series after entry against earlier winners; sold the August 2024 sell-off, missed the slides (run 44)</td><td class="num">54</td><td class="num">+1.09%</td><td class="num">83.3%</td></tr>
+          <tr><td>DF. Co-exceedance Hawkes (mathematics)</td><td>Sector co-fall hazard never fired on the test years: trades equal model Z with 10% stops (run 45)</td><td class="num">54</td><td class="num">+1.37%</td><td class="num">87.0%</td></tr>
         </tbody>
       </table></div>
-      <p style="font-size:13.5px;color:var(--muted);margin:12px 0 0">Reading it: the tree models did best, the transformers did not beat them, and the biggest jumps came from new information (peer stocks) and from the exit rule, not from a bigger model. All 49 models are on the <a href="project-03.html#all">scoreboard</a>.</p>
+      <p style="font-size:13.5px;color:var(--muted);margin:12px 0 0">Reading it: the tree models did best, the transformers did not beat them, and the biggest jumps came from new information (peer stocks) and from the exit rule, not from a bigger model. All 51 models are on the <a href="project-03.html#all">scoreboard</a>.</p>
     </div>
 
     <details class="more"><summary>Machine learning, stage by stage <span>every ML method in the order it was built</span></summary><div class="inner">
@@ -606,9 +609,9 @@ main code{overflow-wrap:anywhere}
     <p class="sub">Level 1 of each goal, scored on 2024&ndash;2026 inside the 15% loss limit.</p>
     <div class="gl">
       <div class="card"><div class="k">G &middot; profit per trade</div><div class="v">Reached</div><p>Level 1 (+1%) by M (+1.85%), BM (+1.72%), U (+1.56%), T (+1.48%), E (+1.41%), Z (+1.38%), CC (+1.38%), CG, CB and CB-DSAD (+1.37%), AB (+1.29%), BW (+1.28%), AQ (+1.17%) and L (+1.05%).</p></div>
-      <div class="card"><div class="k">WR &middot; win rate</div><div class="v">Level 3</div><p>Above 75% by BM (91.7%), Z and AB (90.7%), AQ (88.9%), AE (88.7%), M (88.6%), AG (87.5%), BW (86.4%), AW (86.3%), AF (86.0%), Y (85.0%), BT2 (83.3%), T, U, AA, P and O.</p></div>
+      <div class="card"><div class="k">WR &middot; win rate</div><div class="v">Level 3</div><p>Above 75% by BM (91.7%), Z and AB (90.7%), AQ (88.9%), AE (88.7%), M (88.6%), AG (87.5%), BW (86.4%), AW (86.3%), AF (86.0%), Y (85.0%), BT2 and DC (83.3%), T, U, AA, P and O.</p></div>
       <div class="card"><div class="k">S &middot; steady months</div><div class="v">Reached</div><p>Level 1 by M (10 / 12 / 9 months), AQ (8 / 9 / 10), AE (10 / 8 / 9), AW (8 / 9 / 9), O and Y. Z, AB and BM missed it by one month in 2024.</p></div>
-      <div class="card"><div class="k">GM &middot; monthly profit</div><div class="v">Not yet</div><p>No model in every year. Eleven single years meet it: U&rsquo;s 2025 and the 2026 of Z, AB, AE, AG, BM, BW, CG, CB, CB-DSAD and CC. AQ had 7 / 9 / 10 months of +5% but 4 / 3 / 1 losing months, with a month below &minus;10% in every year.</p></div>
+      <div class="card"><div class="k">GM &middot; monthly profit</div><div class="v">Not yet</div><p>No model in every year. Thirteen single years meet it: U&rsquo;s 2025 and the 2026 of Z, AB, AE, AG, BM, BW, CG, CB, CB-DSAD, CC, DC and DF. AQ had 7 / 9 / 10 months of +5% but 4 / 3 / 1 losing months, with a month below &minus;10% in every year.</p></div>
     </div>
     <div class="card" style="margin-top:12px"><p style="margin:0">Leaders (scoreboard rank): <strong>BM</strong>, M, Z, AB, CG, CB, CB-DSAD. <strong>M and AQ</strong> are level 1 on three goals. M&rsquo;s weak spot is a sensitivity to the exact entry time (buying a few hours later, as O does, cut the profit sharply); AQ&rsquo;s is that the refiners are stopped on the same days as CNQ. <strong>On the training years</strong>, only model Z&rsquo;s family met all four goals in both 2022 and 2023, and every one failed 2021 with a &minus;30% month; the settings were chosen on those years, so this is not independent evidence.</p></div>
   </section>
@@ -672,7 +675,7 @@ main code{overflow-wrap:anywhere}
         <li data-n="27"><b>After 20,000 tries, luck explains the best results.</b><span>Allowing for the number of configurations tried, no model&rsquo;s test-year Sharpe ratio stands out from the best of random strategies.</span></li>
         <li data-n="28"><b>A training peak with weak neighbours is fitted noise.</b><span>The volatility-sized target beat the fixed +3% on the training years, but its neighbours were much weaker; on the test years it did slightly worse.</span></li>
         <li data-n="29"><b>Runs made without passing the gate fell short of training.</b><span>Almost every owner-requested run was well below its training result: AB +2.62% became +1.29%, AQ +2.24% became +1.17%, AW&rsquo;s training chance of 0.82 became four unflagged bad months, and BM&rsquo;s +2.70% became +1.72% (still the best test-year chance of a passing year, 0.40).</span></li>
-        <li data-n="30"><b>Only fresh data can confirm a model now.</b><span>The test years have been used 43 times. The pre-registered forward test is the only clean evidence left.</span></li>
+        <li data-n="30"><b>Only fresh data can confirm a model now.</b><span>The test years have been used 45 times. The pre-registered forward test is the only clean evidence left.</span></li>
         <li data-n="31"><b>A simulator must start where the strategy trades.</b><span>Simulated months that began on random days, with crash events counted twice, gave every rule a 0% chance of a passing year (BT). A guard trained on a crash-rich simulator fired in most months (BO).</span></li>
         <li data-n="32"><b>Dense labels do not create missing information.</b><span>Seven deep designs trained on thousands of pseudo-entries or simulated markets kept the +5% months or the floor, never both; a simulation-trained network put the chance that slides are separable by day 2 at about 0.1.</span></li>
         <li data-n="33"><b>Path shape can carry what size does not.</b><span>The path signature of 26 series in the first two sessions after a signal flagged July 2021 when two-day moves could not (DC), but one event is not proof. A risk bound that is exactly safe (DA, DG) gives up the +5% months.</span></li>
@@ -685,7 +688,7 @@ main code{overflow-wrap:anywhere}
     <div class="grid g2">
       <div class="card"><ol class="steps">
         <li><strong>Walk-forward</strong>: trained on 2020&ndash;2023 in folds (validate on 2021, 2022, 2023), with labels purged so no training example sees the future.</li>
-        <li><strong>Frozen, then run once</strong>: each model is saved with a fingerprint and run a single time on 2024&ndash;2026. All 43 runs are logged; none was re-tuned.</li>
+        <li><strong>Frozen, then run once</strong>: each model is saved with a fingerprint and run a single time on 2024&ndash;2026. All 45 runs are logged; none was re-tuned.</li>
         <li><strong>Leak check</strong>: the test years are cut from the data at load. Features came out identical whether the data ended in December 2023 or later, checked again before each frozen run.</li>
         <li><strong>Count every try</strong>: a ledger of about 20,000 configurations, plus every new-model family, feeds the luck-adjusted Sharpe ratio and Gate F.</li>
       </ol></div>
@@ -709,7 +712,7 @@ main code{overflow-wrap:anywhere}
         <li>Downloads for Stage 29 (pre-trained models) and Stage 31 (news scores)</li>
       </ul></div>
       <div class="card"><h3>4 &middot; Where the detail is</h3><ul style="margin:6px 0 0;padding-left:18px;font-size:14.5px">
-        <li><a href="project-03.html">Scoreboard</a> (all 49 models) and <a href="project-03-research.html">research record</a></li>
+        <li><a href="project-03.html">Scoreboard</a> (all 51 models) and <a href="project-03-research.html">research record</a></li>
         <li><a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/08_ML_and_Method_Development_Lessons.md">ML and method lessons</a> &middot; <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/07_Goals_and_Targets.md">goals and scorecard</a></li>
         <li><a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/20_Algo_Methods_Gap_Analysis_and_Plan.md">Methods gap analysis</a> and <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/46_Field_by_Field_Paper_Review_and_Queue.md">field-by-field paper review</a></li>
         <li><a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader">Project repository</a></li>
@@ -744,7 +747,7 @@ main code{overflow-wrap:anywhere}
 <script src="../charts.js"></script>
 <script>
 (function(){
-var D=[["V7.1",0.02],["Rule OR",0.02],["Donchian",-0.05],["A",-0.70],["B",0.99],["C",0.64],["D",0.52],["E",1.41],["F",0.43],["G",0.81],["H",0.85],["I",0.59],["J",2.24],["K",0.02],["L",1.05],["M",1.85],["N",0.74],["O",0.23],["P",-0.21],["T",1.48],["U",1.56],["V",0.50],["Y",0.80],["Z",1.38],["AA",0.78],["AB",1.29],["AC",0.73],["AD",1.18],["AE",1.00],["AF",0.53],["AG",0.76],["AQ",1.17],["AW",0.85],["BM",1.72],["BW",1.28],["BT2",0.51],["CG/CB",1.37],["CC",1.38]];
+var D=[["V7.1",0.02],["Rule OR",0.02],["Donchian",-0.05],["A",-0.70],["B",0.99],["C",0.64],["D",0.52],["E",1.41],["F",0.43],["G",0.81],["H",0.85],["I",0.59],["J",2.24],["K",0.02],["L",1.05],["M",1.85],["N",0.74],["O",0.23],["P",-0.21],["T",1.48],["U",1.56],["V",0.50],["Y",0.80],["Z",1.38],["AA",0.78],["AB",1.29],["AC",0.73],["AD",1.18],["AE",1.00],["AF",0.53],["AG",0.76],["AQ",1.17],["AW",0.85],["BM",1.72],["BW",1.28],["BT2",0.51],["CG/CB",1.37],["CC",1.38],["DC",1.09],["DF",1.37]];
 function pct(v){return (v<0?'−':'')+Math.abs(v).toFixed(2)+'%';}
 function draw(){var h=document.getElementById('allchart');if(!h||!window.barChart)return;
  barChart(h,D.map(function(d){return{label:d[0],value:d[1],tip:d[0]+': '+(d[1]>=0?'+':'')+pct(d[1])+' per trade'}}),{height:260,rotate:true,fmt:pct});}

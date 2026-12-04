@@ -31,7 +31,7 @@ main code{overflow-wrap:anywhere}
     <h1>How each CNQ model was built and tested</h1>
     <p class="lede">The stage-by-stage record behind the <a href="project-03.html">Project 3 scoreboard</a>: the zone rules V1 to V7.1, the root-cause audits, the machine-learning experiments, walk-forward training, the Stage 11 and Stage 12 swing models, and the Stage 13 peer-and-oil models E to Q. Dollar columns assume $1,000 invested per trade.</p>
     <p style="margin-top:14px"><a class="tag" href="project-03.html" style="text-decoration:none">&larr; Scoreboard: all models against the goals</a> <a class="tag" href="project-03-research-phase.html" style="text-decoration:none">Research phase summary &rarr;</a> <span class="tag muted">Started Aug 19, 2026</span> <span class="tag muted">Last updated Dec 2, 2026</span></p>
-    <nav class="toc" aria-label="On this page"><a href="project-03-research-phase.html"><strong>Summary</strong></a><a href="#method">Method</a><a href="#versions">Versions V1&ndash;V7.1</a><a href="#rootcause">Root cause</a><a href="#mlexperiment">ML experiment</a><a href="#fullhistory">Full-history validation</a><a href="#cost">Trading costs</a><a href="#stage10">Walk-forward test</a><a href="#benchmark">Benchmark</a><a href="#goals">Earlier target</a><a href="#stage11">Stage 11</a><a href="#stage12">Stage 12</a><a href="#stage13">Stage 13</a><a href="#stage13b">Models K to Q</a><a href="#stage14">Stage 14</a><a href="#goal4">Goal 4 tightened</a><a href="#stage15">Stage 15</a><a href="#stage16">Stage 16</a><a href="#stage17">Stage 17</a><a href="#stage19">Basket</a><a href="#stage20">Stage 20</a><a href="#stage21">Model AA</a><a href="#ah_ak">Models AH&ndash;CG</a><a href="#runs37">Runs 37&ndash;39 (RL)</a><a href="#runs40">Runs 40&ndash;43 (DL)</a><a href="#roadmap">Roadmap</a><a href="#disclosure">Disclosures</a></nav>
+    <nav class="toc" aria-label="On this page"><a href="project-03-research-phase.html"><strong>Summary</strong></a><a href="#method">Method</a><a href="#versions">Versions V1&ndash;V7.1</a><a href="#rootcause">Root cause</a><a href="#mlexperiment">ML experiment</a><a href="#fullhistory">Full-history validation</a><a href="#cost">Trading costs</a><a href="#stage10">Walk-forward test</a><a href="#benchmark">Benchmark</a><a href="#goals">Earlier target</a><a href="#stage11">Stage 11</a><a href="#stage12">Stage 12</a><a href="#stage13">Stage 13</a><a href="#stage13b">Models K to Q</a><a href="#stage14">Stage 14</a><a href="#goal4">Goal 4 tightened</a><a href="#stage15">Stage 15</a><a href="#stage16">Stage 16</a><a href="#stage17">Stage 17</a><a href="#stage19">Basket</a><a href="#stage20">Stage 20</a><a href="#stage21">Model AA</a><a href="#ah_ak">Models AH&ndash;DG</a><a href="#runs37">Runs 37&ndash;39 (RL)</a><a href="#runs40">Runs 40&ndash;43 (DL)</a><a href="#runs44">Runs 44&ndash;45 (maths)</a><a href="#roadmap">Roadmap</a><a href="#disclosure">Disclosures</a></nav>
   </section>
 
   <section id="findings">
@@ -1022,7 +1022,7 @@ main code{overflow-wrap:anywhere}
   </section>
 
   <section id="ah_ak">
-    <h2>Models AH&ndash;CG &mdash; new designs toward the four goals</h2>
+    <h2>Models AH&ndash;DG &mdash; new designs toward the four goals</h2>
     <p style="color:var(--muted);margin:-6px 0 14px">Added 2026-12-02. Training years only; none passed its test, so none was run on 2024&ndash;2026 (the count stays at 34).</p>
     <div class="card"><div class="table-scroll"><table>
       <thead><tr><th>Model</th><th>Idea</th><th>Best result, 2021&ndash;2023</th></tr></thead>
@@ -1118,6 +1118,30 @@ main code{overflow-wrap:anywhere}
       <li><strong>Fair-test checks:</strong> signals come from the frozen Stage 74 artefacts; every 2021&ndash;2023 signal and training trade was identical on the full data; the designs refit on schedule from data known before each date.</li>
     </ul>
     <p style="margin-bottom:0;font-size:14.5px">Full write-up: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/72_Runs_40_43_Deep_Learning_on_2024_2026.md">docs/72</a>.</p></div>
+  </section>
+
+  <section id="runs44">
+    <h2>Runs 44&ndash;45 &mdash; two mathematical designs on the unseen years</h2>
+    <p style="color:var(--muted);margin:-6px 0 14px">Added 2026-12-04 at the owner&rsquo;s request: the two best Stage 78 designs by training chance of a passing year, DC signature typicality (0.68, the first design to hold the floor in every training year above model Z with 10% stops) and DF co-exceedance Hawkes (0.63). Neither passed its training test; each was run once and logged as such. The test years have now been used 45 times.</p>
+    <div class="card" style="border-left:4px solid var(--accent)">
+      <div class="eyebrow" style="margin-bottom:8px">Result</div>
+      <p style="font-family:var(--serif);font-size:20px;line-height:1.45;margin:0"><strong>Neither design caught the 2024&ndash;2025 slides.</strong> DF never acted, so its trades equal model Z with 10% stops. DC missed May 2024, July 2024 and January 2025, and its one exit sold the August 5, 2024 sell-off, which recovered within days: +1.09% a trade and three losing months in 2024. Both meet goal 4 in 2026.</p>
+    </div>
+    <div class="card" style="margin-top:16px"><div class="table-scroll"><table>
+      <thead><tr><th>Run</th><th>Model (2024 / 2025 / 2026)</th><th class="num">Trades</th><th class="num">Profit / trade</th><th class="num">Win rate</th><th class="num">Steady months</th><th class="num">Months of +5%</th><th class="num">Losing months (worst)</th><th class="num">P(year passes all four)</th></tr></thead>
+      <tbody>
+        <tr><td>37</td><td>BM. Constrained RL (reference, rank 1)</td><td class="num">72</td><td class="num">+1.72%</td><td class="num">91.7%</td><td class="num">7 / 8 / 9</td><td class="num">7 / 8 / 9</td><td class="num">1 / 2 / 0 (&minus;34.6%)</td><td class="num">0.40</td></tr>
+        <tr><td>44</td><td><strong>DC. Signature typicality</strong></td><td class="num">54</td><td class="num">+1.09%</td><td class="num">83.3%</td><td class="num">5 / 8 / 9</td><td class="num">5 / 8 / 9</td><td class="num">3 / 2 / 0 (&minus;21.0%)</td><td class="num">0.31</td></tr>
+        <tr><td>45</td><td><strong>DF. Co-exceedance Hawkes</strong></td><td class="num">54</td><td class="num">+1.37%</td><td class="num">87.0%</td><td class="num">6 / 8 / 9</td><td class="num">6 / 8 / 9</td><td class="num">2 / 2 / 0 (&minus;21.0%)</td><td class="num">0.31</td></tr>
+      </tbody>
+    </table></div>
+    <ul style="margin-bottom:0;font-size:14.5px">
+      <li><strong>Ranks on the scoreboard:</strong> DF 8, DC 13 of 51; BM stays first.</li>
+      <li><strong>What the detectors saw:</strong> DC&rsquo;s path score was 1.08, 0.57 and 0.89 at the May 2024, July 2024 and January 2025 signals, against thresholds of 2.65&ndash;2.85; on August 5, 2024 it was 4.43. DF&rsquo;s slide hazard stayed between 1.1 and 3.0 times its baseline, always below its thresholds of 3.0&ndash;3.3 (closest: 2.97 against 3.27 in December 2024).</li>
+      <li><strong>One change, recorded and approved by the owner:</strong> the first attempt stopped at the training-trade check before anything was scored, because the run script&rsquo;s outcome cache was keyed by object ids that Python reused. The cache was fixed, both designs were frozen again, and the check passed.</li>
+      <li><strong>Fair-test checks:</strong> signals from the frozen Stage 74 artefacts; every 2021&ndash;2023 signal and every closed training trade identical on the full data; refits every half year from data known before each date; a repeat run reproduced both results; run on the owner&rsquo;s Mac.</li>
+    </ul>
+    <p style="margin-bottom:0;font-size:14.5px">Full write-up: <a href="https://github.com/hamidf2024/p03-cnq-h-strategy-day-trader/blob/main/docs/75_Runs_44_45_Mathematical_Designs_on_2024_2026.md">docs/75</a>.</p></div>
   </section>
 
   <section id="roadmap">
