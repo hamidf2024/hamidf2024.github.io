@@ -1231,6 +1231,9 @@
       if (!(ov && ov.extras)) h.warn.push(h.short + " uses its saved entry: only the costs on page 1 are counted, not pool service, leases or licenses.");
     }
     h.views.near = cmpNear(h, false); h.views.open = cmpNear(h, true);
+    // Plain median of similar nearby listings over the past 12 months: the one past-year measure both kinds of house have.
+    if (h.only) { var xm = CMP.houses.filter(function (q) { return "c:" + q.key === key; })[0].measured; h.plain = { rev: xm.rev, note: xm.n2 }; }
+    else { var ck = (sevGet(PROPERTIES.filter(function (q) { return String(q.id) === key; })[0]).checks || []).filter(function (c) { return /^Nearby similar listings, median/.test(c.k); })[0]; h.plain = ck && ck.v ? { rev: ck.v, note: ck.n.charAt(0).toUpperCase() + ck.n.slice(1) + ". This page’s own 12-month estimate is " + sevD(h.views.year.rev) + ", after a thin sample is pulled toward the city’s middle." } : null; }
     return h;
   }
   function cmpCalc(h, basis, mgmt, revOverride) {
@@ -1338,8 +1341,8 @@
       if (row === 1) return '<td class="num">' + (v.calc ? "about " : "") + sevD(v.prev) + sub(v.calc || more(v, 1)) + "</td>";
       return '<td class="num">' + (v.calc ? "about " : "") + sevD(Math.round((v.y12 + v.prev) / 2)) + " a year" + sub("Latest year " + pct(v.y12, v.prev)) + "</td>";
     };
-    var own = function (h) { var y = h.views.year; return y && y.rev ? '<td class="num">' + sevD(y.rev) + sub(y.n ? y.n + " similar listings" : "") + "</td>" : '<td class="num miss">No figure</td>'; };
-    var rows = '<tr class="grp"><th colspan="3">This page<span class="sm">Similar listings near each address over the past 12 months. This is the only row for the addresses themselves</span></th></tr>' +
+    var own = function (h) { var y = h.plain; return y && y.rev ? '<td class="num">' + sevD(y.rev) + sub(y.note) + "</td>" : '<td class="num miss">No nearby listings measured</td>'; };
+    var rows = '<tr class="grp"><th colspan="3">This page<span class="sm">Plain median of what similar listings near each address earned over the past 12 months, the same measure for both. This is the only row for the addresses themselves</span></th></tr>' +
       '<tr><th scope="row">Past 12 months</th>' + own(A) + own(B) + '</tr><tr><th scope="row">Past 24 months</th><td class="num miss" colspan="2">Not measured: review and calendar history on this page reaches back 12 months only</td></tr>';
     T.forEach(function (t) {
       var va = A.history && A.history[t[0]], vb = B.history && B.history[t[0]]; if (!va && !vb) return;
