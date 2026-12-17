@@ -933,6 +933,17 @@ window.P6UI = (function () {
 })();
 </script>
 <style id="p6-polish-l1">
+  #mkt-overview .ov-table-wrap { max-height: 480px; overflow: auto; }
+  #mkt-overview table.ov-table thead th { position: sticky; top: 0; z-index: 1; }
+  #mkt-overview table.ov-table td { padding: 10px; }
+  #mkt-overview table.ov-table tbody tr:hover td { background: var(--paper-raised); }
+  #mkt-overview .ov-sub { color: var(--ink-faint); font-size: 12px; }
+  #mkt-overview .ov-date { color: var(--ink-soft); }
+  #mkt-overview .ov-tests { font-weight: 600; color: var(--ink-soft); }
+  #mkt-overview .ov-tests.all { color: var(--sage); }
+  .back-to-overview { margin: 10px 0 0; font-size: 12.5px; text-align: right; }
+  .back-to-overview a { color: var(--river-strong); font-weight: 600; text-decoration: none; }
+  #tbody tr.row-flash > td { background: var(--river-tint) !important; }
   .kv-grid .kv.kv-wide { grid-column: 1 / -1; }
   .drawer .kp-box { margin-top: 4px; }
   .drawer .kp-box li { font-size: 12.5px; font-family: "IBM Plex Sans", sans-serif; }
@@ -1018,6 +1029,8 @@ window.P6UI = (function () {
         <button class="market-tab-btn" id="market-tab-TX" type="button" role="tab" aria-selected="false" data-market="TX">Texas<span class="market-tab-sub">Austin metro</span></button>
         <button class="market-tab-btn" id="market-tab-AZ" type="button" role="tab" aria-selected="false" data-market="AZ">Arizona<span class="market-tab-sub">Phoenix metro</span></button>
       </div>
+
+      <section class="mkt-overview" id="mkt-overview"></section>
 
       <div class="controls">
         <div class="field search-field">
@@ -1183,6 +1196,7 @@ window.P6UI = (function () {
           <tbody id="tbody"></tbody>
         </table>
       </div>
+      <p class="back-to-overview"><a href="#mkt-overview">&uarr; Back to overview</a></p>
       <p class="empty-state" id="empty-state" hidden>No comps match your filters — try widening the price range or clearing a filter.</p>
       </div>
 
@@ -1866,6 +1880,7 @@ window.P6UI = (function () {
     tbody.innerHTML = "";
     list.forEach(function (p) {
       var tr = document.createElement("tr");
+      tr.id = "row-" + p.id;
       tr.tabIndex = 0;
       tr.setAttribute("role", "button");
       tr.setAttribute("aria-label", "View details for " + p.addr);
@@ -1961,7 +1976,85 @@ window.P6UI = (function () {
     });
   }
 
+  // ---------- Market overview ("California / Texas / Arizona at a glance", Dec 16, 2026) ----------
+  // Always covers every property on the tab, ignoring the filters below it. Scores are worked out on
+  // copies, with the same scoreList/rankList as the table, so the table's own scores are untouched.
+  var MARKET_NAMES = { CA: "California", TX: "Texas", AZ: "Arizona" };
+
+  function median(arr) {
+    if (!arr.length) return null;
+    var a = arr.slice().sort(function (x, y) { return x - y; }), m = Math.floor(a.length / 2);
+    return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+  }
+
+  function ovDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
+    return m ? ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+m[2] - 1] + " " + (+m[3]) + ", " + m[1] : "—";
+  }
+
+  function renderOverview() {
+    var el = $("#mkt-overview");
+    if (!el) return;
+    var list = PROPERTIES.filter(function (p) { return (p.state || "CA") === state.market; })
+      .map(function (p) { return Object.assign({}, p); });
+    el.hidden = !list.length;
+    if (!list.length) { el.innerHTML = ""; return; }
+    rankList(scoreList(list));
+    // Newest first (owner request, Dec 16, 2026); same-day entries by id, the later one on top.
+    list.sort(function (a, b) { return String(b.addedOn || "").localeCompare(String(a.addedOn || "")) || b.id - a.id; });
+    var tests = activeBuyCriteria(), passing = 0;
+    var rows = list.map(function (p) {
+      var missed = tests.filter(function (c) { return !c.test(p); });
+      if (!missed.length) passing++;
+      var net = (p.netIncomeCash < 0 ? "&minus;" : "") + fmtMoney(Math.abs(p.netIncomeCash));
+      return '<tr><td><a href="#row-' + p.id + '" data-ov-id="' + p.id + '">' + escapeHtml(p.addr) + '</a> <span class="ov-sub">' + escapeHtml(p.city + " " + p.zip) + "</span></td>" +
+        '<td class="ov-date">' + ovDate(p.addedOn) + "</td>" +
+        "<td>" + escapeHtml((STATUS_META[p.status] || { label: p.status || "Unknown" }).label) + "</td>" +
+        '<td class="num"><strong>' + fmtMoney(p.price * 1000) + "</strong></td>" +
+        '<td class="num">' + net + "</td>" +
+        '<td class="num">' + p._score + ' <span class="ov-sub">#' + p._rank + "</span></td>" +
+        '<td class="num"><span class="ov-tests' + (missed.length ? '" title="Misses: ' + missed.map(function (c) { return escapeHtml(c.label); }).join("; ") : " all") + '">' +
+          (missed.length ? "" : "✓ ") + (tests.length - missed.length) + " of " + tests.length + "</span></td></tr>";
+    }).join("");
+    function stat(k, v, n) { return '<div class="ov-stat"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="n">' + n + "</div></div>"; }
+    el.innerHTML = '<div class="mkt-overview-head"><h2>' + MARKET_NAMES[state.market] + " at a glance</h2>" +
+      "<p>Newest first. Click an address to jump to its row.</p></div>" +
+      '<div class="ov-stats">' +
+        stat("Properties", list.length, "on this tab") +
+        stat("Meet buy criteria", passing + " of " + list.length, "pass all " + tests.length + " tests") +
+        stat("Median price", fmtMoney(median(list.map(function (p) { return p.price * 1000; }))), "across this tab") +
+        stat("Median net income/mo", fmtMoney(median(list.map(function (p) { return p.netIncomeCash; }))), "cash purchase") +
+      "</div>" +
+      '<div class="ov-table-wrap" tabindex="0" role="region" aria-label="' + MARKET_NAMES[state.market] + ' properties at a glance"><table class="ov-table"><thead><tr><th>Property</th><th>Added</th><th>Status</th><th class="num">Price</th><th class="num">Net income/mo</th><th class="num">Score</th><th class="num">Buy tests</th></tr></thead><tbody>' +
+      rows + "</tbody></table></div>";
+  }
+
+  function jumpToRow(id) {
+    var row = document.getElementById("row-" + id);
+    if (!row) { // hidden by the filters below: clear them, then try again
+      state.search = ""; state.beds = 0; state.pool = "any";
+      $("#search").value = ""; $("#f-beds").value = "0"; $("#f-pool").value = "any";
+      var prices = PROPERTIES.map(function (p) { return p.price; });
+      state.min = Math.min.apply(null, prices); state.max = Math.max.apply(null, prices);
+      render();
+      row = document.getElementById("row-" + id);
+    }
+    if (!row) return;
+    row.scrollIntoView({ block: "center" });
+    row.focus({ preventScroll: true });
+    row.classList.add("row-flash");
+    setTimeout(function () { row.classList.remove("row-flash"); }, 2200);
+  }
+
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[data-ov-id]") : null;
+    if (!a) return;
+    e.preventDefault();
+    jumpToRow(a.getAttribute("data-ov-id"));
+  });
+
   function render() {
+    renderOverview();
     var filtered = applyFilters();
     scoreList(filtered);
     rankList(filtered);
