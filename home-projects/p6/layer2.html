@@ -399,6 +399,7 @@
   table.ov-table a { color: var(--ink); font-weight: 600; text-decoration: none; }
   table.ov-table a:hover { color: var(--river); text-decoration: underline; }
   .ov-rank { font-family: "IBM Plex Mono", monospace; color: var(--river-strong); font-weight: 700; }
+  .rank-city { display: inline-block; font-size: 0.72em; padding: 0 0.4em; border-radius: 3px; border: 1px solid currentColor; opacity: 0.75; vertical-align: 1px; }
   /* Occupancy drivers (added Dec 10, 2026) */
   .occ-mkt { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-l); padding: 18px 20px; margin-bottom: 26px; }
   .occ-mkt h2 { font-size: 18px; margin: 0 0 4px; }
@@ -721,6 +722,34 @@
     return escapeHtml(loc.slice(0, i)) + '<details class="cell-note"><summary>How distance was measured</summary><div class="cell-note-body">' + escapeHtml(loc.slice(i + 1)) + "</div></details>";
   }
 
+  // Ranking basis (Dec 24, 2026, Tony's request): the 12-month evaluation's "Nearby similar
+  // listings, median" — the weighted median of last-12-month gross bookings of AirROI's similar
+  // listings near the address (strEvaluation.byId[id].checks). Properties still at city level
+  // (no nearby lookup yet) rank after every address-level one, ordered by their city bedroom-tier
+  // median, and are marked. Ties fall back to Est. monthly STR revenue.
+  function rankInfo(prop) {
+    var ev = sevGet(prop), ch = ev && ev.checks || [];
+    for (var i = 0; i < ch.length; i++) {
+      if (/^Nearby similar listings/.test(ch[i].k) && typeof ch[i].v === "number") return { level: "address", v: ch[i].v };
+    }
+    for (var j = 0; j < ch.length; j++) {
+      if (/homes, median$/.test(ch[j].k) && typeof ch[j].v === "number") return { level: "city", v: ch[j].v };
+    }
+    return { level: "none", v: null };
+  }
+  function rankCompare(a, b) {
+    var ra = rankInfo(a), rb = rankInfo(b), g = { address: 0, city: 1, none: 2 };
+    if (g[ra.level] !== g[rb.level]) return g[ra.level] - g[rb.level];
+    if (ra.v !== rb.v && ra.v !== null && rb.v !== null) return rb.v - ra.v;
+    return computeSummary(b).avgMonthlyRev - computeSummary(a).avgMonthlyRev;
+  }
+  function rankCell(prop) {
+    var r = rankInfo(prop);
+    if (r.level === "address") return "<strong>" + sevK(r.v) + "</strong>";
+    if (r.level === "city") return sevK(r.v) + ' <span class="rank-city" title="No nearby lookup yet: this is the city bedroom-tier median, so the property ranks after the address-level ones">city</span>';
+    return "—";
+  }
+
   function renderOverview(list) {
     if (!list.length) return "";
     var sums = list.map(computeSummary);
@@ -737,21 +766,22 @@
         '<td><span class="status-chip ' + st + '">' + STATUS_LABELS[st].replace(/ \(Layer 1 snapshot\)/, "") + "</span></td>" +
         '<td class="num">' + s.blendedOcc.toFixed(1) + "%</td>" +
         '<td class="num">' + fmt0(s.blendedNightly) + "</td>" +
-        '<td class="num"><strong>' + fmt0(s.avgMonthlyRev) + "</strong></td>" +
+        '<td class="num">' + rankCell(p) + "</td>" +
+        '<td class="num">' + fmt0(s.avgMonthlyRev) + "</td>" +
         '<td class="num">' + (sevGet(p) ? sevK(sevGet(p).proj.base) + ' <span class="sev-conf ' + sevGet(p).conf.grade + '" title="12-month evaluation confidence">' + sevGet(p).conf.grade + "</span>" : "—") + "</td>" +
         '<td class="num">' + p.comps.length + "</td>" +
         '<td class="num">' + near + "</td></tr>";
     }).join("");
     return '<section class="mkt-overview" id="mkt-overview">' +
       '<div class="mkt-overview-head"><h2>' + (MARKET_NAMES[market] || "California") + " at a glance</h2>" +
-      "<p>Ranked by estimated monthly STR revenue. Click an address to jump to its comps.</p></div>" +
+      "<p>Ranked by the 12-month median of similar listings near each address (AirROI, last 12 months), highest first; properties marked “city” have no nearby lookup yet and rank last, by their city figure. Click an address to jump to its comps.</p></div>" +
       '<div class="ov-stats">' +
       '<div class="ov-stat"><div class="k">Subject properties</div><div class="v">' + list.length + '</div><div class="n">on this tab</div></div>' +
-      '<div class="ov-stat"><div class="k">Top monthly revenue</div><div class="v">' + fmt0(sums[0].avgMonthlyRev) + '</div><div class="n">' + escapeHtml(list[0].address.split(",")[0]) + "</div></div>" +
-      '<div class="ov-stat"><div class="k">Median monthly revenue</div><div class="v">' + fmt0(mid) + '</div><div class="n">across this tab</div></div>' +
+      '<div class="ov-stat"><div class="k">Top nearby 12-mo median</div><div class="v">' + (rankInfo(list[0]).v !== null ? sevK(rankInfo(list[0]).v) : "—") + '</div><div class="n">' + escapeHtml(list[0].address.split(",")[0]) + "</div></div>" +
+      '<div class="ov-stat"><div class="k">Median calendar revenue / mo</div><div class="v">' + fmt0(mid) + '</div><div class="n">across this tab</div></div>' +
       '<div class="ov-stat"><div class="k">Average occupancy</div><div class="v">' + occAvg.toFixed(1) + '%</div><div class="n">blended, per property</div></div>' +
       "</div>" +
-      '<div class="ov-table-wrap"><table class="ov-table"><thead><tr><th>Rank</th><th>Property</th><th>Status</th><th class="num">Occupancy</th><th class="num">Nightly</th><th class="num">Monthly revenue</th><th class="num">12-month evaluation</th><th class="num">Comps</th><th class="num">Nearest comp</th></tr></thead><tbody>' +
+      '<div class="ov-table-wrap"><table class="ov-table"><thead><tr><th>Rank</th><th>Property</th><th>Status</th><th class="num">Occupancy</th><th class="num">Nightly</th><th class="num">Nearby similar, 12-mo median</th><th class="num">Monthly revenue (calendar)</th><th class="num">12-month evaluation</th><th class="num">Comps</th><th class="num">Nearest comp</th></tr></thead><tbody>' +
       rows + "</tbody></table></div>" +
       '<div class="ov-tools"><button type="button" class="ov-btn" data-notes="open">Expand all notes</button><button type="button" class="ov-btn" data-notes="close">Collapse all notes</button></div>' +
       "</section>";
@@ -859,7 +889,7 @@
       '\n      <div class="property-head">' +
       "\n        <div>" +
       '\n          <div class="property-eyebrow' + eyebrowClass + '">' + eyebrowText + "</div>" +
-      '\n          <h3 class="property-title"><span class="property-rank" title="Rank ' + rank + " of " + total + ' by Est. monthly STR revenue, within this market tab">#' + rank + ":</span> " + prop.address + "</h3>" +
+      '\n          <h3 class="property-title"><span class="property-rank" title="Rank ' + rank + " of " + total + ' by the 12-month median of similar listings nearby, within this market tab">#' + rank + ":</span> " + prop.address + "</h3>" +
       '\n          <div class="head-meta">' + (prop.dateAdded ? '<div class="property-date">Added ' + escapeHtml(formatDateLabel(prop.dateAdded)) + "</div>" : "") +
       '<a class="to-top" href="#mkt-overview">&uarr; Back to overview</a></div>' +
       renderNote(prop) +
@@ -1474,13 +1504,12 @@
       return;
     }
     var filtered = PROPERTIES.filter(function (p) { return (p.state || "CA") === market; });
-    // Always re-sort by computed Est. monthly STR revenue, highest to lowest,
-    // at render time -- never trust the stored array order alone. This is the
-    // standing Layer 2 revenue-sort rule enforced in code (added Nov 2026
-    // after 11822 Carshalton Dr was appended to the Texas array instead of
-    // being inserted in sorted position), so a future manual edit or append
-    // can never again leave the displayed order out of sync with revenue.
-    filtered.sort(function (a, b) { return computeSummary(b).avgMonthlyRev - computeSummary(a).avgMonthlyRev; });
+    // Always re-sort at render time -- never trust the stored array order alone
+    // (rule added Nov 2026 after 11822 Carshalton Dr was appended out of order).
+    // Since Dec 24, 2026 the sort key is the 12-month "Nearby similar listings,
+    // median" (see rankInfo); city-level properties go last; ties fall back to
+    // Est. monthly STR revenue. Before that the key was Est. monthly STR revenue.
+    filtered.sort(rankCompare);
     document.getElementById("properties").innerHTML = filtered.length
       ? renderOverview(filtered) + renderOccMarket() + renderSevIntro() + filtered.map(function (p, i) { return renderProperty(p, i + 1, filtered.length); }).join("")
       : '<div class="market-empty">No ' + (MARKET_NAMES[market] || "California") + ' subject properties yet — add one from the address box above.</div>';
