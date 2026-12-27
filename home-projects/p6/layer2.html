@@ -452,6 +452,10 @@
   .ov-btn { font: inherit; font-size: 12.5px; font-weight: 600; color: var(--river-strong); background: var(--paper); border: 1px solid var(--line);
     border-radius: 999px; padding: 6px 12px; cursor: pointer; }
   .ov-btn:hover { border-color: var(--river); }
+    .ov-order { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 10px; font-size: 12.5px; color: var(--ink-faint); }
+    .ov-order .ov-order-label { font-weight: 600; }
+    .ov-added { white-space: nowrap; color: var(--ink-faint); }
+    .ov-btn[aria-pressed="true"] { background: var(--river-strong); color: var(--paper); border-color: var(--river-strong); }
   .ov-btn:focus-visible { outline: none; box-shadow: var(--focus); }
   /* ---------- Compare tab (added Dec 15, 2026). Data: STATE.compare ---------- */
   .market-tab-btn.cmp-tab { margin-left: auto; border-color: var(--river); color: var(--river-strong); }
@@ -750,19 +754,32 @@
     return "—";
   }
 
+  // Overview table order (added Dec 27, 2026, Tony): "rank" = #1 to the end (default);
+  // "recent" = newest dateAdded first (ties: higher id first). The Rank column always shows the
+  // true rank, and the property cards below stay in rank order. In memory only: resets on reload.
+  var ovOrder = "rank", ovList = [];
   function renderOverview(list) {
     if (!list.length) return "";
+    ovList = list;
     var sums = list.map(computeSummary);
     var revs = sums.map(function (s) { return s.avgMonthlyRev; }).slice().sort(function (a, b) { return a - b; });
     var mid = revs.length % 2 ? revs[(revs.length - 1) / 2] : (revs[revs.length / 2 - 1] + revs[revs.length / 2]) / 2;
     var occAvg = average(sums.map(function (s) { return s.blendedOcc; }));
-    var rows = list.map(function (p, i) {
-      var s = sums[i];
+    var recent = ovOrder === "recent";
+    var order = list.map(function (p, i) { return i; });
+    if (recent) order.sort(function (a, b) {
+      var da = list[a].dateAdded || "", db = list[b].dateAdded || "";
+      if (da !== db) return da < db ? 1 : -1;
+      return (list[b].id || 0) - (list[a].id || 0);
+    });
+    var rows = order.map(function (i) {
+      var p = list[i], s = sums[i];
       var d = p.comps.map(function (c) { return c.distMiles; }).filter(function (x) { return typeof x === "number"; });
       var near = d.length ? Math.min.apply(null, d).toFixed(2) + " mi" : "—";
       var st = STATUS_LABELS[p.status] ? p.status : "active";
       return "<tr><td class=\"ov-rank\">#" + (i + 1) + "</td>" +
         '<td><a href="#prop-' + p.id + '">' + escapeHtml(p.address) + "</a></td>" +
+        (recent ? '<td class="ov-added">' + (p.dateAdded ? escapeHtml(formatDateLabel(p.dateAdded)) : "\u2014") + "</td>" : "") +
         '<td><span class="status-chip ' + st + '">' + STATUS_LABELS[st].replace(/ \(Layer 1 snapshot\)/, "") + "</span></td>" +
         '<td class="num">' + s.blendedOcc.toFixed(1) + "%</td>" +
         '<td class="num">' + fmt0(s.blendedNightly) + "</td>" +
@@ -774,18 +791,33 @@
     }).join("");
     return '<section class="mkt-overview" id="mkt-overview">' +
       '<div class="mkt-overview-head"><h2>' + (MARKET_NAMES[market] || "California") + " at a glance</h2>" +
-      "<p>Ranked by the 12-month median of similar listings near each address (AirROI, last 12 months), highest first; properties marked “city” have no nearby lookup yet and rank last, by their city figure. Click an address to jump to its comps.</p></div>" +
+      "<p>Ranked by the 12-month median of similar listings near each address (AirROI, last 12 months), highest first; properties marked “city” have no nearby lookup yet and rank last, by their city figure. " + (recent ? "Showing the most recently added first; the Rank column still gives each property\u2019s rank. " : "") + "Click an address to jump to its comps.</p></div>" +
       '<div class="ov-stats">' +
       '<div class="ov-stat"><div class="k">Subject properties</div><div class="v">' + list.length + '</div><div class="n">on this tab</div></div>' +
       '<div class="ov-stat"><div class="k">Top nearby 12-mo median</div><div class="v">' + (rankInfo(list[0]).v !== null ? sevK(rankInfo(list[0]).v) : "—") + '</div><div class="n">' + escapeHtml(list[0].address.split(",")[0]) + "</div></div>" +
       '<div class="ov-stat"><div class="k">Median calendar revenue / mo</div><div class="v">' + fmt0(mid) + '</div><div class="n">across this tab</div></div>' +
       '<div class="ov-stat"><div class="k">Average occupancy</div><div class="v">' + occAvg.toFixed(1) + '%</div><div class="n">blended, per property</div></div>' +
       "</div>" +
-      '<div class="ov-table-wrap"><table class="ov-table"><thead><tr><th>Rank</th><th>Property</th><th>Status</th><th class="num">Occupancy</th><th class="num">Nightly</th><th class="num">Nearby similar, 12-mo median</th><th class="num">Monthly revenue (calendar)</th><th class="num">12-month evaluation</th><th class="num">Comps</th><th class="num">Nearest comp</th></tr></thead><tbody>' +
+      '<div class="ov-order" role="group" aria-label="Table order"><span class="ov-order-label">Order</span>' +
+      '<button type="button" class="ov-btn" data-order="rank" aria-pressed="' + (!recent) + '">By rank (#1 first)</button>' +
+      '<button type="button" class="ov-btn" data-order="recent" aria-pressed="' + recent + '">Recently added first</button></div>' +
+      '<div class="ov-table-wrap"><table class="ov-table"><thead><tr><th>Rank</th><th>Property</th>' + (recent ? "<th>Added</th>" : "") + '<th>Status</th><th class="num">Occupancy</th><th class="num">Nightly</th><th class="num">Nearby similar, 12-mo median</th><th class="num">Monthly revenue (calendar)</th><th class="num">12-month evaluation</th><th class="num">Comps</th><th class="num">Nearest comp</th></tr></thead><tbody>' +
       rows + "</tbody></table></div>" +
       '<div class="ov-tools"><button type="button" class="ov-btn" data-notes="open">Expand all notes</button><button type="button" class="ov-btn" data-notes="close">Collapse all notes</button></div>' +
       "</section>";
   }
+
+  document.addEventListener("click", function (e) {
+    var o = e.target && e.target.closest ? e.target.closest(".ov-btn[data-order]") : null;
+    if (!o) return;
+    var want = o.getAttribute("data-order") === "recent" ? "recent" : "rank";
+    var sec = document.getElementById("mkt-overview");
+    if (want === ovOrder || !sec || !ovList.length) return;
+    ovOrder = want;
+    sec.outerHTML = renderOverview(ovList);
+    var nb = document.querySelector('#mkt-overview .ov-btn[data-order="' + want + '"]');
+    if (nb) nb.focus();
+  });
 
   document.addEventListener("click", function (e) {
     var b = e.target && e.target.closest ? e.target.closest(".ov-btn[data-notes]") : null;
